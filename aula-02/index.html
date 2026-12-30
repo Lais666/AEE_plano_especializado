@@ -190,6 +190,8 @@
   @keyframes demoSel { 0%,55% { background:rgba(47,128,237,.55); outline:4px solid #1D5BC0; } 60%,100% { background:transparent; outline:0 solid transparent; } }
   .demoMao { position:absolute; font-size:80px; z-index:6; pointer-events:none; animation: demoMao 4s infinite; }
   @keyframes demoMao { 0%,15% { left:90px; top:170px; } 45% { left:560px; top:300px; transform:scale(1); } 52% { left:560px; top:300px; transform:scale(.8); } 60%,85% { left:560px; top:300px; transform:scale(1); } 100% { left:90px; top:170px; } }
+  [id*="-lg"] .t { left:90px; right:90px; }
+  .op.txtOp { width:420px; height:200px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; } .op.txtOp b { font:700 34px/1.25 var(--tit); color:#2B2340; }
 </style>
 </head>
 <body data-titulo="Aula 02 · A área de trabalho" data-tema="papel">
@@ -365,6 +367,15 @@ add("proxima","Próxima aula", fala(`Na próxima aula: <b class="cor" style="--c
 
 const MEM = ICONES.map(i => [`e:${i.e}`, i.nome, i.cor]).concat([["s:iniciar","INICIAR",AZUL]]);
 
+/* ---------- Revisão: raciocínio ---------- */
+["desk-letras","parte-papel-clique","parte-icones-clique","parte-barra-clique","parte-iniciar-clique","parte-relogio-clique","parte-setinha-clique","ic-lixeira-sombra","ic-lixeira-letras","ic-lixeira-clique","ic-pasta-sombra","ic-pasta-letras","ic-pasta-clique","ic-paint-sombra","ic-paint-letras","ic-paint-clique","ic-internet-sombra","ic-internet-letras","ic-internet-clique","sel-letras","memoria","rapido-intro","rapido-0","rapido-1","rapido-2","rapido-3","rapido-4","rapido-5","ce-1","rev-botao","rev-touch"].forEach(id => { const i = S.findIndex(x => x.includes(`id="${id}"`)); if (i >= 0) S.splice(i, 1); });
+const LG = (id, perg, lista) => { add(id, "Raciocínio", `${badge("🧠 Raciocínio", "#1D5BC0")}${titulo(perg, 40, 58)}${opcoes(sorte(lista).map(([t, ok]) => ({ ok, nome: "essa", cls: "txtOp", html: `<b>${t}</b>` })), "top:380px")}`, `data-jogo="escolhe" data-fala="${perg.replace(/"/g, "")}"`); return S.pop(); };
+const ANTES = (id, ...xs) => { const i = S.findIndex(x => x.includes(`id="${id}"`)); S.splice(i < 0 ? S.length : i, 0, ...xs); };
+ANTES("estrela-1", LG("estrela-1-lg0","Voc\u00ea quer trocar a foto do fundo da tela. Qual parte vai mudar?",[["Papel de parede", 1], ["Barra de tarefas", 0], ["Ícones", 0]]),LG("estrela-1-lg1","Cada \u00edcone abre uma coisa diferente. Por que os \u00edcones t\u00eam desenhos diferentes?",[["Para saber o que cada um abre", 1], ["Só para enfeitar", 0], ["Para gastar bateria", 0]]));
+ANTES("estrela-2", LG("estrela-2-lg0","Voc\u00ea quer DESLIGAR o notebook. Por onde come\u00e7a?",[["Iniciar", 1], ["Relógio", 0], ["Lixeira", 0]]),LG("estrela-2-lg1","O rel\u00f3gio mostra 10:30. A aula acaba \u00e0s 11:00. Quanto tempo falta?",[["30 minutos", 1], ["1 hora", 0], ["10 minutos", 0]]));
+ANTES("estrela-3", LG("estrela-3-lg0","Voc\u00ea apagou uma foto sem querer. Onde ela pode estar?",[["Na Lixeira", 1], ["No relógio", 0], ["No Paint", 0]]),LG("estrela-3-lg1","Voc\u00ea quer fazer um desenho e depois guardar. Quais \u00edcones vai usar?",[["Paint e Pasta", 1], ["Lixeira e Internet", 0], ["Relógio e Lixeira", 0]]),LG("estrela-3-lg2","Qual \u00edcone \u00e9 DIFERENTE dos outros? Paint, Internet, Lixeira, Rel\u00f3gio",[["Relógio: não é um ícone da área de trabalho", 1], ["Paint", 0], ["Internet", 0]]));
+ANTES("estrela-sel", LG("estrela-sel-lg0","Voc\u00ea tocou 1 vez na Pasta e ela ficou azul. O que aconteceu?",[["Ela foi selecionada", 1], ["Ela abriu", 0], ["Ela foi apagada", 0]]),LG("estrela-sel-lg1","A Lixeira est\u00e1 selecionada. Voc\u00ea toca 1 vez na Pasta. O que fica azul?",[["Só a Pasta", 1], ["As duas", 0], ["Nenhuma", 0]]));
+/* fim revisão */
 document.getElementById("stage").innerHTML = S.join("");
 
 /* ======== JOGOS ======== */

@@ -239,6 +239,8 @@
   .emoOp { font-size:150px; line-height:1; }
   .tp-dedo.aperta { animation: aperta 3s infinite; }
   @keyframes aperta { 0% { transform:translate(0,0); } 15% { transform:translate(0,14px) scale(.92); } 85% { transform:translate(260px,-60px) scale(.92); } 100% { transform:translate(0,0); } }
+  [id*="-lg"] .t { left:90px; right:90px; }
+  .op.txtOp { width:420px; height:200px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; } .op.txtOp b { font:700 34px/1.25 var(--tit); color:#2B2340; }
 </style>
 </head>
 <body data-titulo="Aula 04 · Imagens, jogos e Paint" data-tema="papel">
@@ -443,6 +445,15 @@ add("proxima","Próxima aula", fala(`Na próxima aula: o <b class="cor" style="-
 
 const MEM = [["e:🖼️","IMAGEM",AZUL],["e:▶️","PRÓXIMA",VERDE],["e:🎮","JOGO",ROXO],["e:🎨","PAINT",LAR],["e:🧽","LIMPAR",VERM]];
 
+/* ---------- Revisão: raciocínio ---------- */
+["img-letras","foto-flor","foto-carro","vis-qual","pt-cor-0","pt-cor-1","pt-livre","memoria","rapido-intro","rapido-0","rapido-1","rapido-2","rapido-3","ce-1","ce-3","ce-6","jogo-seq-0","jogo-seq-1","jogo-seq-2"].forEach(id => { const i = S.findIndex(x => x.includes(`id="${id}"`)); if (i >= 0) S.splice(i, 1); });
+const LG = (id, perg, lista) => { add(id, "Raciocínio", `${badge("🧠 Raciocínio", "#1D5BC0")}${titulo(perg, 40, 58)}${opcoes(sorte(lista).map(([t, ok]) => ({ ok, nome: "essa", cls: "txtOp", html: `<b>${t}</b>` })), "top:380px")}`, `data-jogo="escolhe" data-fala="${perg.replace(/"/g, "")}"`); return S.pop(); };
+const ANTES = (id, ...xs) => { const i = S.findIndex(x => x.includes(`id="${id}"`)); S.splice(i < 0 ? S.length : i, 0, ...xs); };
+ANTES("estrela-1", LG("estrela-1-lg0","Voc\u00ea tirou fotos da festa e quer achar depois. Onde \u00e9 melhor guardar?",[["Numa pasta de imagens", 1], ["Na Lixeira", 0], ["No relógio", 0]]));
+ANTES("estrela-2", LG("estrela-2-lg0","Voc\u00ea est\u00e1 na foto 3 de 6. Clica na setinha \u25b6 duas vezes. Em qual foto chega?",[["Foto 5", 1], ["Foto 2", 0], ["Foto 6", 0]]),LG("estrela-2-lg1","Voc\u00ea est\u00e1 na foto 5. Clica \u25c0 uma vez e \u25b6 duas vezes. Em qual foto chega?",[["Foto 6", 1], ["Foto 4", 0], ["Foto 7", 0]]));
+ANTES("jogo-real", LG("jogo-real-lg0","Descubra a regra: 2, 5, 8, 11, ?",[["14", 1], ["12", 0], ["15", 0]]),LG("jogo-real-lg1","Descubra a regra: 1, 2, 4, 8, ?",[["16", 1], ["10", 0], ["12", 0]]),LG("jogo-real-lg2","Descubra a regra: A, B, D, G, ?",[["K", 1], ["H", 0], ["J", 0]]));
+ANTES("estrela-4", LG("estrela-4-lg0","Para pintar o c\u00e9u de azul, qual \u00e9 a ordem certa?",[["Escolher azul › Desenhar", 1], ["Desenhar › Escolher azul", 0], ["Limpar › Desenhar", 0]]),LG("estrela-4-lg1","Voc\u00ea desenhou errado e quer come\u00e7ar de novo. O que faz?",[["Clica em Limpar", 1], ["Fecha o notebook", 0], ["Escolhe outra cor", 0]]));
+/* fim revisão */
 document.getElementById("stage").innerHTML = S.join("");
 
 /* ======== JOGOS ======== */

@@ -219,6 +219,8 @@
   .caixaD { left:500px; right:500px; top:220px; background:#fff; border:4px solid #2B2340; border-radius:20px; box-shadow:0 14px 0 rgba(0,0,0,.12); overflow:hidden; text-align:center; }
   .cdT { background:#E8EEF8; font:700 40px var(--tit); padding:12px; color:#2B2340; } .cdM { font:600 34px var(--tit); padding:26px; color:#2B2340; }
   .op.btW { width:300px; height:130px; } .op.btW b { font:700 52px var(--tit); color:#2B2340; }
+  [id*="-lg"] .t { left:90px; right:90px; }
+  .op.txtOp { width:420px; height:200px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; } .op.txtOp b { font:700 34px/1.25 var(--tit); color:#2B2340; }
 </style>
 </head>
 <body data-titulo="Aula 03 · Programas e janelas" data-tema="papel">
@@ -428,6 +430,15 @@ add("proxima","Próxima aula", fala(`Na próxima aula: abrir <b class="cor" styl
 
 const MEM = [["e:👆👆","ABRIR",VERDE],["e:❌","FECHAR",VERM],["e:🪟","JANELA",AZUL],["e:➖","ESCONDER",LAR],["e:🔲","AUMENTAR",AZUL]];
 
+/* ---------- Revisão: raciocínio ---------- */
+["prog-letras","duplo-letras","x-letras","balao-0","balao-1","balao-2","memoria","rapido-intro","rapido-0","rapido-1","rapido-2","rapido-3","rapido-4","rapido-5","ce-2","ce-4","ce-7","fechar-pasta","fechar-internet","rev-1","rev-2"].forEach(id => { const i = S.findIndex(x => x.includes(`id="${id}"`)); if (i >= 0) S.splice(i, 1); });
+const LG = (id, perg, lista) => { add(id, "Raciocínio", `${badge("🧠 Raciocínio", "#1D5BC0")}${titulo(perg, 40, 58)}${opcoes(sorte(lista).map(([t, ok]) => ({ ok, nome: "essa", cls: "txtOp", html: `<b>${t}</b>` })), "top:380px")}`, `data-jogo="escolhe" data-fala="${perg.replace(/"/g, "")}"`); return S.pop(); };
+const ANTES = (id, ...xs) => { const i = S.findIndex(x => x.includes(`id="${id}"`)); S.splice(i < 0 ? S.length : i, 0, ...xs); };
+ANTES("estrela-2", LG("estrela-2-lg0","Voc\u00ea tocou 1 vez no Paint e ele N\u00c3O abriu. O que faltou?",[["Tocar 2 vezes rápido", 1], ["Desligar o notebook", 0], ["Tocar no relógio", 0]]),LG("estrela-2-lg1","Voc\u00ea quer ver um v\u00eddeo. Qual \u00edcone abre com 2 cliques?",[["Internet", 1], ["Lixeira", 0], ["Pasta", 0]]));
+ANTES("estrela-3", LG("estrela-3-lg0","Voc\u00ea fechou o Paint no X. Onde ele est\u00e1 agora?",[["Fechado: não está mais aberto", 1], ["Escondido na barra", 0], ["Grande na tela", 0]]));
+ANTES("estrela-mm", LG("estrela-mm-lg0","A janela sumiu, mas o \u00edcone dela est\u00e1 na barra. O que aconteceu?",[["Ela foi escondida (minimizada)", 1], ["Ela foi fechada", 0], ["Ela foi apagada", 0]]),LG("estrela-mm-lg1","Voc\u00ea tem 3 janelas abertas e quer ver s\u00f3 a do Paint. O que faz com as outras?",[["Esconde no tracinho", 1], ["Aumenta todas", 0], ["Desliga o notebook", 0]]),LG("estrela-mm-lg2","A janela est\u00e1 grandona. Voc\u00ea clica no quadradinho de novo. O que acontece?",[["Ela volta ao tamanho normal", 1], ["Ela fecha", 0], ["Ela some na barra", 0]]));
+ANTES("estrela-4", LG("estrela-4-lg0","Voc\u00ea quer DESENHAR e depois ver um V\u00cdDEO. Qual sequ\u00eancia est\u00e1 certa?",[["Abrir Paint › Fechar Paint › Abrir Internet", 1], ["Abrir Internet › Abrir Lixeira", 0], ["Fechar Paint › Abrir Paint", 0]]),LG("estrela-4-lg1","Apareceu a caixa: Deseja sair? com OK e Cancelar. Voc\u00ea ainda N\u00c3O quer sair. Qual bot\u00e3o?",[["Cancelar", 1], ["OK", 0], ["O X do notebook", 0]]));
+/* fim revisão */
 document.getElementById("stage").innerHTML = S.join("");
 
 /* ======== JOGOS ======== */

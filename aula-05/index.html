@@ -257,6 +257,8 @@
   .tela5.par { height:520px; top:140px; left:200px; right:200px; font:600 38px var(--txt); letter-spacing:1px; line-height:1.35; padding-bottom:40px; } .tela5.par .guia { right:30px; }
   .crono { position:absolute; right:16px; bottom:6px; font:700 26px var(--tit); color:#B85300; background:#FFF4DE; padding:2px 14px; border-radius:10px; }
   @keyframes pisca2 { 50% { opacity:0; } }
+  [id*="-lg"] .t { left:90px; right:90px; }
+  .op.txtOp { width:420px; height:200px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; } .op.txtOp b { font:700 34px/1.25 var(--tit); color:#2B2340; }
 </style>
 </head>
 <body data-titulo="Aula 05 · O teclado" data-tema="papel">
@@ -468,6 +470,12 @@ add("proxima","Próxima aula", fala(`Na próxima aula: <b class="cor" style="--c
 
 const MEM = [["e:⌨️","TECLADO",LAR],["e:⬜","ESPAÇO",VERDE],["e:⌫","APAGAR",VERM],["e:↵","ENTER",AZUL],["e:🔠","CAPS",ROXO]];
 
+/* ---------- Revisão: raciocínio ---------- */
+["let-0","let-1","let-2","let-3","num-0","num-1","num-2","esp-espaco-jogo","esp-enter-jogo","rapido-0","rapido-1","rapido-2","memoria"].forEach(id => { const i = S.findIndex(x => x.includes(`id="${id}"`)); if (i >= 0) S.splice(i, 1); });
+const LG = (id, perg, lista) => { add(id, "Raciocínio", `${badge("🧠 Raciocínio", "#1D5BC0")}${titulo(perg, 40, 58)}${opcoes(sorte(lista).map(([t, ok]) => ({ ok, nome: "essa", cls: "txtOp", html: `<b>${t}</b>` })), "top:380px")}`, `data-jogo="escolhe" data-fala="${perg.replace(/"/g, "")}"`); return S.pop(); };
+const ANTES = (id, ...xs) => { const i = S.findIndex(x => x.includes(`id="${id}"`)); S.splice(i < 0 ? S.length : i, 0, ...xs); };
+ANTES("estrela-4", LG("estrela-4-lg0","Voc\u00ea escreveu CASAA. Quantas vezes aperta Apagar para ficar CASA?",[["1 vez", 1], ["2 vezes", 0], ["Nenhuma", 0]]),LG("estrela-4-lg1","Voc\u00ea quer escrever Ana, com o A grande. Qual a ordem?",[["Caps › A › Caps › n › a", 1], ["A › Caps › n › a", 0], ["n › a › Caps › A", 0]]),LG("estrela-4-lg2","Voc\u00ea escreveu OIBIT, tudo junto. O que faltou entre OI e BIT?",[["A tecla Espaço", 1], ["A tecla Enter", 0], ["A tecla Caps", 0]]));
+/* fim revisão */
 document.getElementById("stage").innerHTML = S.join("");
 
 /* ======== JOGOS ======== */
