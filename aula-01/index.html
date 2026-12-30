@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="deck/deck.css?v=2">
 <style>
-  body { --papel:#FFF8E7; --papel2:#FFEFC8; --acento:#FF7A00; --tit:'Fredoka','Comic Sans MS','Segoe UI',sans-serif; --txt:'Fredoka','Segoe UI',sans-serif;
-         --azul:#2F80ED; --laranja:#FF8A00; --verde:#20B15A; --roxo:#9B51E0; --rosa:#FF4F81; --amarelo:#FFC83D; }
+  body { --papel:#FFF8E7; --papel2:#FFEFC8; --acento:#B85300; --tit:'Fredoka','Comic Sans MS','Segoe UI',sans-serif; --txt:'Fredoka','Segoe UI',sans-serif;
+         --azul:#1D5BC0; --laranja:#B85300; --verde:#12803F; --roxo:#7432BD; --rosa:#C8124F; --amarelo:#FFC83D; }
 
   .slide > * { position:absolute; }
   .bolha { border-radius:50%; opacity:.7; z-index:0; animation: flut 6s ease-in-out infinite; }
@@ -39,7 +39,7 @@
   .btns { left:0; right:0; display:flex; justify-content:center; gap:60px; }
   .bt { font:700 64px/1 var(--tit); padding:34px 70px; border-radius:40px; border:0; color:#fff; cursor:pointer; box-shadow:0 12px 0 rgba(0,0,0,.2); transition: transform .15s; }
   .bt:hover { transform: scale(1.08); } .bt:active { transform: translateY(8px); box-shadow:0 4px 0 rgba(0,0,0,.2); }
-  .sim { background:var(--verde); } .nao { background:var(--rosa); }
+  .bt.sim { background:var(--verde); } .bt.nao { background:var(--rosa); }
   .ops { left:120px; right:120px; top:300px; display:flex; justify-content:center; gap:40px; }
   .op { width:400px; height:400px; background:#fff; border-radius:40px; border:6px solid #E8DCC0; cursor:pointer; padding:30px; transition: transform .2s; box-shadow:0 12px 0 #E8DCC0; }
   .op:hover { transform: scale(1.06) rotate(-2deg); }
@@ -115,11 +115,11 @@
 <script>
 /* ======== CONTEÚDO DA AULA (edite aqui) ======== */
 const PECAS = [
-  { id:"monitor",  nome:"MONITOR",  cor:"#2F80ED", dica:"Eu sou a TELA!",          serve:"Eu mostro fotos, vídeos e jogos.",  acao:"VER 👀",       sopro:"Tenho uma tela grande e brilhante." },
-  { id:"teclado",  nome:"TECLADO",  cor:"#FF8A00", dica:"Eu tenho LETRAS!",        serve:"Com as minhas teclas você escreve.", acao:"ESCREVER ✍️", sopro:"Tenho muitas teclas com letras e números." },
-  { id:"mouse",    nome:"MOUSE",    cor:"#20B15A", dica:"Eu caibo na sua MÃO!",    serve:"Eu aponto e clico na tela.",        acao:"CLICAR 👆",    sopro:"Sou pequeno e tenho botões." },
-  { id:"gabinete", nome:"GABINETE", cor:"#9B51E0", dica:"Eu sou o CÉREBRO!",       serve:"Eu tenho o botão de LIGAR.",       acao:"LIGAR ⚡",     sopro:"Sou uma caixa com um botão redondo." },
-  { id:"fone",     nome:"FONE",     cor:"#FF4F81", dica:"Eu levo o SOM!",          serve:"Comigo você ouve música baixinho.", acao:"OUVIR 🎵",    sopro:"Fico nas suas orelhas." }
+  { id:"monitor",  nome:"MONITOR",  cor:"#1D5BC0", dica:"Eu sou a TELA!",          serve:"Eu mostro fotos, vídeos e jogos.",  acao:"VER 👀",       sopro:"Tenho uma tela grande e brilhante." },
+  { id:"teclado",  nome:"TECLADO",  cor:"#B85300", dica:"Eu tenho LETRAS!",        serve:"Com as minhas teclas você escreve.", acao:"ESCREVER ✍️", sopro:"Tenho muitas teclas com letras e números." },
+  { id:"mouse",    nome:"MOUSE",    cor:"#12803F", dica:"Eu caibo na sua MÃO!",    serve:"Eu aponto e clico na tela.",        acao:"CLICAR 👆",    sopro:"Sou pequeno e tenho botões." },
+  { id:"gabinete", nome:"GABINETE", cor:"#7432BD", dica:"Eu sou o CÉREBRO!",       serve:"Eu tenho o botão de LIGAR.",       acao:"LIGAR ⚡",     sopro:"Sou uma caixa com um botão redondo." },
+  { id:"fone",     nome:"FONE",     cor:"#C8124F", dica:"Eu levo o SOM!",          serve:"Comigo você ouve música baixinho.", acao:"OUVIR 🎵",    sopro:"Fico nas suas orelhas." }
 ];
 const ico = id => `<svg viewBox="0 0 200 170"><use href="#i-${id}"/></svg>`;
 const bit = (x, y, w=300) => `<div class="masc" style="left:${x}px;top:${y}px;width:${w}px;height:${w*1.1}px"><svg viewBox="0 0 300 330"><use href="#i-bit"/></svg></div>`;
@@ -131,10 +131,10 @@ const add = (id, nome, html, extra="") => S.push(`<section class="slide" id="${i
 
 /* Abertura */
 add("capa","Capa", `${bit(1150,240,330)}<div class="t en" style="top:200px;left:60px;right:520px">AULA 1</div><div class="t pop" style="top:360px;left:60px;right:520px;font-size:120px">Conhecendo o<br><span class="cor" style="--c:var(--azul)">COMPUTADOR</span></div><div class="t2 en" style="top:720px;left:100px;right:500px;--d:600">com o robô <b class="cor">BIT</b> 🤖</div>`, "data-sem-hud");
-add("oi","Oi!", fala(`Oi! Eu sou o <b class="cor" style="--c:#20C9C9">BIT</b>, um robô! 👋`));
+add("oi","Oi!", fala(`Oi! Eu sou o <b class="cor" style="--c:#0A7A80">BIT</b>, um robô! 👋`));
 add("oi2","Hoje", fala(`Hoje eu vou te mostrar as <b class="cor">partes do computador</b>!`));
 add("oi3","Pronta?", fala(`Você está pronta? Vamos lá! 🚀`));
-add("rotina","Rotina", `<div class="t en" style="top:110px;font-size:80px">O que vamos fazer hoje</div><div class="rot">${[["👋","Bom dia!","#FFC83D"],["🔎","Descobrir as partes","#2F80ED"],["🎯","Jogos de clicar","#20B15A"],["🥤","Pausa","#20C9C9"],["🃏","Jogo da memória","#9B51E0"],["✋","Arrastar nomes","#FF8A00"],["💻","Missão no PC","#FF4F81"],["⭐","Estrelas!","#FFC83D"]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*120}"><i>${e}</i>${t}</div>`).join("")}</div>`);
+add("rotina","Rotina", `<div class="t en" style="top:110px;font-size:80px">O que vamos fazer hoje</div><div class="rot">${[["👋","Bom dia!","#FFC83D"],["🔎","Descobrir as partes","#1D5BC0"],["🎯","Jogos de clicar","#12803F"],["🥤","Pausa","#0A7A80"],["🃏","Jogo da memória","#7432BD"],["✋","Arrastar nomes","#B85300"],["💻","Missão no PC","#C8124F"],["⭐","Estrelas!","#FFC83D"]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*120}"><i>${e}</i>${t}</div>`).join("")}</div>`);
 add("pergunta","Pergunta", `<div class="t pop" style="top:220px;font-size:150px">O que tem<br>na mesa? 🤔</div><div class="t2 en" style="top:640px;--d:500">Olhe para o computador e aponte!</div>`);
 
 const sorte = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
@@ -155,7 +155,7 @@ add("cena-partes","Tem 5 partes", `${titulo("Ele tem 5 partes. Vamos conhecer?",
 PECAS.forEach((p, k) => {
   const n = `<div class="num" style="--c:${p.cor}">Parte ${k+1} de 5</div>`;
   const c = (t) => `<span class="cor" style="--c:${p.cor}">${t}</span>`;
-  add(`${p.id}-onde`, `Onde está?`, `${n}${titulo(`Olhe! Esta parte vai acender…`,60,72)}<div style="left:250px;top:200px;width:1100px;height:620px">${cena(p.id)}</div>`);
+  add(`${p.id}-onde`, `Onde está?`, `${n}${titulo(`Olhe! Esta parte vai acender…`,60,72)}<div style="left:330px;top:200px;width:940px;height:530px">${cena(p.id)}</div>`);
   add(`${p.id}-sombra`, `Quem sou eu?`, `${n}${titulo("Quem sou eu? 🤔",60,96)}<div class="peca sombra centro pula" style="top:220px">${ico(p.id)}</div><div class="t2 en" style="top:700px;--d:400">${p.sopro}</div>`);
   add(`${p.id}-revela`, p.nome, `${n}<div class="peca centro zoom" style="top:130px"><div class="balanca" style="width:100%;height:100%">${ico(p.id)}</div></div><div class="t carimbo" style="top:610px;font-size:150px">${c(p.nome)}</div>`);
   add(`${p.id}-fala`, `${p.nome} fala`, `${n}<div class="peca pop" style="left:100px;top:240px;width:460px;height:400px">${ico(p.id)}</div><div class="balao pop" style="left:660px;top:260px;width:820px;--d:300">${p.dica}<br><span style="font-size:44px">${p.serve}</span></div>`);
@@ -164,7 +164,7 @@ PECAS.forEach((p, k) => {
   const letras = [p.nome[0], ...PECAS.filter(o=>o.nome[0]!==p.nome[0]).slice(0,2).map(o=>o.nome[0])];
   add(`${p.id}-letra1`, `Primeira letra`, `${n}${titulo(`${p.nome} começa com qual letra?`,70,76)}${opcoes(sorte(letras).map(l=>({ok:l===p.nome[0], nome:"a letra "+l, peq:1, html:`<b class="letraG" style="color:${p.cor}">${l}</b>`})))}`, `data-jogo="escolhe" data-fala="${p.nome} começa com qual letra?"`);
   const outro = PECAS[(k+2)%5];
-  add(`${p.id}-simnao`, `Sim ou não?`, `${n}${titulo(`Este é o <span class="cor" style="--c:${outro.cor}">${outro.nome}</span>?`,70)}<div class="peca centro" style="top:190px;width:440px;height:380px">${ico(p.id)}</div><div class="btns" style="top:610px" data-sem-clique><button class="bt sim" data-sn="nao">SIM 👍</button><button class="bt nao" data-sn="sim">NÃO 👎</button></div><div class="msg" style="top:790px"></div>`, `data-jogo="simnao" data-certo="${p.nome}"`);
+  add(`${p.id}-simnao`, `Sim ou não?`, `${n}${titulo(`Este é o <span class="cor" style="--c:${outro.cor}">${outro.nome}</span>?`,70)}<div class="peca centro" style="top:215px;width:420px;height:370px">${ico(p.id)}</div><div class="btns" style="top:610px" data-sem-clique><button class="bt sim" data-sn="nao">SIM 👍</button><button class="bt nao" data-sn="sim">NÃO 👎</button></div><div class="msg" style="top:790px"></div>`, `data-jogo="simnao" data-certo="${p.nome}"`);
   const cores = sorte([k,(k+1)%5,(k+3)%5]);
   add(`${p.id}-cor`, `Qual a cor?`, `${n}<div class="peca" style="left:90px;top:190px;width:440px;height:380px">${ico(p.id)}</div><div class="t en" style="top:110px;font-size:76px">De que cor é este ${p.nome}?</div><div class="ops" data-sem-clique style="left:600px;right:60px;top:220px;gap:30px">${cores.map(i=>`<div class="op peq" ${i===k?'data-ok="1"':''} data-nome="a cor ${nomes[i]}" style="background:${PECAS[i].cor};border-color:${PECAS[i].cor};box-shadow:0 12px 0 rgba(0,0,0,.2)"><b class="corNome">${nomes[i]}</b></div>`).join("")}</div><div class="msg"></div>`, `data-jogo="escolhe" data-fala="De que cor é este ${p.nome}?"`);
   const q = [2,3,4,3,2][k];
@@ -183,8 +183,8 @@ add("memoria","Jogo da memória", `${titulo("Jogo da memória 🃏",60,76)}<div 
 add("arrasta","Arrastar", `${titulo("Arraste o nome até a figura ✋",60,76)}<div class="alvos" data-sem-clique></div><div class="nomes" data-sem-clique></div><div class="msg" style="top:820px"></div>`, `data-jogo="arrasta"`);
 
 /* ===== Desafio relâmpago ===== */
-add("rapido-intro","Desafio relâmpago", `<div class="t pop" style="top:280px;font-size:150px;color:#FF4F81">⚡ DESAFIO<br>RELÂMPAGO ⚡</div>`);
-sorte(PECAS).forEach((p,k) => add(`rapido-${p.id}`, `Relâmpago ${k+1}`, `<div class="num" style="--c:#FF4F81">⚡ ${k+1} de 5</div>${titulo(`Rápido! Cadê o <span class="cor" style="--c:${p.cor}">${p.nome}</span>?`,80)}<div class="ops" data-sem-clique style="gap:24px;left:60px;right:60px">${sorte(PECAS).map(o=>`<div class="op" style="width:270px;height:300px" ${o===p?'data-ok="1"':''} data-nome="o ${o.nome}">${ico(o.id)}</div>`).join("")}</div><div class="msg"></div>`, `data-jogo="escolhe" data-fala="Cadê o ${p.nome}?"`));
+add("rapido-intro","Desafio relâmpago", `<div class="t pop" style="top:280px;font-size:150px;color:#C8124F">⚡ DESAFIO<br>RELÂMPAGO ⚡</div>`);
+sorte(PECAS).forEach((p,k) => add(`rapido-${p.id}`, `Relâmpago ${k+1}`, `<div class="num" style="--c:#C8124F">⚡ ${k+1} de 5</div>${titulo(`Rápido! Cadê o <span class="cor" style="--c:${p.cor}">${p.nome}</span>?`,80)}<div class="ops" data-sem-clique style="gap:24px;left:60px;right:60px">${sorte(PECAS).map(o=>`<div class="op" style="width:270px;height:300px" ${o===p?'data-ok="1"':''} data-nome="o ${o.nome}">${ico(o.id)}</div>`).join("")}</div><div class="msg"></div>`, `data-jogo="escolhe" data-fala="Cadê o ${p.nome}?"`));
 
 /* ===== Missão no computador real ===== */
 add("missao","Missão", fala(`Agora é <b class="cor">de verdade</b>! Olhe para o SEU computador. 💻`));
