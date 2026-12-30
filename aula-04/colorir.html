@@ -11,7 +11,7 @@ h2{font:700 20px 'Fredoka',sans-serif;margin:2px 0 10px}
 #lista button.on{border-color:#1D5BC0;background:#EEF3FC} #lista svg{width:54px;height:54px;flex:none} #lista svg *{stroke:#2B2340;stroke-width:2} #lista small{display:block;font-weight:600;color:#5D5775}
 #centro{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:16px;position:relative}
 #tela{width:100%;flex:1;min-height:0;padding:8px} #tela svg{width:100%;height:100%}
-#tela path,#tela circle,#tela polygon{stroke:#2B2340;stroke-width:1.4;cursor:pointer} #tela text{pointer-events:none;font:800 9px 'Nunito';fill:#5D5775;text-anchor:middle;dominant-baseline:middle}
+#tela path,#tela circle,#tela polygon,#tela rect,#tela ellipse{stroke:#2B2340;stroke-width:2.4;stroke-linejoin:round;cursor:pointer} #tela text{pointer-events:none;font:800 14px 'Nunito';paint-order:stroke;stroke:#fff;stroke-width:3px;fill:#5D5775;text-anchor:middle;dominant-baseline:middle}
 #barra{display:flex;gap:10px;align-items:center;height:50px}
 #barra{flex-wrap:wrap;justify-content:center;height:auto;padding:6px} #barra button,.modo button{font:800 15px 'Nunito';border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:#EDE8F6;color:#221E33}
 .modo{display:flex;gap:6px;margin-bottom:10px} .modo button.on{background:#221E33;color:#fff}
@@ -23,7 +23,7 @@ h2{font:700 20px 'Fredoka',sans-serif;margin:2px 0 10px}
 </style></head><body>
 <div id="app">
  <div class="col"><h2>🖼️ Desenhos</h2><div id="lista"></div></div>
- <div id="centro"><div id="tela"></div><div id="barra"><button id="zm">🔍 −</button><button id="zp">🔍 +</button><button data-p="-1,0">◀</button><button data-p="0,-1">▲</button><button data-p="0,1">▼</button><button data-p="1,0">▶</button><button id="desf">↶ Desfazer</button><button id="limpa">🧽 Limpar desenho</button><button id="baixa">💾 Salvar imagem</button></div></div>
+ <div id="centro"><div id="tela"></div><div id="barra"><button id="ver">👀 Ver como fica</button><button id="zm">🔍 −</button><button id="zp">🔍 +</button><button data-p="-1,0">◀</button><button data-p="0,-1">▲</button><button data-p="0,1">▼</button><button data-p="1,0">▶</button><button id="desf">↶ Desfazer</button><button id="limpa">🧽 Limpar desenho</button><button id="baixa">💾 Salvar imagem</button></div></div>
  <div class="col">
   <h2>🎨 Cores</h2>
   <div class="modo"><button data-m="num" class="on">🔢 Por número</button><button data-m="livre">✨ Livre</button></div>
@@ -33,8 +33,9 @@ h2{font:700 20px 'Fredoka',sans-serif;margin:2px 0 10px}
   <div id="msg"></div>
  </div>
 </div>
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(20,16,35,.6);align-items:center;justify-content:center;z-index:9"><div style="background:#fff;border-radius:18px;padding:16px;text-align:center"><div style="font:700 20px Fredoka">Assim fica pintado por número 🎨</div><div id="mprev" style="width:min(70vh,560px);height:min(70vh,560px)"></div><button id="mfecha" style="font:800 16px Nunito;border:0;border-radius:10px;padding:10px 18px;background:#221E33;color:#fff;cursor:pointer">Fechar e pintar</button></div></div>
 <script>
-const PAL=[["#E53935","1"],["#FB8C00","2"],["#FDD835","3"],["#43A047","4"],["#1E88E5","5"],["#8E24AA","6"],["#EC407A","7"],["#6D4C41","8"],["#26C6DA","9"],["#9CCC65","10"],["#FFFFFF","11"],["#37474F","12"]];
+const PAL=[["#E53935","1"],["#FB8C00","2"],["#FDD835","3"],["#43A047","4"],["#1E88E5","5"],["#8E24AA","6"],["#EC407A","7"],["#6D4C41","8"],["#26C6DA","9"],["#9CCC65","10"],["#FFFFFF","11"],["#37474F","12"],["#B0BEC5","13"],["#FFD7B5","14"],["#BBDEFB","15"],["#F8BBD0","16"],["#E1BEE7","17"]];
 const NOMES=["Mandala do Sol","Flor de Lótus","Estrela Mágica","Roda de Pétalas","Mandala do Mar","Jardim Redondo","Coroa de Folhas","Vitral Antigo","Favo de Mel","Grande Mandala"];
 function rng(s){return()=>{s=(s*9301+49297)%233280;return s/233280}}
 const P=(r,a)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
@@ -67,18 +68,141 @@ function favo(){const el=[],s=17;for(let row=-1;row<15;row++)for(let col=-1;col<
  const pts=[...Array(6)].map((_,i)=>[cx+s*Math.cos(i*Math.PI/3),cy+s*Math.sin(i*Math.PI/3)]);const g=(Math.floor(Math.hypot(cx-200,cy-200)/34)*2+(col+row)%2)%12;
  el.push({d:`<polygon points="${pts.map(p=>p.join(',')).join(' ')}"/>`,c:[cx,cy-s*.68],g});
  el.push({d:`<circle cx="${cx}" cy="${cy}" r="${s*.42}"/>`,c:[cx,cy],g:(g+3)%12});}return el;}
-const DES=NOMES.map((n,i)=>({nome:n,el:i===8?favo():mandala(i)}));
-DES.forEach(d=>d.el.forEach(e=>{if(e.g===undefined)e.g=0}));
+const E=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+const C=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}"/>`;
+const R=(x,y,w,h,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const G=p=>`<polygon points="${p}"/>`;
+const T=d=>`<path d="${d}"/>`;
+const ESTRELA=(cx,cy,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p.push((cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1))}return `<polygon stroke-linejoin="round" points="${p.join(' ')}"/>`};
+const CORACAO=(x,y,s)=>T(`M${x} ${y+6*s} C${x-12*s} ${y-4*s} ${x-6*s} ${y-14*s} ${x} ${y-6*s} C${x+6*s} ${y-14*s} ${x+12*s} ${y-4*s} ${x} ${y+6*s}Z`);
+const FAIXA=(cx,cy,r1,r2)=>T(`M${cx-r2} ${cy} A${r2} ${r2} 0 0 1 ${cx+r2} ${cy} L${cx+r1} ${cy} A${r1} ${r1} 0 0 0 ${cx-r1} ${cy}Z`);
+const LINHA=d=>[T(d),12,0,0,2];
+/* olho fofo: olho escuro + brilho */
+const OLHO=(x,y,rx=13,ry=17)=>[[E(x,y,rx,ry),12,0,0,1],[C(x-4,y-6,5),11,0,0,1],[C(x+4,y+5,2.5),11,0,0,1]];
+const CODIGO=(cx,cy,s=1)=>LINHA(`M${cx-12*s} ${cy-10*s} l-12 ${10*s} l12 ${10*s} M${cx+5*s} ${cy-14*s} l-10 ${28*s} M${cx+12*s} ${cy-10*s} l12 ${10*s} l-12 ${10*s}`);
+const NUVEM=(x,y,s)=>T(`M${x} ${y} c${-18*s} 0 ${-22*s} ${-22*s} ${-4*s} ${-26*s} c${2*s} ${-16*s} ${26*s} ${-20*s} ${34*s} ${-6*s} c${14*s} ${-10*s} ${34*s} ${-2*s} ${30*s} ${14*s} c${16*s} ${2*s} ${16*s} ${18*s} ${0} ${18*s}Z`);
+
+const DESENHOS=[
+{nome:"Gatinho Programador",el:[
+ [R(0,0,400,400),15,25,30],
+ [ESTRELA(45,60,18),3,45,62],[ESTRELA(355,50,14),3,355,52],[ESTRELA(60,230,12),3,0,0,1],[C(330,120,7),11,0,0,1],[C(80,140,6),11,0,0,1],
+ [R(0,362,400,38),8,30,382],
+ [T("M262 322 C322 332 350 290 334 250 C328 236 342 228 349 244 C368 300 334 352 264 346Z"),2,340,275],
+ [T("M135 218 C118 260 118 320 133 350 L267 350 C282 320 282 260 265 218Z"),2,140,300],
+ [T("M110 165 C104 120 114 84 130 58 C141 43 156 49 166 76 C186 68 214 68 234 76 C244 49 259 43 270 58 C286 84 296 120 290 165 C285 216 246 238 200 238 C154 238 115 216 110 165Z"),2,200,112],
+ [T("M136 72 C141 59 151 60 157 80 C148 83 141 88 136 94Z"),16,0,0,1],[T("M264 72 C259 59 249 60 243 80 C252 83 259 88 264 94Z"),16,0,0,1],
+ [T("M190 78 Q200 74 210 78 Q207 96 200 100 Q193 96 190 78Z"),8,0,0,1],
+ [T("M118 120 Q132 122 140 128 Q130 132 120 132Z"),8,0,0,1],[T("M282 120 Q268 122 260 128 Q270 132 280 132Z"),8,0,0,1],
+ ...OLHO(160,160,17,21),...OLHO(240,160,17,21),
+ [E(140,192,15,9),16,0,0,1],[E(260,192,15,9),16,0,0,1],
+ [T("M191 181 Q200 176 209 181 Q205 190 200 191 Q195 190 191 181Z"),7,0,0,1],
+ LINHA("M200 191 Q195 201 186 198 M200 191 Q205 201 214 198"),
+ LINHA("M120 180 L88 174 M120 188 L90 192 M280 180 L312 174 M280 188 L310 192"),
+ [R(124,248,152,100,12),13,138,262],[R(135,259,130,78,6),5,200,320],
+ CODIGO(200,298,1.1),
+ [T("M100 346 L300 346 Q309 346 307 354 L301 364 Q299 368 292 368 L108 368 Q101 368 99 364 L93 354 Q91 346 100 346Z"),13,200,358],
+ [E(150,348,22,13),2,0,0,1],[E(250,348,22,13),2,0,0,1],
+ [T("M322 312 Q322 300 334 300 L360 300 Q372 300 372 312 L372 352 Q372 364 360 364 L334 364 Q322 364 322 352Z"),1,347,350],
+ [T("M372 316 C394 316 394 348 372 348 L372 340 C384 340 384 324 372 324Z"),1,0,0,1],
+ [CORACAO(347,326,1.1),16,0,0,1],
+ [T("M335 296 C330 286 340 280 336 270 M350 296 C345 286 355 280 351 270"),12,0,0,2]
+]},
+{nome:"Calopsita Fofa",el:[
+ [R(0,0,400,400),10,25,30],
+ [NUVEM(70,90,1),11,82,72],[ESTRELA(60,300,14),3,60,302],[ESTRELA(345,250,11),3,0,0,1],
+ [T("M280 34 h92 q16 0 16 16 v40 q0 16 -16 16 h-58 l-24 20 l6 -20 h-16 q-16 0 -16 -16 v-40 q0 -16 16 -16z"),11,0,0,1],
+ CODIGO(326,70,1),
+ [T("M178 300 L160 372 L200 356 L240 372 L222 300Z"),12,200,345],
+ [T("M200 96 C262 96 288 152 284 216 C281 282 250 330 200 330 C150 330 119 282 116 216 C112 152 138 96 200 96Z"),13,250,240],
+ [E(200,262,58,58),11,200,262],
+ [T("M121 196 C92 238 98 292 132 314 C142 272 142 236 137 202Z"),17,122,262],[T("M279 196 C308 238 302 292 268 314 C258 272 258 236 263 202Z"),17,278,262],
+ LINHA("M118 240 Q128 250 138 246 M118 270 Q128 280 136 276 M282 240 Q272 250 262 246 M282 270 Q272 280 264 276"),
+ [T("M200 96 C252 96 276 130 280 172 C256 188 230 192 200 192 C170 192 144 188 120 172 C124 130 148 96 200 96Z"),3,200,120],
+ [T("M192 100 C170 62 174 30 196 12 C193 44 202 70 208 98Z"),3,190,50],[T("M208 98 C214 60 234 34 262 28 C240 50 228 76 220 104Z"),3,232,58],[T("M180 106 C150 80 138 52 150 32 C162 60 176 82 194 102Z"),3,160,68],
+ [C(150,166,21),2,150,166],[C(250,166,21),2,250,166],
+ ...OLHO(166,138,12,15),...OLHO(234,138,12,15),
+ [T("M186 156 Q200 146 214 156 Q208 178 200 181 Q192 178 186 156Z"),14,0,0,1],
+ [T("M20 336 Q200 312 380 338 L380 356 Q200 330 20 354Z"),8,60,342],
+ [T("M318 330 C330 300 360 300 372 312 C358 330 338 338 318 330Z"),4,0,0,1],[T("M70 340 C60 312 30 306 18 318 C30 336 50 344 70 340Z"),4,0,0,1],
+ [E(178,330,14,8),2,0,0,1],[E(222,330,14,8),2,0,0,1]
+]},
+{nome:"Boneca Desenvolvedora",el:[
+ [R(0,0,400,400),16,25,30],
+ [CORACAO(50,70,1.5),7,50,66],[CORACAO(350,90,1.2),7,0,0,1],[CORACAO(345,250,1),7,0,0,1],[ESTRELA(55,250,14),3,55,252],[ESTRELA(330,180,9),3,0,0,1],
+ [R(0,368,400,32),4,30,384],
+ [T("M110 150 C100 70 150 30 200 30 C250 30 300 70 290 150 C295 210 300 250 285 282 L115 282 C100 250 105 210 110 150Z"),8,118,250],
+ [T("M155 228 C150 244 120 330 112 352 L288 352 C280 330 250 244 245 228 C230 238 170 238 155 228Z"),6,140,335],
+ [R(188,205,24,30),14,0,0,1],
+ [T("M160 228 Q200 254 240 228 Q235 250 200 258 Q165 250 160 228Z"),11,0,0,1],
+ [E(200,148,80,76),14,200,215],
+ [T("M120 140 C120 80 160 55 200 55 C240 55 280 80 280 140 C265 115 245 100 225 100 C225 115 215 125 200 128 C190 112 175 105 160 110 C145 115 130 125 120 140Z"),8,200,78],
+ [T("M246 58 C240 32 258 16 274 30 C284 42 268 60 248 62Z"),7,264,40],[T("M248 62 C272 56 292 72 282 88 C272 98 252 82 245 66Z"),7,272,78],[C(246,61,8),1,0,0,1],
+ ...OLHO(168,160,13,17),...OLHO(232,160,13,17),
+ [E(148,186,14,8),7,0,0,1],[E(252,186,14,8),7,0,0,1],
+ LINHA("M188 192 Q200 204 212 192"),
+ [R(160,346,20,18,4),14,0,0,1],[R(220,346,20,18,4),14,0,0,1],
+ [E(168,366,24,11),1,0,0,1],[E(232,366,24,11),1,0,0,1],
+ [R(136,266,128,88,14),12,150,280],[R(147,277,106,66,8),9,200,330],
+ CODIGO(200,310,1),
+ [E(136,308,14,17),14,0,0,1],[E(264,308,14,17),14,0,0,1]
+]},
+{nome:"Sereia do Código",el:[
+ [R(0,0,400,400),15,25,30],
+ [T("M0 330 Q100 312 200 330 Q300 348 400 328 L400 400 L0 400Z"),3,40,375],
+ [T("M40 330 C30 290 50 260 40 230 C62 262 56 300 60 330Z"),4,48,300],[T("M66 330 C70 300 90 285 86 260 C100 290 92 312 84 332Z"),10,0,0,1],
+ [C(60,90,14),11,0,0,1],[C(85,130,9),11,0,0,1],[C(55,170,11),11,0,0,1],
+ [E(330,70,26,15),2,325,70],[G("356,70 376,56 376,84"),2,0,0,1],[C(318,66,3),12,0,0,1],
+ [T("M250 300 C250 262 290 246 330 250 C370 254 392 284 392 320 L392 346 L250 346Z"),13,345,320],
+ [R(286,200,90,60,8),12,0,0,1],[R(294,207,74,46,5),9,331,218],CODIGO(331,232,.75),
+ [T("M276 258 L386 258 L394 270 L268 270Z"),13,0,0,1],
+ [T("M120 120 C110 60 150 30 195 30 C245 30 280 65 272 125 C285 190 300 230 280 262 C262 242 252 202 250 172 L140 172 C140 206 130 242 106 258 C96 222 114 182 120 120Z"),1,118,210],
+ [T("M162 250 C138 292 150 332 195 346 C232 356 252 342 266 330 L262 318 C246 330 226 336 206 328 C182 318 178 292 232 250Z"),4,180,300],
+ LINHA("M178 280 q8 -8 16 0 M196 296 q8 -8 16 0 M186 314 q8 -8 16 0"),
+ [T("M262 318 C285 292 320 292 336 302 C320 316 306 326 290 330 C306 340 316 360 310 376 C290 366 276 352 262 330Z"),10,300,312],
+ [T("M160 172 C150 200 150 236 160 256 L232 256 C242 236 242 200 230 172 C215 180 175 180 160 172Z"),14,196,235],
+ [T("M160 200 C160 182 192 182 194 200 C186 206 168 206 160 200Z"),6,0,0,1],[T("M196 200 C198 182 230 182 230 200 C222 206 204 206 196 200Z"),6,0,0,1],
+ [T("M228 190 C250 200 268 216 282 240 L274 248 C258 228 240 216 222 208Z"),14,0,0,1],[C(280,246,9),14,0,0,1],
+ [E(195,120,62,58),14,195,160],
+ [T("M135 110 C138 65 170 50 195 50 C225 50 255 68 256 110 C240 92 222 82 205 84 C195 96 180 100 165 98 C152 100 142 104 135 110Z"),1,195,68],
+ [ESTRELA(244,70,15),3,0,0,1],
+ ...OLHO(172,126,11,14),...OLHO(218,126,11,14),
+ [E(156,148,12,7),16,0,0,1],[E(234,148,12,7),16,0,0,1],
+ LINHA("M184 152 Q195 162 206 152")
+]},
+{nome:"Unicórnio Hacker",el:[
+ [R(0,0,400,400),17,25,30],
+ [FAIXA(200,250,172,192),1,30,240],[FAIXA(200,250,152,172),2,52,240],[FAIXA(200,250,132,152),3,72,240],[FAIXA(200,250,112,132),4,92,240],[FAIXA(200,250,92,112),5,0,0,1],
+ [NUVEM(52,262,1),11,0,0,1],[NUVEM(330,262,1),11,0,0,1],[ESTRELA(45,50,15),3,0,0,1],[ESTRELA(360,40,12),3,0,0,1],
+ [R(0,362,400,38),8,30,382],
+ [T("M135 218 C118 260 118 320 133 350 L267 350 C282 320 282 260 265 218Z"),11,145,300],
+ [T("M120 172 C115 122 135 92 160 87 C150 72 150 52 162 42 C175 57 180 72 180 84 C193 81 207 81 220 84 C220 72 225 57 238 42 C250 52 250 72 240 87 C265 92 285 122 280 172 C275 222 240 242 200 242 C160 242 125 222 120 172Z"),11,200,110],
+ [T("M160 78 C158 66 162 58 166 54 C172 64 174 72 172 82Z"),16,0,0,1],[T("M240 78 C242 66 238 58 234 54 C228 64 226 72 228 82Z"),16,0,0,1],
+ [T("M188 84 L200 18 L212 84 Q200 90 188 84Z"),3,200,62],LINHA("M192 70 L208 64 M195 52 L206 47"),
+ [T("M160 92 C138 86 116 102 122 128 C106 130 98 150 112 166 C120 144 136 122 168 112Z"),7,124,135],
+ [T("M168 112 C150 120 134 140 132 170 C118 172 112 190 122 204 C132 180 146 160 172 130Z"),6,0,0,1],
+ [T("M172 88 C180 70 200 70 204 86 C194 94 182 96 172 88Z"),9,0,0,1],
+ ...OLHO(168,170,14,18),...OLHO(232,170,14,18),
+ [E(146,200,14,8),16,0,0,1],[E(254,200,14,8),16,0,0,1],
+ LINHA("M190 212 Q200 222 210 212"),
+ [R(124,252,152,98,12),12,138,266],[R(135,263,130,76,6),4,200,322],
+ LINHA("M155 285 h45 M155 302 h70 M155 319 h35"),
+ [T("M100 348 L300 348 Q309 348 307 356 L301 364 Q299 368 292 368 L108 368 Q101 368 99 364 L93 356 Q91 348 100 348Z"),13,200,358],
+ [E(150,350,22,13),11,0,0,1],[E(250,350,22,13),11,0,0,1],
+ [T("M128 350 Q150 342 172 350"),6,0,0,2]
+]}
+];
+
+const DES=DESENHOS.map(x=>({nome:x.nome,el:x.el.map(([d,n,lx,ly,f])=>({d,g:n-1,c:[lx,ly],peq:f===1,decor:f===2}))}));
 let atual=0,cor=0,modo='num',hist=[];
-const LS=k=>'colorir-'+k, salvo=i=>JSON.parse(localStorage.getItem(LS(i))||'{}');
+const LS=k=>'colorir3-'+k, salvo=i=>JSON.parse(localStorage.getItem(LS(i))||'{}');
 const $=s=>document.querySelector(s);
-function svgDe(i,mini){const d=DES[i],f=salvo(i);return `<svg viewBox="0 0 400 400">${d.el.map((e,j)=>e.d.replace(/\/>$/,` data-j="${j}" fill="${f[j]||'#fff'}"/>`)).join('')}${!mini&&modo==='num'?d.el.map((e,j)=>e.peq?'':`<text x="${e.c[0]}" y="${e.c[1]}" font-size="${Math.max(3.2,Math.min(e.peq?6:8.5,Math.hypot(e.c[0]-200,e.c[1]-200)/(DES[i].el.length>300?16:13)))}" data-t="${j}">${f[j]?'':PAL[e.g][1]}</text>`).join(''):''}</svg>`}
-function lista(){$('#lista').innerHTML=DES.map((d,i)=>{const f=salvo(i),p=Math.round(Object.keys(f).length/d.el.length*100);return `<button class="${i===atual?'on':''}" data-i="${i}">${svgDe(i,1)}<span>${d.nome}<small>${d.el.length} partes · ${p}%</small></span></button>`}).join('');
+function svgDe(i,mini,prev){const d=DES[i],f=salvo(i);return `<svg viewBox="0 0 400 400">${d.el.map((e,j)=>e.decor?e.d.replace(/\/>$/,` fill="none" style="pointer-events:none;stroke-width:3;stroke-linecap:round"/>`):e.d.replace(/\/>$/,` data-j="${j}" fill="${prev?PAL[e.g][0]:(f[j]||'#fff')}"/>`)).join('')}${!mini&&!prev&&modo==='num'?d.el.map((e,j)=>e.peq||e.decor?'':`<text x="${e.c[0]}" y="${e.c[1]}" font-size="14" data-t="${j}">${f[j]?'':PAL[e.g][1]}</text>`).join(''):''}</svg>`}
+function lista(){$('#lista').innerHTML=DES.map((d,i)=>{const f=salvo(i),p=Math.round(Object.keys(f).length/d.el.length*100);return `<button class="${i===atual?'on':''}" data-i="${i}">${svgDe(i,1)}<span>${d.nome}<small>${d.el.filter(e=>!e.decor).length} partes · ${p}%</small></span></button>`}).join('');
  $('#lista').querySelectorAll('button').forEach(b=>b.onclick=()=>{atual=+b.dataset.i;hist=[];abre()})}
-function pal(){$('#pal').innerHTML=PAL.map(([c,n],i)=>`<div style="background:${c};${c==='#FFFFFF'?'color:#221E33;text-shadow:none':''}" class="${i===cor?'on':''}" data-i="${i}">${modo==='num'?n:''}</div>`).join('');
+function pal(){$('#pal').innerHTML=PAL.map(([c,n],i)=>`<div style="background:${c};${(()=>{const n=parseInt(c.slice(1),16),l=(0.3*(n>>16)+0.59*((n>>8)&255)+0.11*(n&255));return l>170?'color:#221E33;text-shadow:none':''})()}" class="${i===cor?'on':''}" data-i="${i}">${modo==='num'?n:''}</div>`).join('');
  $('#pal').querySelectorAll('div').forEach(b=>b.onclick=()=>{cor=+b.dataset.i;pal()});
- $('#dica').textContent=modo==='num'?'Cada número é uma cor. Escolha a cor e pinte as partes com o mesmo número. As partes pequenas sem número são de cor livre: escolha cores que combinem. Pense: onde está o padrão que se repete?':'Pinte do seu jeito! Tente fazer o desenho simétrico: o que você pinta de um lado, pinte igual do outro.'}
-function prog(){const d=DES[atual],f=salvo(atual);let ok=0;d.el.forEach((e,j)=>{if(f[j]&&(modo==='livre'||e.peq||f[j]===PAL[e.g][0]))ok++});const p=Math.round(ok/d.el.length*100);$('#pct').textContent=p+'%';$('#prog i').style.width=p+'%';
+ $('#dica').textContent=modo==='num'?'Cada número é uma cor. Escolha a cor e pinte as partes com o mesmo número. Partes sem número: cor livre. Dica: clique em 👀 para ver como fica.':'Pinte do seu jeito! Tente fazer o desenho simétrico: o que você pinta de um lado, pinte igual do outro.'}
+function prog(){const d=DES[atual],f=salvo(atual);let ok=0,tot=d.el.filter(e=>!e.decor).length;d.el.forEach((e,j)=>{if(e.decor)return;if(f[j]&&(modo==='livre'||e.peq||f[j]===PAL[e.g][0]))ok++});const p=Math.round(ok/tot*100);$('#pct').textContent=p+'%';$('#prog i').style.width=p+'%';
  if(p===100)$('#msg').textContent='🎉 Desenho completo! Escolha outro na lista.';}
 function separa(){const ts=[...document.querySelectorAll('#tela text')].filter(t=>t.textContent);for(let v=0;v<3;v++){const b=ts.map(t=>t.getBBox());let mud=0;
  for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++){const A=b[i],B=b[j],m=1.2;if(A.x-m<B.x+B.width&&B.x-m<A.x+A.width&&A.y-m<B.y+B.height&&B.y-m<A.y+A.height){[ts[i],ts[j]].forEach(t=>t.setAttribute('font-size',(+t.getAttribute('font-size')*.82).toFixed(2)));mud=1}}if(!mud)break}
@@ -95,5 +219,6 @@ let Z=1,CX=200,CY=200;function vb(){const w=400/Z;CX=Math.min(400-w/2,Math.max(w
 $('#zp').onclick=()=>{Z=Math.min(4,Z*1.5);vb()};$('#zm').onclick=()=>{Z=Math.max(1,Z/1.5);vb()};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [dx,dy]=b.dataset.p.split(',').map(Number);CX+=dx*60/Z;CY+=dy*60/Z;vb()});
 const abre0=abre;abre=function(){abre0();vb()};
+$('#ver').onclick=()=>{$('#mprev').innerHTML=svgDe(atual,1,1);$('#mprev svg').style.cssText='width:100%;height:100%';$('#mprev').querySelectorAll('*').forEach(x=>{if(x.tagName!=='svg'){x.style.stroke='#2B2340';if(!x.style.strokeWidth)x.style.strokeWidth='1.6'}});$('#modal').style.display='flex'};$('#mfecha').onclick=()=>$('#modal').style.display='none';
 pal();abre();
 </script></body></html>

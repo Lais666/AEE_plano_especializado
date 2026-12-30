@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Ateliê de Colorir</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} html,body{margin:0;height:100%;font-family:'Nunito',sans-serif;background:#F4EFE4;color:#221E33;overflow:hidden;user-select:none}
+#app{display:grid;grid-template-columns:200px 1fr 250px;grid-template-rows:minmax(0,1fr);height:100vh;gap:12px;padding:12px}
+.col{background:#fff;border-radius:16px;padding:12px;overflow:auto;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{font:700 20px 'Fredoka',sans-serif;margin:2px 0 10px}
+#lista button{display:block;width:100%;border:2px solid #E3DEEE;background:#fff;border-radius:12px;padding:6px;margin-bottom:8px;cursor:pointer;font:800 14px 'Nunito';color:#221E33}
+#lista button.on{border-color:#1D5BC0;background:#EEF3FC} #lista img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+#centro{min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden}
+#vis{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#palco{position:relative;transform-origin:center} #palco canvas{position:absolute;left:0;top:0;width:100%;height:100%} #cv{cursor:crosshair}
+#barra{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px}
+#barra button,.modo button{font:800 14px 'Nunito';border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:#EDE8F6;color:#221E33}
+.modo{display:flex;gap:6px;margin-bottom:10px} .modo button.on{background:#221E33;color:#fff} .modo button:disabled{opacity:.4;cursor:default}
+#pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pal div{aspect-ratio:1;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px #D7D2E4;display:flex;align-items:center;justify-content:center;font:800 15px 'Nunito'}
+#pal div.on{box-shadow:0 0 0 4px #221E33}
+#prog{height:14px;background:#EDE8F6;border-radius:8px;overflow:hidden;margin:6px 0} #prog i{display:block;height:100%;background:#12803F;width:0}
+#msg{font-weight:800;min-height:44px;margin-top:8px} .dica{font-size:13.5px;color:#5D5775;font-weight:600;margin-bottom:8px}
+#modal{display:none;position:fixed;inset:0;background:rgba(20,16,35,.6);align-items:center;justify-content:center;z-index:9}
+#modal>div{background:#fff;border-radius:18px;padding:16px;text-align:center} #modal img{width:min(72vh,560px);display:block;margin:8px auto}
+#carrega{position:absolute;font:800 20px 'Nunito';color:#5D5775}
+</style></head><body>
+<div id="app">
+ <div class="col"><h2>🖼️ Desenhos</h2><div id="lista"></div></div>
+ <div id="centro"><div id="vis"><div id="carrega">Carregando…</div><div id="palco"><canvas id="cv"></canvas><canvas id="num" style="pointer-events:none"></canvas></div></div>
+  <div id="barra"><button id="ver">👀 Ver como fica</button><button id="zm">🔍 −</button><button id="zp">🔍 +</button><button data-p="-1,0">◀</button><button data-p="0,-1">▲</button><button data-p="0,1">▼</button><button data-p="1,0">▶</button><button id="desf">↶ Desfazer</button><button id="limpa">🧽 Limpar</button><button id="baixa">💾 Salvar imagem</button></div></div>
+ <div class="col">
+  <h2>🎨 Cores</h2>
+  <div class="modo"><button data-m="num">🔢 Por número</button><button data-m="livre" class="on">✨ Livre</button></div>
+  <div class="dica" id="dica"></div>
+  <div id="pal"></div>
+  <div style="margin-top:12px;font-weight:800">Progresso: <span id="pct">0%</span></div><div id="prog"><i></i></div>
+  <div id="msg"></div>
+ </div>
+</div>
+<div id="modal"><div><div style="font:700 20px Fredoka">Assim fica pintado 🎨</div><img id="mimg" alt=""><button id="mfecha" style="font:800 16px Nunito;border:0;border-radius:10px;padding:10px 18px;background:#221E33;color:#fff;cursor:pointer">Fechar e pintar</button></div></div>
+<script>
+const DES=[["gato","Gatinho Programador"],["calopsita","Calopsita Fofa"],["boneca","Boneca Desenvolvedora"],["sereia","Sereia do Código"]];
+const PAL=["#E53935","#FB8C00","#FDD835","#43A047","#1E88E5","#8E24AA","#EC407A","#6D4C41","#26C6DA","#9CCC65","#FFFFFF","#37474F","#B0BEC5","#FFD7B5","#BBDEFB","#F8BBD0","#E1BEE7","#FFF59D","#A5D6A7","#FFCC80"];
+const $=s=>document.querySelector(s), cv=$('#cv'), cx=cv.getContext('2d',{willReadFrequently:true}), nc=$('#num'), nx=nc.getContext('2d');
+let W=0,H=0,linha,lab,nReg=0,regPx,regCor,regPos,orig,fills={},hist=[],atual=0,cor=0,modo='livre',temCor=false,Z=1,PX=0,PY=0;
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const LS=()=>'colorir-ia-'+DES[atual][0];
+function carregaImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function abre(k){
+ atual=k;$('#carrega').style.display='block';$('#palco').style.visibility='hidden';
+ const [img,ic]=await Promise.all([carregaImg('img/'+DES[k][0]+'.png'),carregaImg('img/'+DES[k][0]+'-cor.png')]);
+ W=img.width;H=img.height;cv.width=nc.width=W;cv.height=nc.height=H;
+ cx.drawImage(img,0,0);orig=cx.getImageData(0,0,W,H);const d=orig.data;
+ linha=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const l=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;linha[i]=l<150?1:0}
+ lab=new Int32Array(W*H).fill(-1);regPx=[];const st=new Int32Array(W*H);nReg=0;
+ for(let s=0;s<W*H;s++){if(linha[s]||lab[s]>=0)continue;let n=0,top=0;st[top++]=s;lab[s]=nReg;const px=[];
+  while(top){const p=st[--top];px.push(p);n++;const x=p%W,y=(p/W)|0;
+   if(x>0){const q=p-1;if(!linha[q]&&lab[q]<0){lab[q]=nReg;st[top++]=q}}if(x<W-1){const q=p+1;if(!linha[q]&&lab[q]<0){lab[q]=nReg;st[top++]=q}}
+   if(y>0){const q=p-W;if(!linha[q]&&lab[q]<0){lab[q]=nReg;st[top++]=q}}if(y<H-1){const q=p+W;if(!linha[q]&&lab[q]<0){lab[q]=nReg;st[top++]=q}}}
+  regPx.push(px);nReg++}
+ /* regiões pequenas demais ou o fundo externo continuam pintáveis, mas não contam/numeram se minúsculas */
+ temCor=!!ic;regCor=[];regPos=[];
+ if(temCor){const c2=document.createElement('canvas');c2.width=W;c2.height=H;const x2=c2.getContext('2d');x2.drawImage(ic,0,0,W,H);const cd=x2.getImageData(0,0,W,H).data;
+  const P=PAL.map(hex);
+  for(let r=0;r<nReg;r++){const px=regPx[r];if(px.length<400){regCor.push(-1);regPos.push(null);continue}
+   const cont=new Array(PAL.length).fill(0);for(let k=0;k<px.length;k+=3){const p=px[k]*4,rr=cd[p],gg=cd[p+1],bb=cd[p+2];if(rr+gg+bb<120)continue;let b=0,bd=1e9;P.forEach((c,i)=>{const dd=(c[0]-rr)**2+(c[1]-gg)**2+(c[2]-bb)**2;if(dd<bd){bd=dd;b=i}});cont[b]++}
+   regCor.push(cont.indexOf(Math.max(...cont)));
+   /* ponto mais distante da borda (para o número) */
+   let best=px[0],bv=-1;const set=new Set();for(let k=0;k<px.length;k+=5){const p=px[k],x=p%W,y=(p/W)|0;let dmin=40;for(let a=0;a<8;a++){const dx=Math.cos(a*Math.PI/4),dy=Math.sin(a*Math.PI/4);for(let t=1;t<40;t++){const xx=Math.round(x+dx*t),yy=Math.round(y+dy*t);if(xx<0||yy<0||xx>=W||yy>=H||lab[yy*W+xx]!==r){if(t<dmin)dmin=t;break}}}if(dmin>bv){bv=dmin;best=p}}
+   regPos.push(bv>=13?[best%W,(best/W)|0,Math.max(24,Math.min(40,bv*1.4))]:null)}}
+ document.querySelector('[data-m="num"]').disabled=!temCor;if(!temCor&&modo==='num')mudaModo('livre');
+ fills=JSON.parse(localStorage.getItem(LS())||'{}');hist=[];redesenha();Z=1;PX=PY=0;ajusta();
+ $('#carrega').style.display='none';$('#palco').style.visibility='visible';$('#msg').textContent='';lista();pal();
+}
+function pinta(r,c){const d=cx.getImageData(0,0,W,H),a=d.data,[R,G,B]=c?hex(c):[255,255,255];for(const p of regPx[r]){a[p*4]=R;a[p*4+1]=G;a[p*4+2]=B}cx.putImageData(d,0,0)}
+function redesenha(){const d=new ImageData(new Uint8ClampedArray(orig.data),W,H),a=d.data;
+ for(const r in fills){const [R,G,B]=hex(fills[r]);for(const p of regPx[r]){a[p*4]=R;a[p*4+1]=G;a[p*4+2]=B}}cx.putImageData(d,0,0);numeros();prog()}
+function numeros(){nx.clearRect(0,0,W,H);if(modo!=='num')return;nx.textAlign='center';nx.textBaseline='middle';
+ regPos.forEach((q,r)=>{if(!q||fills[r])return;nx.font=`800 ${q[2]}px Nunito`;nx.lineWidth=5;nx.strokeStyle='#fff';nx.strokeText(regCor[r]+1,q[0],q[1]);nx.fillStyle='#4A4362';nx.fillText(regCor[r]+1,q[0],q[1])})}
+function prog(){let tot=0,ok=0;for(let r=0;r<nReg;r++){if(regPx[r].length<400)continue;if(modo==='num'&&!regPos[r])continue;tot++;if(fills[r]&&(modo==='livre'||!temCor||regCor[r]<0||fills[r]===PAL[regCor[r]]))ok++}
+ const p=tot?Math.round(ok/tot*100):0;$('#pct').textContent=p+'%';$('#prog i').style.width=p+'%';if(p===100)$('#msg').textContent='🎉 Desenho completo! Escolha outro.'}
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H),r=lab[y*W+x];if(r===undefined||r<0)return;
+ const c=PAL[cor];hist.push([r,fills[r]]);fills[r]=c;localStorage.setItem(LS(),JSON.stringify(fills));pinta(r,c);numeros();prog();
+ if(modo==='num'&&regPos[r]&&c!==PAL[regCor[r]])$('#msg').textContent=`Hum… essa parte é o número ${regCor[r]+1}. Confira a cor! 🤔`;else if(!$('#msg').textContent.startsWith('🎉'))$('#msg').textContent=''});
+function ajusta(){const v=$('#vis'),s=Math.min(v.clientWidth,v.clientHeight)-10;$('#palco').style.width=$('#palco').style.height=s+'px';$('#palco').style.transform=`translate(${PX}px,${PY}px) scale(${Z})`}
+addEventListener('resize',ajusta);
+$('#zp').onclick=()=>{Z=Math.min(4,Z*1.4);ajusta()};$('#zm').onclick=()=>{Z=Math.max(1,Z/1.4);if(Z===1)PX=PY=0;ajusta()};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [dx,dy]=b.dataset.p.split(',').map(Number);PX-=dx*80;PY-=dy*80;ajusta()});
+$('#desf').onclick=()=>{const h=hist.pop();if(!h)return;if(h[1])fills[h[0]]=h[1];else delete fills[h[0]];localStorage.setItem(LS(),JSON.stringify(fills));redesenha()};
+$('#limpa').onclick=()=>{if(confirm('Apagar as cores deste desenho?')){fills={};hist=[];localStorage.removeItem(LS());redesenha()}};
+$('#baixa').onclick=()=>{const a=document.createElement('a');a.download=DES[atual][1]+'.png';a.href=cv.toDataURL();a.click()};
+$('#ver').onclick=()=>{$('#mimg').src='img/'+DES[atual][0]+(temCor?'-cor':'')+'.png';$('#modal').style.display='flex'};$('#mfecha').onclick=()=>$('#modal').style.display='none';
+function mudaModo(m){modo=m;document.querySelectorAll('.modo button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));pal();if(orig){numeros();prog()}}
+document.querySelectorAll('.modo button').forEach(b=>b.onclick=()=>{if(!b.disabled)mudaModo(b.dataset.m)});
+function pal(){const lum=c=>{const [r,g,b]=hex(c);return .3*r+.59*g+.11*b};
+ $('#pal').innerHTML=PAL.map((c,i)=>`<div style="background:${c};color:${lum(c)>170?'#221E33':'#fff'}" class="${i===cor?'on':''}" data-i="${i}">${modo==='num'?i+1:''}</div>`).join('');
+ $('#pal').querySelectorAll('div').forEach(b=>b.onclick=()=>{cor=+b.dataset.i;pal()});
+ $('#dica').textContent=modo==='num'?'Cada número é uma cor. Pinte cada parte com a cor do número. Partes pequenas sem número: cor livre. Clique em 👀 para ver como fica.':'Escolha uma cor e clique numa parte do desenho para pintar. Use o 🔍 para as partes pequenas.'}
+function lista(){$('#lista').innerHTML=DES.map(([f,n],i)=>`<button class="${i===atual?'on':''}" data-i="${i}"><img src="img/${f}.png" alt="">${n}</button>`).join('');
+ $('#lista').querySelectorAll('button').forEach(b=>b.onclick=()=>abre(+b.dataset.i))}
+(async()=>{const ok=[];for(const d of DES){if(await carregaImg('img/'+d[0]+'.png'))ok.push(d)}DES.length=0;DES.push(...ok);pal();abre(0)})();
+</script></body></html>
