@@ -9,5 +9,6 @@ O computador é usado como ferramenta de aprendizagem, não para ensinar program
   - [Aula 03 — Programas e janelas](aula-03/): 106 slides; clique duplo, abrir e fechar, minimizar e trazer de volta, maximizar, menu e botões.
   - [Aula 04 — Imagens, jogos e Paint](aula-04/): 80 slides; abrir fotos na pasta, setinhas, jogos de lógica, primeiro desenho no Paint.
   - [Aula 05 — O teclado](aula-05/): 82 slides; letras, números, teclas especiais, lógica com teclas, frases e parágrafos com cronômetro, o próprio nome.
+  - [Aula 06 — Arquivos e pastas](aula-06/): 56 slides; explorador e Bloco de Notas simulados, salvar, localizar por pistas, criar pastas, organizar, raciocínio lógico.
 
 Os slides usam o motor `deck` (pasta `aula-01/deck`). Abra `aula-01/index.html` no navegador, avance com →, tecla O mostra a visão geral e F a tela cheia.
