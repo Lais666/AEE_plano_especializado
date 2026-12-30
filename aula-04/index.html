@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 04 — Imagens, jogos e Paint</title>
+<meta name="claude:search" content="Aula animada com o robô Bit: abrir imagens numa pasta, ver a próxima foto, jogos educativos de cores e bichos, e o primeiro desenho num mini Paint dentro do slide, com o botão Limpar e Não salvar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  body { --papel:#FFF8E7; --papel2:#FFEFC8; --acento:#B85300; --tit:'Fredoka','Comic Sans MS','Segoe UI',sans-serif; --txt:'Fredoka','Segoe UI',sans-serif;
+         --azul:#1D5BC0; --laranja:#B85300; --verde:#12803F; --roxo:#7432BD; --rosa:#C8124F; --amarelo:#FFC83D; }
+
+  .slide > * { position:absolute; }
+  .bolha { border-radius:50%; opacity:.7; z-index:0; animation: flut 6s ease-in-out infinite; }
+  @keyframes flut { 50% { transform: translateY(-30px) } }
+  .t { font:700 110px/1.05 var(--tit); color:#2B2340; text-align:center; left:0; right:0; }
+  .t2 { font:600 54px/1.25 var(--txt); color:#2B2340; text-align:center; left:80px; right:80px; }
+  .cor { color: var(--c, var(--acento)); }
+  .peca { width:520px; height:440px; }
+  .peca svg, .masc svg { width:100%; height:100%; }
+  .centro { left:0; right:0; margin:0 auto; }
+  .pula { animation: pula 1.4s ease-in-out infinite; }
+  @keyframes pula { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-28px) } }
+  .balanca { animation: bal 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes bal { 0%,100%{ rotate:-6deg } 50%{ rotate:6deg } }
+  .sombra svg { filter: brightness(0); opacity:.85; }
+  .masc { width:300px; height:330px; }
+  .masc .olho { animation: pisca 4s infinite; transform-origin:center; transform-box:fill-box; }
+  @keyframes pisca { 0%,92%,100%{ transform:scaleY(1) } 95%{ transform:scaleY(.1) } }
+  .masc .braco { animation: acena 1s ease-in-out infinite; transform-origin: 20% 90%; transform-box: fill-box; }
+  @keyframes acena { 50% { rotate: -30deg } }
+  .balao { background:#fff; border:5px solid #2B2340; border-radius:40px; padding:40px 50px; font:600 58px/1.25 var(--txt); color:#2B2340; box-shadow:10px 10px 0 #2B2340; }
+  .balao:after { content:""; position:absolute; left:-46px; top:90px; border:24px solid transparent; border-right-color:#2B2340; }
+  .letras { left:0; right:0; top:620px; display:flex; justify-content:center; gap:18px; }
+  .letras b { font:700 110px/1 var(--tit); width:130px; height:150px; display:flex; align-items:center; justify-content:center; border-radius:28px; color:#fff; background:var(--c); box-shadow:0 10px 0 rgba(0,0,0,.18); }
+  .btns { left:0; right:0; display:flex; justify-content:center; gap:60px; }
+  .bt { font:700 64px/1 var(--tit); padding:34px 70px; border-radius:40px; border:0; color:#fff; cursor:pointer; box-shadow:0 12px 0 rgba(0,0,0,.2); transition: transform .15s; }
+  .bt:hover { transform: scale(1.08); } .bt:active { transform: translateY(8px); box-shadow:0 4px 0 rgba(0,0,0,.2); }
+  .bt.sim { background:var(--verde); } .bt.nao { background:var(--rosa); }
+  .ops { left:120px; right:120px; top:300px; display:flex; justify-content:center; gap:40px; }
+  .op { width:400px; height:400px; background:#fff; border-radius:40px; border:6px solid #E8DCC0; cursor:pointer; padding:30px; transition: transform .2s; box-shadow:0 12px 0 #E8DCC0; }
+  .op:hover { transform: scale(1.06) rotate(-2deg); }
+  .op.certo { border-color:var(--verde); background:#E4FBEA; animation: festa .6s; }
+  .op.erro, .bt.erro { animation: treme .4s; }
+  @keyframes festa { 50% { transform: scale(1.18) rotate(4deg) } }
+  @keyframes treme { 25%{ translate:-16px } 75%{ translate:16px } }
+  .msg { left:0; right:0; top:770px; text-align:center; font:700 60px/1 var(--tit); min-height:70px; }
+  .msg.ok { color:var(--verde); } .msg.nao { color:var(--laranja); }
+  .estrelaG { width:420px; height:420px; color:var(--amarelo); }
+  .estrelaG svg { width:100%; height:100%; filter: drop-shadow(0 14px 0 #E0A300); }
+  .gira2 { animation: gira2 6s linear infinite; } @keyframes gira2 { to { rotate: 360deg } }
+  .rot { left:80px; right:80px; top:250px; display:grid; grid-template-columns:repeat(4,1fr); gap:30px; }
+  .rot div { background:#fff; border-radius:34px; height:270px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; font:700 34px/1.1 var(--tit); text-align:center; color:#2B2340; border-bottom:12px solid var(--c); padding:10px; }
+  .rot i { font-style:normal; font-size:80px; }
+  .mesa { left:110px; right:110px; top:240px; display:grid; grid-template-columns:repeat(5,1fr); gap:24px; }
+  .carta { height:240px; perspective:900px; cursor:pointer; }
+  .carta .in { position:relative; width:100%; height:100%; transition: transform .5s; transform-style:preserve-3d; }
+  .carta.vira .in { transform: rotateY(180deg); }
+  .carta .fr, .carta .vs { position:absolute; inset:0; border-radius:28px; backface-visibility:hidden; display:flex; align-items:center; justify-content:center; }
+  .carta .vs { background: repeating-linear-gradient(45deg, var(--roxo) 0 24px, #B27CF0 24px 48px); color:#fff; font:700 110px/1 var(--tit); }
+  .carta .fr { background:#fff; transform: rotateY(180deg); padding:16px; border:6px solid #E8DCC0; }
+  .carta .fr svg { width:85%; height:85%; } .carta .fr span { font:700 50px/1 var(--tit); color:#2B2340; }
+  .carta.par .fr { border-color:var(--verde); background:#E4FBEA; }
+  .alvos { left:110px; right:110px; top:220px; display:grid; grid-template-columns:repeat(4,1fr); gap:30px; }
+  .alvo { background:#fff; border:6px dashed #E0CFA4; border-radius:34px; height:400px; display:flex; flex-direction:column; align-items:center; padding:18px; gap:14px; }
+  .alvo svg { width:100%; height:240px; } .vaga { width:90%; height:90px; border-radius:20px; background:var(--papel2); display:flex; align-items:center; justify-content:center; }
+  .alvo.feito { border-style:solid; border-color:var(--verde); background:#E4FBEA; }
+  .nomes { left:0; right:0; top:690px; display:flex; gap:30px; justify-content:center; }
+  .nome { font:700 52px/1 var(--tit); padding:22px 40px; border-radius:26px; color:#fff; cursor:grab; box-shadow:0 10px 0 rgba(0,0,0,.18); }
+  .vaga .nome { font-size:40px; padding:14px 26px; box-shadow:none; cursor:default; }
+  .confete { position:fixed; width:18px; height:26px; top:-30px; z-index:99; pointer-events:none; animation: cai 2.2s linear forwards; }
+  @keyframes cai { to { transform: translateY(110vh) rotate(720deg); } }
+  .num { right:90px; top:60px; font:700 40px/1 var(--tit); color:#fff; background:var(--c, var(--acento)); padding:14px 28px; border-radius:30px; }
+  .cert { left:200px; right:200px; top:110px; bottom:110px; background:#fff; border:14px solid var(--amarelo); border-radius:50px; box-shadow: 0 0 0 10px #fff, 0 0 0 18px var(--laranja); }
+  .etq { font:700 46px/1 var(--tit); color:#fff; background:var(--c); padding:14px 28px; border-radius:22px; box-shadow:0 8px 0 rgba(0,0,0,.18); }
+  .op.peq { width:300px; height:300px; display:flex; align-items:center; justify-content:center; }
+  .op.mini { width:200px; height:200px; display:flex; align-items:center; justify-content:center; padding:0; }
+  .letraG { font:700 170px/1 var(--tit); } .op.mini .letraG { font-size:120px; }
+  .corNome { font:700 50px/1 var(--tit); color:#fff; text-transform:uppercase; }
+  .fila { left:100px; right:100px; top:200px; height:320px; display:flex; justify-content:center; gap:40px; }
+  .fila > div { width:300px; height:300px; } .fila svg { width:100%; height:100%; }
+  .num { z-index:2; top:auto !important; bottom:60px; }
+
+  .passoN { left:60px; top:120px; width:110px; height:110px; border-radius:50%; background:var(--c); color:#fff; font:700 70px/110px var(--tit); text-align:center; box-shadow:0 8px 0 rgba(0,0,0,.18); }
+  .alvoPulse { position:absolute; width:130px; height:130px; border-radius:50%; border:10px solid #C8124F; box-shadow:0 0 0 8px rgba(255,79,129,.3); animation: pulso 1s ease-in-out infinite; z-index:3; pointer-events:none; }
+  @keyframes pulso { 0%,100%{ transform:translate(-50%,-50%) scale(.9) } 50%{ transform:translate(-50%,-50%) scale(1.2) } }
+  .carrega { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#2B2340; border-radius:30px; }
+  .carrega.mini { border-radius:20px; }
+  .roda { width:40%; aspect-ratio:1; border-radius:50%; border:14px solid rgba(255,255,255,.2); border-top-color:#0A7A80; animation: gira2 1s linear infinite; }
+  .contaG { left:0; right:0; top:220px; text-align:center; font:700 330px/1 var(--tit); color:var(--laranja); }
+  .ordem { left:80px; right:80px; top:220px; display:grid; grid-template-columns:repeat(4,1fr); gap:30px; }
+  .cartao { position:relative; background:#fff; border:6px solid #E8DCC0; border-radius:34px; height:440px; padding:24px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; cursor:pointer; box-shadow:0 12px 0 #E8DCC0; transition: transform .2s; }
+  .cartao:hover { transform: scale(1.04); }
+  .cartao svg, .cartao .carrega { width:100%; height:240px; }
+  .cartao b { font:700 36px/1.1 var(--tit); text-align:center; color:#2B2340; }
+  .cartao .sel { position:absolute; top:-30px; left:-20px; width:80px; height:80px; border-radius:50%; background:var(--verde); color:#fff; font:700 50px/80px var(--tit); text-align:center; transform:scale(0); transition: transform .3s var(--mola); }
+  .cartao.feito { border-color:var(--verde); background:#E4FBEA; } .cartao.feito .sel { transform:scale(1); }
+  .cartao.erro { animation: treme .4s; }
+  .menuE { width:100%; height:100%; background:#fff; border:6px solid #2B2340; border-radius:30px; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:30px; font:700 50px/1 var(--tit); }
+  .menuE div { padding:18px 24px; border-radius:18px; } .menuE .on { background:#FFE0E8; outline:6px solid var(--rosa); }
+  .op.sn { width:440px; height:150px; display:flex; align-items:center; justify-content:center; font:700 60px/1 var(--tit); color:#fff; border:0; box-shadow:0 12px 0 rgba(0,0,0,.2); padding:0; }
+  .op.sn.sim { background:var(--verde); } .op.sn.nao { background:var(--rosa); }
+  .op.sn.certo { outline:10px solid #FFC83D; }
+  .op.txt { flex-direction:column; gap:10px; width:340px; } .op.txt i { font-style:normal; font-size:110px; } .op.txt b { font:700 52px/1 var(--tit); color:#2B2340; }
+  .op.rap { width:300px; height:300px; }
+  .emojiG { left:0; right:0; top:180px; text-align:center; font-size:220px; line-height:1; }
+  /* simulador */
+  .pc { left:280px; top:200px; width:1040px; height:600px; }
+  .pc-tela { position:absolute; left:220px; top:0; width:760px; height:440px; background:#2B2340; border-radius:30px; padding:22px; }
+  .pc-tela > div { position:absolute; inset:22px; border-radius:14px; display:none; overflow:hidden; }
+  .pc[data-e="off"] .pc-off, .pc[data-e="load"] .pc-load, .pc[data-e="desk"] .pc-desk, .pc[data-e="bye"] .pc-bye { display:flex; }
+  .pc-off { background:#0d0d12; }
+  .pc-load, .pc-bye { background:#0B3A75; flex-direction:column; align-items:center; justify-content:center; gap:30px; color:#fff; font:700 40px var(--tit); }
+  .pc-load .roda { width:110px; }
+  .pc-desk { background: linear-gradient(#7FC8FF 0 60%, #12803F 60%); flex-direction:column; }
+  .pc-icons { display:flex; flex-direction:column; gap:14px; padding:18px; font-size:54px; }
+  .pc-icons span { display:flex; flex-direction:column; align-items:center; width:120px; } .pc-icons i { font:600 18px var(--tit); font-style:normal; color:#fff; text-shadow:0 2px 3px #000; }
+  .pc-barra { position:absolute; left:0; right:0; bottom:0; height:64px; background:rgba(20,20,40,.85); display:flex; align-items:center; padding:0 12px; }
+  .pc-iniciar { width:52px; height:52px; cursor:pointer; transition: transform .2s; } .pc-iniciar:hover { transform:scale(1.15); }
+  .pc-hora { margin-left:auto; color:#fff; font:600 24px var(--tit); }
+  .pc-menu { position:absolute; left:10px; bottom:74px; width:330px; background:#fff; border-radius:18px; padding:18px; display:none; flex-direction:column; gap:10px; box-shadow:0 10px 30px rgba(0,0,0,.35); font:700 28px var(--tit); }
+  .pc-menu.abre { display:flex; animation: pop .4s var(--mola); }
+  .pc-energia, .pc-opc div { padding:12px 16px; border-radius:12px; background:#F1F4FA; cursor:pointer; } .pc-energia:hover, .pc-opc div:hover { background:#DCE8FF; }
+  .pc-opc { display:none; flex-direction:column; gap:8px; padding-left:18px; } .pc-opc.abre { display:flex; }
+  .pc-pe { position:absolute; left:550px; top:440px; width:100px; height:80px; background:#2B2340; }
+  .pc-pe:after { content:""; position:absolute; left:-70px; bottom:-20px; width:240px; height:26px; border-radius:13px; background:#2B2340; }
+  .pc-gab { position:absolute; left:0; top:60px; width:170px; height:420px; background:var(--roxo); border:7px solid #2B2340; border-radius:26px; }
+  .pc-btn { position:absolute; left:35px; top:40px; width:86px; height:86px; border-radius:50%; background:#fff; border:7px solid #2B2340; font:700 48px/72px var(--tit); text-align:center; color:var(--verde); cursor:pointer; animation: pulso2 1.4s infinite; }
+  @keyframes pulso2 { 50% { box-shadow:0 0 0 18px rgba(32,177,90,.35); } }
+  .pc:not([data-e="off"]) .pc-btn { animation:none; }
+  .pc-led { position:absolute; left:70px; top:150px; width:18px; height:18px; border-radius:50%; background:#555; }
+  .pc:not([data-e="off"]) .pc-led { background:#20E070; box-shadow:0 0 14px #20E070; }
+  .pc-dica { position:absolute; left:220px; right:60px; top:540px; text-align:center; font:700 40px/1.2 var(--tit); color:#2B2340; }
+  .nbw { position:absolute; } .nbw > svg { width:100%; height:100%; }
+  .zonas .z { position:absolute; border-radius:12px; cursor:pointer; transition: background .2s; }
+  .zonas .z:hover { background:rgba(47,128,237,.25); outline:4px dashed #1D5BC0; }
+  .zonas .z.certo { background:rgba(32,177,90,.35); outline:6px solid #12803F; } .zonas .z.erro { background:rgba(255,79,129,.3); animation: treme .4s; }
+  .tp { left:120px; top:240px; width:700px; height:440px; background:#E6E9F0; border:10px solid #2B2340; border-radius:40px; }
+  .tp-dedo { position:absolute; font-size:150px; left:60px; top:120px; animation: desliza 3s ease-in-out infinite; }
+  @keyframes desliza { 0%,100%{ transform:translate(0,0) } 40%{ transform:translate(380px,60px) } 55%{ transform:translate(380px,60px) scale(.85) } 60%{ transform:translate(380px,60px) } }
+  .pc.note { left:330px; top:170px; width:940px; height:600px; }
+  .note .pc-tela { left:170px; top:0; width:600px; height:360px; border-radius:26px 26px 6px 6px; }
+  .nb-base { position:absolute; left:60px; top:360px; width:820px; height:170px; background:#C9CED8; border:7px solid #2B2340; border-radius:10px 10px 40px 40px; clip-path:none; }
+  .nb-teclas { position:absolute; left:90px; top:16px; width:560px; height:76px; background:#2B2340; border-radius:10px; display:grid; grid-template-columns:repeat(12,1fr); gap:5px; padding:8px; }
+  .nb-teclas i { background:#fff; border-radius:4px; opacity:.85; }
+  .nb-touch { position:absolute; left:300px; top:104px; width:200px; height:52px; background:#E6E9F0; border:5px solid #2B2340; border-radius:10px; }
+  .note .pc-btn { left:auto; right:60px; top:18px; width:64px; height:64px; font-size:32px; line-height:50px; border-width:6px; }
+  .note .pc-led { left:30px; top:auto; bottom:18px; width:14px; height:14px; }
+  .nb-tampa, .nb-fechar { position:absolute; display:none; align-items:center; justify-content:center; font:700 40px var(--tit); color:#fff; cursor:pointer; border-radius:20px; z-index:4; }
+  .nb-tampa { left:60px; top:300px; width:820px; height:70px; background:#8C95A8; border:7px solid #2B2340; animation: pulso2 1.4s infinite; }
+  .nb-fechar { left:200px; top:40px; width:540px; height:70px; font-size:32px; background:var(--rosa); animation: pulso2 1.4s infinite; }
+  .pc.note[data-e="fechado"] .pc-tela { display:none; } .pc.note[data-e="fechado"] .nb-tampa { display:flex; }
+  .pc[data-e="fecha"] .pc-off { display:flex; } .pc.note[data-e="fecha"] .nb-fechar { display:flex; }
+  .pc.note[data-e="fechado"] .pc-btn, .pc.note[data-e="fecha"] .pc-btn { animation:none; }
+  .note .pc-dica { left:0; right:0; top:550px; }
+  #revisao .rot div { height:230px; }
+  .dk { left:160px; top:180px; width:1100px; height:560px; border-radius:26px; border:12px solid #2B2340; overflow:hidden; background:linear-gradient(#7FC8FF 0 62%, #20B15A 62%); box-shadow:0 18px 0 rgba(0,0,0,.12); }
+  .dk .z { position:absolute; cursor:pointer; border-radius:14px; transition: background .2s, outline .2s; }
+  .dk .z:hover { outline:5px dashed #fff; }
+  .dk-papel { inset:0; }
+  .dk-icones { position:absolute; left:14px; top:12px; display:flex; flex-direction:column; gap:8px; }
+  .dk-ic { position:relative !important; width:120px; height:100px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .dk-ic span { font-size:56px; line-height:1; } .dk-ic i { font:700 19px var(--tit); font-style:normal; color:#fff; background:rgba(20,20,40,.8); padding:2px 8px; border-radius:8px; margin-top:4px; }
+  .dk-barra { left:0; right:0; bottom:0; height:64px; background:rgba(20,20,40,.92); border-radius:0 !important; display:flex; align-items:center; gap:14px; padding:0 10px; }
+  .dk-iniciar { position:relative !important; width:52px; height:52px; } .dk-iniciar svg { width:100%; height:100%; }
+  .dk-fix { font-size:36px; }
+  .dk-relogio { position:relative !important; margin-left:auto; color:#fff; text-align:right; padding:2px 10px; display:flex; flex-direction:column; }
+  .dk-relogio b { font:700 24px var(--tit); } .dk-relogio small { font:600 15px var(--tit); opacity:.85; }
+  .dk-seta { left:640px; top:250px; width:50px; height:50px; } .dk-seta svg { width:100%; height:100%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .dk .z.certo { background:rgba(32,177,90,.45) !important; outline:6px solid #12803F; }
+  .dk .z.erro { background:rgba(200,18,79,.35); animation: treme .4s; }
+  .dk .z.passou { background:rgba(255,200,61,.6); outline:6px solid #B85300; }
+  .relogioG { left:0; right:0; top:240px; margin:0 auto; width:520px; text-align:center; background:#2B2340; color:#fff; font:700 180px/1.3 var(--tit); border-radius:40px; }
+  .op.txtH { width:260px; } .op.txtH b { font:700 70px/1 var(--tit); color:#2B2340; }
+  .op.icq { flex-direction:column; gap:10px; width:320px; } .op.icq span { font-size:130px; line-height:1; } .op.icq b { font:700 40px/1 var(--tit); color:#2B2340; }
+  .sombraE { filter: brightness(0); opacity:.85; }
+  .caca { left:120px; top:200px; width:1360px; height:490px; background:#fff; border:8px dashed #E0CFA4; border-radius:40px; overflow:hidden; }
+  .alvoE { position:absolute; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#FFF1C2; border:6px solid #B85300; transition: left .35s var(--mola), top .35s var(--mola), transform .2s; }
+  .alvoE.pega { transform: scale(1.3); background:#C9F5D8; border-color:#12803F; }
+  .placarC { position:absolute; right:24px; top:18px; font:700 40px var(--tit); color:#2B2340; }
+  .paleta { left:0; right:0; top:805px; display:flex; justify-content:center; gap:26px; }
+  .cor-bt { width:110px; height:64px; border-radius:18px; border:6px solid #2B2340; cursor:pointer; transition: transform .2s; } .cor-bt:hover { transform: scale(1.15); } .cor-bt.on { outline:6px solid #B85300; outline-offset:4px; }
+  #papel-jogo .dk { top:150px; height:560px; } #papel-jogo .msg { top:722px !important; }
+  .alvoPulse { z-index:10 !important; }
+  .jan { position:absolute; left:200px; top:40px; width:760px; height:400px; background:#fff; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.35); display:none; overflow:hidden; z-index:5; border:3px solid #2B2340; }
+  .jan.on { display:block; animation: abreJ .35s var(--mola); }
+  @keyframes abreJ { from { transform: scale(.2); opacity:0; } }
+  .jt { height:56px; background:#E8EEF8; display:flex; align-items:center; gap:12px; padding-left:16px; font:700 28px var(--tit); color:#2B2340; }
+  .jt span { font-size:32px; } .jt b { flex:1; }
+  .jb, .jx { width:66px; height:56px; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:28px; color:#2B2340; }
+  .jx { background:#C8124F; color:#fff; cursor:pointer; } .jx:hover { background:#9E0A3C; }
+  .jc { position:absolute; top:56px; left:0; right:0; bottom:0; padding:24px; font:600 28px var(--tit); color:#2B2340; }
+  .jv { text-align:center; font-size:120px; line-height:1.2; } .jv p { font-size:36px; margin:10px 0 0; }
+  .jg { display:flex; gap:34px; flex-wrap:wrap; } .jg div { width:150px; text-align:center; font-size:26px; } .jg span { display:block; font-size:80px; }
+  .jpc { display:flex; gap:12px; margin-bottom:14px; } .jpc i { width:40px; height:40px; border-radius:50%; border:3px solid #2B2340; }
+  .jpt { border:3px dashed #BBB; height:220px; font-size:110px; display:flex; align-items:center; justify-content:center; }
+  .ji { background:#F1F1F1; border-radius:30px; padding:8px 20px; font-size:26px; margin-bottom:24px; }
+  .dk-ic.selec { background:rgba(47,128,237,.5) !important; outline:4px solid #1D5BC0; }
+  .op.xop b { color:#C8124F; }
+  .balaoE { background:#FFE3EC !important; border-color:#C8124F !important; cursor:pointer; }
+  .tp-dedo.duplo { animation: tumtum 1.6s infinite; }
+  @keyframes tumtum { 0%,100%,30%,60% { transform: translateY(0); } 15%,45% { transform: translateY(22px) scale(.92); } }
+  .dk + .alvoPulse { width:96px; height:96px; border-width:7px; }
+  .rot i { white-space:nowrap; }
+  .jb { cursor:pointer; } .jb:hover { background:#D4DEF0; }
+  .jan.max { left:0; top:0; width:100%; height:calc(100% - 64px); border-radius:0; border-width:0; }
+  .jan.min { display:none !important; }
+  .dk-tab { font-size:34px; padding:0 10px; border-bottom:4px solid #7FC8FF; cursor:pointer; margin-left:14px; }
+  .dk-tab.pisca { animation: pulso 1s ease-in-out infinite; background:rgba(127,200,255,.35); border-radius:8px; }
+  .jm { display:flex; gap:22px; font:600 24px var(--tit); margin:-10px 0 10px; border-bottom:2px solid #E3E3E3; padding-bottom:6px; }
+  .jm span { cursor:pointer; padding:2px 8px; border-radius:6px; } .jm span:hover { background:#E8EEF8; }
+  .jdrop { display:none; position:absolute; left:24px; top:56px; background:#fff; border:3px solid #2B2340; border-radius:10px; box-shadow:0 10px 20px rgba(0,0,0,.25); z-index:3; font:600 24px var(--tit); }
+  .jdrop div { padding:8px 22px; }
+  .jan.menuOn .jdrop { display:block; } .jan.menuOn [data-m="arquivo"] { background:#CFE0FA; }
+  .jpt { height:170px !important; }
+  .caixaD { left:500px; right:500px; top:220px; background:#fff; border:4px solid #2B2340; border-radius:20px; box-shadow:0 14px 0 rgba(0,0,0,.12); overflow:hidden; text-align:center; }
+  .cdT { background:#E8EEF8; font:700 40px var(--tit); padding:12px; color:#2B2340; } .cdM { font:600 34px var(--tit); padding:26px; color:#2B2340; }
+  .op.btW { width:300px; height:130px; } .op.btW b { font:700 52px var(--tit); color:#2B2340; }
+  .th { cursor:pointer; border-radius:10px; padding:4px; } .th.selec { background:rgba(47,128,237,.35); outline:3px solid #1D5BC0; }
+  .jg.fotos { gap:22px 40px; } .jg.fotos div { width:170px; } .jg.fotos span { font-size:70px; }
+  .visor { position:absolute; left:150px; top:20px; width:820px; height:470px; background:#fff; border:3px solid #2B2340; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.35); display:none; z-index:7; overflow:hidden; }
+  .visor.on { display:block; animation: abreJ .35s var(--mola); }
+  .vc { position:absolute; top:56px; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; padding:0 20px; background:#1E1E2A; }
+  .vfoto { display:flex; flex-direction:column; align-items:center; color:#fff; font:700 34px var(--tit); } .vfoto span { font-size:220px; line-height:1.15; }
+  .vant, .vprox { font-style:normal; font-size:44px; color:#fff; background:rgba(255,255,255,.2); width:84px; height:84px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .vant:hover, .vprox:hover { background:rgba(255,255,255,.4); }
+  .mp { left:200px; top:150px; width:1200px; height:596px; background:#E8EEF8; border:4px solid #2B2340; border-radius:20px; overflow:hidden; }
+  .mpBar { height:96px; display:flex; align-items:center; gap:18px; padding:0 24px; border-bottom:3px solid #C9D3E6; }
+  .sw { width:58px; height:58px; border-radius:50%; border:4px solid #2B2340; cursor:pointer; transition: transform .15s; } .sw:hover { transform:scale(1.12); } .sw.on { outline:6px solid #2B2340; outline-offset:4px; transform:scale(1.15); }
+  .mpLimpa { margin-left:auto; font:700 30px var(--tit); color:#2B2340; background:#fff; border:4px solid #2B2340; border-radius:16px; padding:8px 22px; cursor:pointer; }
+  .mp canvas { display:block; width:1192px; height:494px; background:#fff; cursor:crosshair; touch-action:none; }
+  .sombraG { left:0; right:0; top:165px; display:flex; justify-content:center; } .sombraG .emoOp { font-size:220px; } .ops .op .emoOp { font-size:130px !important; line-height:1; }
+  .seqG { left:0; right:0; top:190px; display:flex; justify-content:center; gap:26px; font-size:120px; line-height:1.4; } .seqQ { color:#1D5BC0; font:700 130px var(--tit); border:6px dashed #1D5BC0; border-radius:24px; width:170px; text-align:center; }
+  .op.btW b { white-space:nowrap; }
+  .bola { width:170px; height:170px; border-radius:50%; border:6px solid #2B2340; }
+  .emoOp { font-size:150px; line-height:1; }
+  .tp-dedo.aperta { animation: aperta 3s infinite; }
+  @keyframes aperta { 0% { transform:translate(0,0); } 15% { transform:translate(0,14px) scale(.92); } 85% { transform:translate(260px,-60px) scale(.92); } 100% { transform:translate(0,0); } }
+</style>
+</head>
+<body data-titulo="Aula 04 · Imagens, jogos e Paint" data-tema="papel">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-monitor" viewBox="0 0 200 170"><rect x="10" y="10" width="180" height="115" rx="16" fill="#2F80ED" stroke="#2B2340" stroke-width="6"/><rect x="24" y="24" width="152" height="87" rx="8" fill="#BFE3FF"/><circle cx="70" cy="62" r="7" fill="#2B2340"/><circle cx="130" cy="62" r="7" fill="#2B2340"/><path d="M80 85q20 16 40 0" stroke="#2B2340" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M85 125v22M115 125v22" stroke="#2B2340" stroke-width="8"/><rect x="55" y="145" width="90" height="14" rx="7" fill="#2F80ED" stroke="#2B2340" stroke-width="5"/></symbol>
+  <symbol id="i-teclado" viewBox="0 0 200 170"><rect x="8" y="45" width="184" height="90" rx="16" fill="#FF8A00" stroke="#2B2340" stroke-width="6"/><g fill="#fff" stroke="#2B2340" stroke-width="2"><rect x="22" y="60" width="20" height="18" rx="5"/><rect x="48" y="60" width="20" height="18" rx="5"/><rect x="74" y="60" width="20" height="18" rx="5"/><rect x="100" y="60" width="20" height="18" rx="5"/><rect x="126" y="60" width="20" height="18" rx="5"/><rect x="152" y="60" width="26" height="18" rx="5"/><rect x="22" y="84" width="20" height="18" rx="5"/><rect x="48" y="84" width="20" height="18" rx="5"/><rect x="74" y="84" width="20" height="18" rx="5"/><rect x="100" y="84" width="20" height="18" rx="5"/><rect x="126" y="84" width="20" height="18" rx="5"/><rect x="152" y="84" width="26" height="18" rx="5"/><rect x="50" y="108" width="100" height="16" rx="6" fill="#FFC83D"/></g></symbol>
+  <symbol id="i-mouse" viewBox="0 0 200 170"><path d="M146 30q30-20 40 10" stroke="#2B2340" stroke-width="6" fill="none"/><path d="M100 15c-34 0-50 26-50 56v32c0 32 22 55 50 55s50-23 50-55V71c0-30-16-56-50-56z" fill="#20B15A" stroke="#2B2340" stroke-width="6"/><path d="M100 15v52M50 67h100" stroke="#2B2340" stroke-width="6"/><rect x="93" y="28" width="14" height="26" rx="7" fill="#FFC83D" stroke="#2B2340" stroke-width="3"/><circle cx="85" cy="100" r="6" fill="#2B2340"/><circle cx="115" cy="100" r="6" fill="#2B2340"/><path d="M88 120q12 10 24 0" stroke="#2B2340" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-gabinete" viewBox="0 0 200 170"><rect x="55" y="8" width="90" height="155" rx="16" fill="#9B51E0" stroke="#2B2340" stroke-width="6"/><circle cx="100" cy="42" r="16" fill="#fff" stroke="#2B2340" stroke-width="5"/><path d="M100 30v12" stroke="#20B15A" stroke-width="6" stroke-linecap="round"/><path d="M92 36a10 10 0 1 0 16 0" stroke="#20B15A" stroke-width="5" fill="none"/><path d="M72 84h56M72 102h56M72 120h56" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><circle cx="128" cy="148" r="5" fill="#FFC83D"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 200 170"><path d="M40 80c0-40 27-62 60-62s60 22 60 62" fill="none" stroke="#2B2340" stroke-width="10"/><rect x="24" y="72" width="42" height="70" rx="18" fill="#FF4F81" stroke="#2B2340" stroke-width="6"/><rect x="134" y="72" width="42" height="70" rx="18" fill="#FF4F81" stroke="#2B2340" stroke-width="6"/><path d="M84 60l6 0v-20l16-4v22" stroke="#FFC83D" stroke-width="5" fill="none"/><circle cx="84" cy="62" r="7" fill="#FFC83D"/><circle cx="104" cy="58" r="7" fill="#FFC83D"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="currentColor" stroke="#2B2340" stroke-width=".8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bit" viewBox="0 0 300 330">
+    <line x1="150" y1="20" x2="150" y2="60" stroke="#2B2340" stroke-width="8"/><circle cx="150" cy="18" r="16" fill="#FF4F81" stroke="#2B2340" stroke-width="6"/>
+    <rect x="50" y="60" width="200" height="150" rx="50" fill="#20C9C9" stroke="#2B2340" stroke-width="8"/>
+    <rect x="78" y="90" width="144" height="88" rx="34" fill="#fff" stroke="#2B2340" stroke-width="6"/>
+    <ellipse class="olho" cx="120" cy="130" rx="14" ry="18" fill="#2B2340"/><ellipse class="olho" cx="180" cy="130" rx="14" ry="18" fill="#2B2340"/>
+    <circle cx="96" cy="160" r="9" fill="#FFB3C7"/><circle cx="204" cy="160" r="9" fill="#FFB3C7"/>
+    <path d="M132 158q18 14 36 0" stroke="#2B2340" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="85" y="215" width="130" height="90" rx="30" fill="#FFC83D" stroke="#2B2340" stroke-width="8"/>
+    <circle cx="150" cy="258" r="16" fill="#FF8A00" stroke="#2B2340" stroke-width="5"/>
+    <path d="M85 240q-40 0-50 30" stroke="#2B2340" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path class="braco" d="M215 240q40-10 55-50" stroke="#2B2340" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <rect x="105" y="305" width="30" height="20" rx="8" fill="#2B2340"/><rect x="165" y="305" width="30" height="20" rx="8" fill="#2B2340"/>
+  </symbol>
+  <symbol id="s-power" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#20B15A" stroke="#2B2340" stroke-width="8"/><path d="M68 66a50 50 0 1 0 64 0" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M100 40v60" stroke="#fff" stroke-width="16" stroke-linecap="round"/></symbol>
+  <symbol id="s-play" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#9B51E0" stroke="#2B2340" stroke-width="8"/><path d="M80 60l60 40-60 40z" fill="#fff"/></symbol>
+  <symbol id="s-volume" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#FF8A00" stroke="#2B2340" stroke-width="8"/><path d="M55 80h25l30-25v90l-30-25H55z" fill="#fff"/><path d="M125 75q20 25 0 50M140 60q35 40 0 80" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="s-iniciar" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="40" fill="#2F80ED" stroke="#2B2340" stroke-width="8"/><g fill="#fff"><rect x="50" y="50" width="45" height="45" rx="6"/><rect x="105" y="50" width="45" height="45" rx="6"/><rect x="50" y="105" width="45" height="45" rx="6"/><rect x="105" y="105" width="45" height="45" rx="6"/></g></symbol>
+  <symbol id="i-telaoff" viewBox="0 0 200 170"><rect x="10" y="10" width="180" height="115" rx="16" fill="#2B2340" stroke="#2B2340" stroke-width="6"/><rect x="24" y="24" width="152" height="87" rx="8" fill="#111"/><path d="M85 125v22M115 125v22" stroke="#2B2340" stroke-width="8"/><rect x="55" y="145" width="90" height="14" rx="7" fill="#555" stroke="#2B2340" stroke-width="5"/><circle cx="172" cy="117" r="5" fill="#666"/></symbol>
+  <symbol id="i-telaon" viewBox="0 0 200 170"><rect x="10" y="10" width="180" height="115" rx="16" fill="#2F80ED" stroke="#2B2340" stroke-width="6"/><rect x="24" y="24" width="152" height="87" rx="6" fill="#7FC8FF"/><path d="M24 90q40-30 76 0t76-10v31H24z" fill="#20B15A"/><rect x="34" y="32" width="14" height="12" rx="2" fill="#FFC83D"/><rect x="34" y="50" width="14" height="12" rx="2" fill="#fff"/><rect x="24" y="101" width="152" height="10" fill="#2B2340" opacity=".7"/><rect x="28" y="102" width="9" height="8" rx="1" fill="#2F80ED"/><path d="M85 125v22M115 125v22" stroke="#2B2340" stroke-width="8"/><rect x="55" y="145" width="90" height="14" rx="7" fill="#2F80ED" stroke="#2B2340" stroke-width="5"/><circle cx="172" cy="117" r="5" fill="#20E070"/></symbol>
+  <symbol id="i-janela" viewBox="0 0 200 170"><rect x="15" y="20" width="170" height="130" rx="14" fill="#fff" stroke="#2B2340" stroke-width="6"/><rect x="15" y="20" width="170" height="34" rx="14" fill="#2F80ED" stroke="#2B2340" stroke-width="6"/><rect x="140" y="26" width="38" height="22" rx="6" fill="#FF4F81"/><path d="M152 31l14 12M166 31l-14 12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M35 75h120M35 95h90M35 115h105" stroke="#ccc" stroke-width="8" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 240 180"><rect x="45" y="8" width="150" height="100" rx="10" fill="#2B2340"/><rect x="53" y="16" width="134" height="84" rx="4" fill="#7FC8FF"/><path d="M53 78q34-24 67 0t67-8v30H53z" fill="#20B15A"/><rect x="60" y="22" width="12" height="10" rx="2" fill="#FFC83D"/><rect x="60" y="37" width="12" height="10" rx="2" fill="#fff"/><rect x="53" y="92" width="134" height="8" fill="#2B2340" opacity=".7"/><rect x="56" y="93" width="7" height="6" rx="1" fill="#2F80ED"/><g id="nbbase"><path d="M22 108H218L232 160Q233 168 224 168H16Q7 168 8 160Z" fill="#C9CED8" stroke="#2B2340" stroke-width="5" stroke-linejoin="round"/><rect x="40" y="117" width="158" height="27" rx="4" fill="#2B2340"/><path d="M46 124h146M46 131h146M46 138h146" stroke="#fff" stroke-width="4" stroke-dasharray="6 3" opacity=".85"/><circle cx="210" cy="124" r="6" fill="#20B15A" stroke="#2B2340" stroke-width="2"/><rect x="95" y="148" width="50" height="15" rx="3" fill="#E6E9F0" stroke="#2B2340" stroke-width="2.5"/><circle cx="30" cy="160" r="3.5" fill="#20E070"/></g></symbol>
+  <symbol id="i-noteoff" viewBox="0 0 240 180"><rect x="45" y="8" width="150" height="100" rx="10" fill="#2B2340"/><rect x="53" y="16" width="134" height="84" rx="4" fill="#111"/><use href="#nbbase"/></symbol>
+  <symbol id="i-notefechado" viewBox="0 0 240 180"><path d="M22 120H218L232 160Q233 168 224 168H16Q7 168 8 160Z" fill="#C9CED8" stroke="#2B2340" stroke-width="5" stroke-linejoin="round"/><path d="M18 112H222Q228 112 228 120H12Q12 112 18 112Z" fill="#AEB5C2" stroke="#2B2340" stroke-width="4"/><path d="M60 70q60-40 120 0" stroke="#FF4F81" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M172 58l10 14-17 2" stroke="#FF4F81" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-carregador" viewBox="0 0 200 140"><rect x="60" y="40" width="80" height="50" rx="12" fill="#2B2340"/><circle cx="100" cy="65" r="8" fill="#20E070"/><path d="M60 65H30q-14 0-14 14v20" stroke="#2B2340" stroke-width="7" fill="none"/><path d="M140 65h24q16 0 16-16V30" stroke="#2B2340" stroke-width="7" fill="none"/><rect x="170" y="10" width="20" height="22" rx="4" fill="#9B51E0" stroke="#2B2340" stroke-width="3"/><path d="M176 10V2M184 10V2" stroke="#2B2340" stroke-width="4"/><rect x="8" y="99" width="16" height="24" rx="4" fill="#9B51E0" stroke="#2B2340" stroke-width="3"/></symbol>
+</defs></svg>
+
+<div id="stage"></div>
+
+<script>
+const PECAS = [
+  { id:"monitor", nome:"MONITOR", cor:"#1D5BC0" }, { id:"teclado", nome:"TECLADO", cor:"#B85300" },
+  { id:"mouse", nome:"MOUSE", cor:"#12803F" }, { id:"gabinete", nome:"GABINETE", cor:"#7432BD" }, { id:"fone", nome:"FONE", cor:"#C8124F" }];
+const ico = id => `<svg viewBox="0 0 200 170"><use href="#i-${id}"/></svg>`;
+const bit = (x, y, w=300) => `<div class="masc" style="left:${x}px;top:${y}px;width:${w}px;height:${w*1.1}px"><svg viewBox="0 0 300 330"><use href="#i-bit"/></svg></div>`;
+const fala = (txt, x=520, y=200, w=900) => `${bit(120, 330)}<div class="balao pop" style="left:${x}px;top:${y}px;width:${w}px">${txt}</div>`;
+const sorte = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const S = [];
+const add = (id, nome, html, extra="") => S.push(`<section class="slide" id="${id}" data-nome="${nome}" ${extra}>${html}</section>`);
+const titulo = (txt, top=80, size=84) => `<div class="t en" style="top:${top+40}px;font-size:${size}px">${txt}</div>`;
+const opcoes = (lista, st="") => `<div class="ops" data-sem-clique style="${st}">${lista.map(o => `<div class="op ${o.cls||''}" ${o.ok?'data-ok="1"':''} data-nome="${o.nome||''}" style="${o.st||''}">${o.html}</div>`).join("")}</div><div class="msg"></div>`;
+const badge = (t, c="#2B2340") => `<div class="num" style="--c:${c}">${t}</div>`;
+const cor = (t, c) => `<span class="cor" style="--c:${c}">${t}</span>`;
+const VERDE="#12803F", VERM="#C8124F", AZUL="#1D5BC0", ROXO="#7432BD", LAR="#B85300";
+const icon = (id, w=200, h=170) => `<svg viewBox="0 0 ${w} ${h}"><use href="#i-${id}"/></svg>`;
+const sym = id => `<svg viewBox="0 0 200 200"><use href="#s-${id}"/></svg>`;
+const letrasSlide = (id, palavra, c, desenho) => add(id, `Letras ${palavra}`, `${titulo("Vamos ler juntas?",60,80)}<div class="peca centro" style="top:200px;width:380px;height:340px">${desenho}</div><div class="letras" style="--c:${c}">${[...palavra].map((l,j)=>`<b class="pop" style="--d:${300+j*220};width:${palavra.length>7?110:130}px">${l}</b>`).join("")}</div>`);
+const passo = (id, n, total, txt, desenho, c, cena="") => add(id, `Passo ${n}`, `${badge(`Passo ${n} de ${total}`, c)}<div class="passoN pop" style="--c:${c}">${n}</div><div class="peca pop" style="left:150px;top:250px;width:520px;height:460px;--d:200">${desenho}</div><div class="t2 en" style="left:760px;right:80px;top:300px;text-align:left;font-size:64px;--d:400">${txt}</div>${cena}`);
+const nb = (id="note", extra="") => `<div class="nbw">${`<svg viewBox="0 0 240 180"><use href="#i-${id}"/></svg>`}${extra}</div>`;
+const anel = (x, y) => `<div class="alvoPulse" style="left:${x*3}px;top:${y*3}px"></div>`; // em unidades do desenho (x3)
+const ZONAS = { tela:[53,16,134,84], teclado:[40,118,160,26], touchpad:[95,147,50,17], botao:[200,114,20,20] };
+function estrela(n, txt) { return `<div class="estrelaG centro" style="top:110px"><div class="gira2" style="width:100%;height:100%"><svg viewBox="0 0 24 24"><use href="#i-estrela"/></svg></div></div><div class="t pop" style="top:570px;font-size:96px">Você ganhou a estrela ${n}! ⭐</div><div class="t2 en" style="top:710px;--d:400">${txt}</div>`; }
+/* ======== AULA 3 — A ÁREA DE TRABALHO (NO NOTEBOOK) ======== */
+const CIANO = "#0A7A80";
+const ICONES = [
+  { id:"lixeira",  nome:"LIXEIRA",  e:"🗑️", cor:VERDE, serve:"Guarda o que você apagou.", dica:"Pareço um cestinho de lixo." },
+  { id:"pasta",    nome:"PASTA",    e:"📁", cor:LAR,   serve:"Guarda os seus trabalhos.", dica:"Sou amarela e guardo coisas dentro." },
+  { id:"paint",    nome:"PAINT",    e:"🎨", cor:ROXO,  serve:"Serve para desenhar e pintar.", dica:"Tenho tintas de muitas cores." },
+  { id:"internet", nome:"INTERNET", e:"🌐", cor:AZUL,  serve:"Abre sites, vídeos e jogos.", dica:"Pareço uma bola do mundo." }];
+const PARTES = [
+  { id:"papel",   nome:"PAPEL DE PAREDE",  cor:CIANO, txt:"É o fundo da tela. Uma foto bonita!", serve:"Deixa a tela bonita.", anel:[610,220] },
+  { id:"icones",  nome:"ÍCONES",           cor:LAR,   txt:"São desenhos pequenos na tela.", serve:"Cada ícone abre uma coisa.", anel:[230,248] },
+  { id:"barra",   nome:"BARRA DE TAREFAS", cor:AZUL,  txt:"É a faixa escura lá embaixo.", serve:"Mostra o Iniciar e a hora.", anel:[710,700] },
+  { id:"iniciar", nome:"INICIAR",          cor:AZUL,  txt:"Fica no canto da barra, embaixo.", serve:"Abre o menu e desliga o notebook.", anel:[208,700] },
+  { id:"relogio", nome:"RELÓGIO",          cor:VERM,  txt:"Fica no outro canto da barra.", serve:"Mostra a hora e o dia.", anel:[1180,700] },
+  { id:"setinha", nome:"SETINHA",          cor:VERDE, txt:"É a flechinha que anda na tela.", serve:"Mostra onde você vai clicar.", anel:[837,467] }];
+
+/* área de trabalho clicável: 1100 x 620, começa em (250,190) */
+const desk = (anelXY, extra="", fundo="") => `<div class="dk" data-sem-clique ${fundo?`style="background:${fundo}"`:""}>
+  <div class="z dk-papel" data-id="papel" data-nome="o papel de parede"></div>
+  <div class="dk-icones">${ICONES.map(i=>`<div class="z dk-ic" data-id="${i.id}" data-nome="a ${i.nome}"><span>${i.e}</span><i>${i.nome[0]+i.nome.slice(1).toLowerCase()}</i></div>`).join("")}</div>
+  <div class="z dk-barra" data-id="barra" data-nome="a barra de tarefas">
+    <div class="z dk-iniciar" data-id="iniciar" data-nome="o Iniciar">${sym("iniciar")}</div><span class="dk-fix">📁</span><span class="dk-fix">🌐</span>
+    <div class="z dk-relogio" data-id="relogio" data-nome="o relógio"><b>10:30</b><small>30/12/2026</small></div></div>
+  <div class="z dk-seta" data-id="setinha" data-nome="a setinha"><svg viewBox="0 0 24 24"><path d="M3 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#fff" stroke="#2B2340" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  ${extra}</div>${anelXY?`<div class="alvoPulse" style="left:${anelXY[0]}px;top:${anelXY[1]}px"></div>`:""}`;
+
+/* ---------- Janelas dos programas ---------- */
+const JAN = {
+  lixeira: `<div class="jv">🗑️<p>A Lixeira está vazia.</p></div>`,
+  pasta: `<div class="jg">${["Desenho","Meu nome","Foto","Jogo"].map(n=>`<div><span>📄</span>${n}</div>`).join("")}</div>`,
+  paint: `<div class="jm"><span data-m="arquivo">Arquivo</span><span>Editar</span><span>Exibir</span></div><div class="jdrop"><div>📄 Novo</div><div>📂 Abrir</div><div>💾 Salvar</div></div><div class="jpc">${["#FF4F81","#FFC83D","#20B15A","#2F80ED","#9B51E0","#2B2340"].map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="jpt">☀️ 🌳 🏠</div>`,
+  internet: `<div class="ji">🔍 www.escola.com</div><div class="jg">${[["🎮","Jogos"],["🎬","Vídeos"],["📚","Livros"]].map(([e,n])=>`<div><span>${e}</span>${n}</div>`).join("")}</div>`};
+const janelas = (aberta="") => ICONES.map(i=>`<div class="jan${i.id===aberta?" on":""}" data-id="${i.id}"><div class="jt"><span>${i.e}</span><b>${i.nome[0]+i.nome.slice(1).toLowerCase()}</b><i class="jb jmin">—</i><i class="jb jmax">☐</i><i class="jx">✕</i></div><div class="jc">${JAN[i.id]}</div></div>`).join("");
+const deskJ = (aberta="", anelXY=null) => desk(anelXY, janelas(aberta));
+const X_XY = [1090,262], TIT_XY = [470,262];
+const art = id => ({paint:"o",lixeira:"a",pasta:"a",internet:"a"})[id];
+const nomeI = id => ICONES.find(i=>i.id===id).nome;
+const jogoAbre = (id, nome, modo, alvo, txt, badgeTxt="", c=AZUL) => add(id, nome, `${badgeTxt?badge(badgeTxt,c):""}${titulo(txt,30,64)}${deskJ()}<div class="msg" style="top:820px"></div>`, `data-jogo="abre" data-modo="${modo}" data-alvo="${alvo}" data-fala="${txt.replace(/<[^>]+>/g,"").replace(/[^\p{L}\p{N}\s,.!?]/gu,"")}"`);
+const jogoFecha = (id, nome, alvo, txt, badgeTxt="", c=VERM) => add(id, nome, `${badgeTxt?badge(badgeTxt,c):""}${titulo(txt,30,64)}${deskJ(alvo)}<div class="msg" style="top:820px"></div>`, `data-jogo="abre" data-modo="fechar" data-alvo="${alvo}" data-fala="${txt.replace(/<[^>]+>/g,"").replace(/[^\p{L}\p{N}\s,.!?]/gu,"")}"`);
+
+/* ---------- Fotos, visor e mini Paint ---------- */
+const FOTOS = [["🐱","Gato"],["🌻","Flor"],["🏖️","Praia"],["🚗","Carro"],["🐶","Cachorro"],["🍎","Maçã"]];
+JAN.pasta = `<div class="jg fotos">${FOTOS.map((f,i)=>`<div class="th" data-f="${i}"><span>${f[0]}</span>${f[1]}</div>`).join("")}</div>`;
+const visor = (on=false, f=0) => `<div class="visor${on?" on":""}"><div class="jt"><span>🖼️</span><b>Fotos</b><i class="jb">—</i><i class="jb">☐</i><i class="jx vx">✕</i></div><div class="vc"><i class="vant">◀</i><div class="vfoto"><span>${FOTOS[f][0]}</span><b>${FOTOS[f][1]}</b></div><i class="vprox">▶</i></div></div>`;
+const deskV = (pasta=true, vOn=false, f=0, anelXY=null) => desk(anelXY, janelas(pasta?"pasta":"") + visor(vOn,f));
+const PROX_XY=[1080,475], ANT_XY=[384,475], VX_XY=[1104,262];
+const limpaTxt = t => t.replace(/<[^>]+>/g,"").replace(/[^\p{L}\p{N}\s,.!?]/gu,"");
+const jogoFoto = (id, nome, modo, alvo, txt, b, c=AZUL) => add(id, nome, `${badge(b,c)}${titulo(txt,30,62)}${deskV()}<div class="msg" style="top:820px"></div>`, `data-jogo="foto" data-modo="${modo}" data-alvo="${alvo}" data-fala="${limpaTxt(txt)}"`);
+const jogoJan = (id, nome, modo, alvo, txt, b, c=AZUL) => add(id, nome, `${badge(b,c)}${titulo(txt,30,62)}${deskJ()}<div class="msg" style="top:820px"></div>`, `data-jogo="jan" data-modo="${modo}" data-alvo="${alvo}" data-fala="${limpaTxt(txt)}"`);
+const CORES = [["#E53935","VERMELHO"],["#FFC83D","AMARELO"],["#20B15A","VERDE"],["#2F80ED","AZUL"],["#8D5524","MARROM"],["#9B51E0","ROXO"],["#FF8A00","LARANJA"],["#2B2340","PRETO"]];
+const mp = (anelXY=null) => `<div class="mp" data-sem-clique><div class="mpBar">${CORES.map(([c,n])=>`<i class="sw" data-c="${c}" data-n="${n}" style="background:${c}"></i>`).join("")}<button class="mpLimpa">🧽 Limpar</button></div><canvas width="1192" height="494"></canvas></div>${anelXY?`<div class="alvoPulse" style="left:${anelXY[0]}px;top:${anelXY[1]}px"></div>`:""}`;
+const jogoPaint = (id, nome, modo, alvo, txt, b, c=ROXO) => add(id, nome, `${badge(b,c)}${titulo(txt,20,58)}${mp()}<div class="msg" style="top:820px"></div>`, `data-jogo="paint" data-modo="${modo}" data-alvo="${alvo}" data-fala="${limpaTxt(txt)}"`);
+
+/* ---------- Abertura ---------- */
+add("capa","Capa", `${bit(1150,240,330)}<div class="t en" style="top:200px;left:60px;right:520px">AULA 4</div><div class="t pop" style="top:360px;left:60px;right:520px;font-size:110px">${cor("IMAGENS",AZUL)},<br>${cor("JOGOS",VERDE)} e ${cor("PAINT",ROXO)}</div><div class="t2 en" style="top:720px;left:100px;right:500px;--d:600">ver fotos, brincar e desenhar 🎨</div>`, "data-sem-hud");
+add("oi","Oi de novo!", fala(`Oi! Sou eu, o <b class="cor" style="--c:${CIANO}">BIT</b>! Hoje a aula é muito divertida! 🤩`));
+add("lembra","Lembra?", fala(`Na aula passada você aprendeu a <b class="cor" style="--c:${VERDE}">abrir</b>, <b class="cor" style="--c:${VERM}">fechar</b>, <b class="cor" style="--c:${LAR}">esconder</b> e <b class="cor" style="--c:${AZUL}">aumentar</b> janelas. Vamos lembrar? 🧠`));
+jogoAbre("rev-0","Revisão 1","abrir","paint",`Abra o ${cor("PAINT",ROXO)}: clique 2 vezes 👆👆`,"Revisão 1 de 4",VERDE);
+jogoJan("rev-1","Revisão 2","min","internet",`Esconda a ${cor("INTERNET",AZUL)}: clique no tracinho —`,"Revisão 2 de 4",VERDE);
+jogoJan("rev-2","Revisão 3","max","pasta",`Aumente a ${cor("PASTA",LAR)}: clique no quadradinho ☐`,"Revisão 3 de 4",VERDE);
+jogoFecha("rev-3","Revisão 4","lixeira",`Feche a ${cor("LIXEIRA",VERDE)}: clique no X ❌`,"Revisão 4 de 4",VERDE);
+add("hoje","Hoje", fala(`Muito bem! Hoje você vai ver <b class="cor" style="--c:${AZUL}">fotos</b>, brincar de <b class="cor" style="--c:${VERDE}">jogos</b> e fazer seu <b class="cor" style="--c:${ROXO}">primeiro desenho</b>! 🎉`));
+add("rotina","Rotina", `${titulo("O que vamos fazer hoje",70,80)}<div class="rot">${[["🧠","Lembrar a aula 3",VERDE],["🖼️","O que é imagem",AZUL],["📁","Abrir uma foto",LAR],["▶️","Ver a próxima",VERDE],["🎮","Jogos educativos",ROXO],["🎨","Desenhar no Paint",ROXO],["💻","Missão no notebook",VERM],["⭐","Estrelas!",LAR]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*120}"><i>${e}</i>${t}</div>`).join("")}</div>`);
+
+/* ---------- Imagens ---------- */
+add("img-1","O que é imagem", fala(`<b class="cor" style="--c:${AZUL}">IMAGEM</b> é uma foto ou um desenho que fica guardado no computador! 🖼️`));
+add("img-ex","Exemplos de imagens", `${titulo("Imagens podem ser fotos de tudo!",60,76)}<div class="rot" style="top:270px">${[["🐱","Gato",LAR],["🌻","Flor",VERDE],["🏖️","Praia",AZUL],["🚗","Carro",VERM],["🐶","Cachorro",LAR],["🍎","Maçã",VERM],["🏠","Casa",ROXO],["🌳","Árvore",VERDE]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*150}"><i>${e}</i>${t}</div>`).join("")}</div>`);
+add("img-letras","Letras IMAGEM", `${titulo("Vamos ler juntas?",60,80)}<div class="emojiG" style="top:190px;font-size:250px">🖼️</div><div class="letras" style="--c:${AZUL}">${[..."IMAGEM"].map((l,j)=>`<b class="pop" style="--d:${300+j*220}">${l}</b>`).join("")}</div>`);
+add("img-onde","Onde ficam", fala(`As imagens ficam guardadas dentro de uma <b class="cor" style="--c:${LAR}">PASTA</b>. Vamos abrir? 📁`));
+jogoAbre("img-abre-pasta","Abra a pasta","abrir","pasta",`Abra a ${cor("PASTA",LAR)}: clique 2 vezes 👆👆`,"Imagens 1 de 4",LAR);
+add("img-dentro","Dentro da pasta", `${badge("Imagens 2 de 4",LAR)}${titulo(`Dentro da pasta estão as ${cor("IMAGENS",AZUL)}!`,30,64)}${deskJ("pasta")}`);
+add("img-como","Como abrir a foto", `${badge("Imagens 3 de 4",LAR)}<div class="emojiG pop" style="top:170px;font-size:220px">🐱👆👆</div><div class="t carimbo" style="top:470px;font-size:86px">Para abrir a foto: ${cor("2 cliques",VERDE)}</div><div class="t2 en" style="top:640px;--d:500">Igual a abrir um programa!</div>`);
+add("img-visor","A foto abriu", `${badge("Imagens 4 de 4",LAR)}${titulo(`A ${cor("FOTO",AZUL)} abre grandona!`,30,64)}${deskV(true,true,0)}`);
+jogoFoto("foto-gato","Abra o gato","abrir",0,`Abra a foto do ${cor("GATO",LAR)}: 2 cliques 👆👆`,"Abrir foto 1 de 3",VERDE);
+jogoFoto("foto-flor","Abra a flor","abrir",1,`Abra a foto da ${cor("FLOR",VERDE)}: 2 cliques 👆👆`,"Abrir foto 2 de 3",VERDE);
+jogoFoto("foto-carro","Abra o carro","abrir",3,`Abra a foto do ${cor("CARRO",VERM)}: 2 cliques 👆👆`,"Abrir foto 3 de 3",VERDE);
+add("estrela-1","Estrela 1", estrela(1, `Você sabe abrir uma ${cor("FOTO",AZUL)}!`), "data-festa");
+
+/* ---------- Ver a próxima ---------- */
+add("vis-fala","Setinhas", fala(`Do lado da foto tem duas <b class="cor" style="--c:${VERDE}">setinhas</b>. Elas trocam a foto! ◀ ▶`));
+add("vis-prox","Próxima", `${badge("Setinhas", VERDE)}${titulo(`A setinha ${cor("▶",VERDE)} mostra a ${cor("PRÓXIMA",VERDE)} foto`,30,62)}${deskV(true,true,0,PROX_XY)}`);
+add("vis-ant","Anterior", `${badge("Setinhas", VERDE)}${titulo(`A setinha ${cor("◀",LAR)} ${cor("VOLTA",LAR)} uma foto`,30,62)}${deskV(true,true,1,ANT_XY)}`);
+jogoFoto("vis-jogo","Veja 3 fotos","prox",0,`Veja as fotos: clique 3 vezes na setinha ${cor("▶",VERDE)}`,"Setinhas 1 de 2",VERDE);
+add("vis-qual","Qual setinha?", `${titulo(`Qual setinha mostra a ${cor("PRÓXIMA",VERDE)} foto?`,60,72)}${opcoes(sorte([["◀",0,"a setinha que volta"],["▶",1,""],["✕",0,"o X, que fecha"]]).map(([t,ok,n])=>({ok,nome:n,cls:"mini txtH",html:`<b>${t}</b>`})),"top:360px")}`, `data-jogo="escolhe" data-fala="Qual setinha mostra a próxima foto?"`);
+add("vis-fecha-onde","Fechar a foto", `${badge("Setinhas", VERDE)}${titulo(`Para fechar a foto: o ${cor("X",VERM)} de sempre!`,30,62)}${deskV(true,true,2,VX_XY)}`);
+jogoFoto("vis-fecha","Feche a foto","fecha",0,`Feche a foto: clique no ${cor("X",VERM)} ❌`,"Setinhas 2 de 2",VERM);
+add("estrela-2","Estrela 2", estrela(2, `Você sabe ${cor("VER FOTOS",AZUL)} no computador!`), "data-festa");
+
+/* ---------- Jogos educativos ---------- */
+add("jogo-1","Jogos educativos", fala(`Agora: <b class="cor" style="--c:${ROXO}">JOGOS EDUCATIVOS</b>! A gente brinca e aprende ao mesmo tempo! 🎮`));
+add("jogo-regras","Como jogar", `${titulo("Como jogar bem",60,80)}<div class="rot" style="top:300px">${[["👀","Olhar com calma",AZUL],["👂","Ouvir o jogo",ROXO],["👆","Clicar na resposta",VERDE],["😊","Errou? Tenta de novo!",LAR]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*200}"><i>${e}</i>${t}</div>`).join("")}</div>`);
+[
+ [["🍎","🍌","🍎","🍌","🍎"],"🍌",["🍎","🍌","🍇"]],
+ [["⭐","⭐","🌙","⭐","⭐"],"🌙",["⭐","🌙","☀️"]],
+ [["🔴","🟡","🔵","🔴","🟡"],"🔵",["🔴","🟢","🔵"]],
+ [["🐶","🐱","🐱","🐶","🐱"],"🐱",["🐶","🐱","🐭"]],
+ [["🚗","🚌","🚲","🚗","🚌"],"🚲",["🚗","🚲","🚌"]],
+ [["🟥","🟥","🟦","🟦","🟥"],"🟥",["🟥","🟦","🟩"]]
+].forEach(([seq,cert,ops],k) => add(`jogo-seq-${k}`, `O que vem depois ${k+1}`, `${badge(`Lógica ${k+1} de 6`, AZUL)}${titulo(`O que vem ${cor("DEPOIS",AZUL)}?`,30,76)}<div class="seqG">${seq.map((x,j)=>`<span class="pop" style="--d:${j*250}">${x}</span>`).join("")}<span class="seqQ">?</span></div>${opcoes(sorte(ops).map(x=>({ok:x===cert,nome:"essa figura",cls:"peq",html:`<span class="emoOp">${x}</span>`})),"top:430px")}`, `data-jogo="escolhe" data-fala="Olhe a fila com atenção. O que vem depois?"`));
+add("jogo-real","No notebook", fala(`No notebook, a professora vai abrir um <b class="cor" style="--c:${ROXO}">jogo educativo</b> para você brincar. Lembre: olhar, ouvir e clicar! 🎮`));
+add("estrela-3","Estrela 3", estrela(3, `Você sabe jogar ${cor("JOGOS EDUCATIVOS",ROXO)}!`), "data-festa");
+
+/* ---------- Primeiro desenho no Paint ---------- */
+add("pt-1","Paint", fala(`Agora o momento mais esperado: o seu <b class="cor" style="--c:${ROXO}">PRIMEIRO DESENHO</b> no Paint! 🎨`));
+jogoAbre("pt-abrir","Abra o Paint","abrir","paint",`Primeiro, abra o ${cor("PAINT",ROXO)}: 2 cliques 👆👆`,"Paint",ROXO);
+add("pt-cores","As cores", `${badge("Paint", ROXO)}${titulo(`Lá em cima ficam as ${cor("CORES",ROXO)}`,20,58)}${mp([420,212])}`);
+add("pt-folha","A folha", `${badge("Paint", ROXO)}${titulo(`Aqui embaixo é a ${cor("FOLHA",AZUL)} para desenhar`,20,58)}${mp([800,520])}`);
+jogoPaint("pt-cor-0","Escolha vermelho","cor","#E53935",`Escolha a cor ${cor("VERMELHA",VERM)}: 1 clique 👆`,"Cores 1 de 2");
+jogoPaint("pt-cor-1","Escolha amarelo","cor","#FFC83D",`Escolha a cor ${cor("AMARELA",LAR)}: 1 clique 👆`,"Cores 2 de 2");
+add("pt-como","Como desenhar", `${titulo("Como desenhar ✏️",60,80)}<div class="tp"><div class="tp-dedo aperta">☝️</div></div><div class="t2 en" style="left:900px;right:60px;top:260px;text-align:left;font-size:50px;--d:300">1. Escolha a ${cor("cor",ROXO)}.<br><br>2. ${cor("Aperte e segure",AZUL)} o touchpad.<br><br>3. ${cor("Deslize",VERDE)} o dedo!</div>`);
+jogoPaint("pt-livre","Rabisque","livre","",`Escolha uma cor e ${cor("RABISQUE",ROXO)} à vontade! ✏️`,"Desenho 1 de 3");
+jogoPaint("pt-sol","Desenhe um sol","sol","",`Desenhe um ${cor("SOL",LAR)} com a cor amarela ☀️`,"Desenho 2 de 3");
+jogoPaint("pt-arvore","Desenhe uma árvore","arvore","",`Desenhe uma ${cor("ÁRVORE",VERDE)}: tronco marrom e folhas verdes 🌳`,"Desenho 3 de 3");
+add("pt-limpar-fala","Botão Limpar", fala(`Quer começar de novo? O <b class="cor" style="--c:${VERM}">botão Limpar</b> deixa a folha branquinha! 🧽`));
+jogoPaint("pt-limpar","Limpe a folha","limpa","",`Clique no botão ${cor("LIMPAR",VERM)} 🧽`,"Limpar");
+add("pt-salvar-fala","Ao fechar o Paint", fala(`Quando fecha o Paint, aparece uma <b>caixinha</b> perguntando se quer <b class="cor" style="--c:${AZUL}">salvar</b>. Salvar a gente aprende depois! Hoje é <b class="cor" style="--c:${VERM}">NÃO SALVAR</b>. 👍`));
+add("pt-salvar","Não salvar", `${badge("Fechar o Paint", VERM)}<div class="caixaD pop" style="left:420px;right:420px"><div class="cdT">🎨 Paint</div><div class="cdM">Deseja salvar o desenho?</div></div>${titulo(`Hoje a gente clica em ${cor("NÃO SALVAR",VERM)} 👆`,30,62)}${opcoes(sorte([["Salvar",0],["Não salvar",1],["Cancelar",0]]).map(([t,ok])=>({ok,nome:"o botão "+t,cls:"peq btW",html:`<b>${t}</b>`})),"top:560px")}`, `data-jogo="escolhe" data-fala="Hoje a gente clica em não salvar"`);
+add("estrela-4","Estrela 4", estrela(4, `Você fez seu ${cor("PRIMEIRO DESENHO",ROXO)}!`), "data-festa");
+
+/* ---------- Jogos finais ---------- */
+add("memoria","Jogo da memória", `${titulo("Jogo da memória 🃏",60,76)}<div class="mesa" data-sem-clique></div><div class="msg" style="top:790px"></div>`, `data-jogo="memoria"`);
+add("rapido-intro","Desafio relâmpago", `<div class="t pop" style="top:280px;font-size:150px;color:${VERM}">⚡ DESAFIO<br>RELÂMPAGO ⚡</div>`);
+jogoFoto("rapido-0","Relâmpago 1","abrir",4,`Rápido! Abra a foto do ${cor("CACHORRO",LAR)}`,"⚡ 1 de 4",VERM);
+jogoFoto("rapido-1","Relâmpago 2","prox",2,`Rápido! Clique 3 vezes na setinha ${cor("▶",VERDE)}`,"⚡ 2 de 4",VERM);
+jogoPaint("rapido-2","Relâmpago 3","cor","#2F80ED",`Rápido! Escolha a cor ${cor("AZUL",AZUL)}`,"⚡ 3 de 4",VERM);
+jogoFoto("rapido-3","Relâmpago 4","fecha",5,`Rápido! Feche a foto no ${cor("X",VERM)}`,"⚡ 4 de 4",VERM);
+add("ce-intro","Certo ou errado", fala(`Agora: <b class="cor" style="--c:${VERDE}">CERTO</b> ou <b class="cor" style="--c:${VERM}">ERRADO</b>? 🤔`));
+[["🖼️","As imagens ficam guardadas na pasta",1],["⏰","As fotos ficam dentro do relógio",0],["▶️","A setinha ▶ mostra a próxima foto",1],["❌","Para ver a próxima foto, eu clico no X",0],["😊","Errei no jogo? Posso tentar de novo",1],["🎨","No Paint, primeiro eu escolho a cor",1],["🧽","O botão Limpar desliga o notebook",0],["👍","Hoje, ao fechar o Paint, eu clico em Não salvar",1]].forEach(([e,t,ok],k) =>
+  add(`ce-${k}`, `Certo ou errado ${k+1}`, `${badge(`${k+1} de 8`, ROXO)}<div class="emojiG pop">${e}</div><div class="t2 en" style="top:470px;font-size:56px;--d:200">${t}</div>${opcoes([{ok:ok,nome:"certo",cls:"sn sim",html:"CERTO ✅"},{ok:!ok?1:0,nome:"errado",cls:"sn nao",html:"ERRADO ❌"}],"top:620px")}`, `data-jogo="escolhe" data-fala="${t}. Certo ou errado?"`));
+add("estrela-5","Estrela 5", estrela(5, `Você é craque em ${cor("IMAGENS, JOGOS E PAINT",ROXO)}!`), "data-festa");
+
+/* ---------- Missão no notebook ---------- */
+add("missao","Missão", fala(`Agora é <b class="cor" style="--c:${VERM}">de verdade</b>! No SEU notebook. 💻`));
+[["💻","Ligue o","NOTEBOOK",VERDE],["📁","Abra a pasta e uma","FOTO",LAR],["▶️","Veja as fotos na","SETINHA ▶",VERDE],["🎮","Brinque no jogo que a professora","ABRIR",ROXO],["☀️","No Paint, desenhe um","SOL",LAR],["🌙","Feche (Não salvar) e desligue o","NOTEBOOK",AZUL]].forEach(([e,a,b,c],k) =>
+  add(`missao-${k}`, `Missão ${k+1}`, `${badge(`Missão ${k+1} de 6`, c)}<div class="emojiG pop" style="left:80px;right:auto;width:560px;top:250px;font-size:280px">${e}</div><div class="t2 en" style="left:660px;right:60px;top:280px;text-align:left;font-size:64px">${a}<br><b class="cor" style="--c:${c};font-size:88px">${b}</b></div><div class="t2" data-s="1" style="left:660px;right:60px;top:660px;text-align:left;color:${VERDE}">✅ Conseguiu? Muito bem!</div>`));
+
+/* ---------- Encerramento ---------- */
+add("revisao","Revisão", `${titulo("Hoje você aprendeu:",60,84)}<div class="rot" style="top:270px">${[["🖼️","Imagem",AZUL],["📁","Fotos na pasta",LAR],["👆","2 cliques abrem a foto",VERDE],["▶️","Próxima foto",VERDE],["🎮","Jogos educativos",ROXO],["🎨","Escolher a cor",ROXO],["✏️","Desenhar",AZUL],["👍","Não salvar (por hoje)",VERM]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*150}"><i>${e}</i>${t}</div>`).join("")}</div>`);
+add("fim","Parabéns", `${bit(120,300,320)}<div class="t pop" style="top:190px;left:400px;right:60px;font-size:140px">PARABÉNS! 🎉</div><div style="left:580px;top:430px;display:flex;gap:18px">${[0,1,2,3,4].map(k=>`<div class="carimbo" style="--d:${400+k*220};width:130px;height:130px;color:#FFC83D"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#i-estrela"/></svg></div>`).join("")}</div><div class="t2 en" style="top:670px;left:400px;right:60px;--d:1500">Você ganhou 5 estrelas hoje!</div>`, `data-sem-hud data-festa`);
+add("proxima","Próxima aula", fala(`Na próxima aula: o <b class="cor" style="--c:${LAR}">TECLADO</b> e escrever o seu <b class="cor" style="--c:${VERDE}">NOME</b>! Tchau! 👋`));
+
+const MEM = [["e:🖼️","IMAGEM",AZUL],["e:▶️","PRÓXIMA",VERDE],["e:🎮","JOGO",ROXO],["e:🎨","PAINT",LAR],["e:🧽","LIMPAR",VERM]];
+
+document.getElementById("stage").innerHTML = S.join("");
+
+/* ======== JOGOS ======== */
+const elogios = ["Muito bem! 🎉","Isso mesmo! ⭐","Acertou! 👏","Você é demais! 🚀","Excelente! 🌟"];
+const voz = t => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s!?,.]/gu,"")); u.lang="pt-BR"; u.rate=.9; speechSynthesis.speak(u); } catch(e){} };
+const confete = () => { const c=["#FF4F81","#FFC83D","#20B15A","#2F80ED","#9B51E0","#FF8A00"]; for (let k=0;k<70;k++){ const d=document.createElement("div"); d.className="confete"; d.style.left=Math.random()*100+"vw"; d.style.background=c[k%6]; d.style.animationDelay=Math.random()*.6+"s"; d.style.borderRadius=k%2?"50%":"4px"; document.body.appendChild(d); setTimeout(()=>d.remove(),3000);} };
+const beep = (ok) => { try { const a=new (window.AudioContext||webkitAudioContext)(), o=a.createOscillator(), g=a.createGain(); o.connect(g); g.connect(a.destination); o.type="triangle"; g.gain.value=.08; const n = ok?[523,659,784]:[300,220]; n.forEach((f,k)=>o.frequency.setValueAtTime(f,a.currentTime+k*.12)); o.start(); o.stop(a.currentTime+n.length*.12+.05);} catch(e){} };
+const acerto = (msg, t) => { msg.className = msg.className.replace(/ ?(ok|nao)/g,"")+" ok"; msg.textContent=t||elogios[Math.floor(Math.random()*5)]; beep(true); confete(); voz(msg.textContent); };
+const quase = (msg, t) => { msg.className = msg.className.replace(/ ?(ok|nao)/g,"")+" nao"; msg.textContent=t||"Quase! Tente de novo 💪"; beep(false); };
+const timers = [];
+const depois = (f, ms) => timers.push(setTimeout(f, ms));
+
+addEventListener("deck:entra", ({ detail:{ slide:s } }) => {
+  timers.splice(0).forEach(clearTimeout);
+  if (s.hasAttribute("data-festa")) setTimeout(confete, 500);
+  const j = s.dataset.jogo; if (!j) return;
+  const msg = s.querySelector(".msg"); msg.textContent = ""; msg.className = "msg";
+
+  if (j === "escolhe") {
+    s.querySelectorAll(".op").forEach(o => o.classList.remove("certo"));
+    depois(() => voz(s.dataset.fala), 500);
+    s.querySelector(".ops").onclick = e => { const o = e.target.closest(".op"); if (!o) return;
+      if (o.dataset.ok) { o.classList.add("certo"); acerto(msg); }
+      else { o.classList.remove("erro"); void o.offsetWidth; o.classList.add("erro"); quase(msg, o.dataset.nome ? "Não é " + o.dataset.nome + ". Tente de novo! 💪" : undefined); } };
+  }
+  if (j === "zona") {
+    depois(() => voz(s.dataset.fala), 500); s.querySelectorAll(".z").forEach(z => z.classList.remove("certo","erro"));
+    const al = s.dataset.alvo;
+    const bom = z => al ? (z.dataset.id === al || (al === "icones" && z.classList.contains("dk-ic")) || (al === "barra" && z.closest('[data-id="barra"]'))) : z.dataset.ok;
+    (s.querySelector(".zonas") || s.querySelector(".dk")).onclick = e => { const z = e.target.closest(".z"); if (!z) return;
+      if (bom(z)) { z.classList.add("certo"); acerto(msg); }
+      else { z.classList.remove("erro"); void z.offsetWidth; z.classList.add("erro"); quase(msg, "Aí é " + z.dataset.nome + ". Tente de novo! 💪"); } };
+  }
+  if (j === "passa") {
+    depois(() => voz(s.dataset.fala), 500); let feito = false;
+    s.querySelectorAll(".z").forEach(z => z.classList.remove("passou"));
+    const alvo = s.querySelector(`.dk [data-id="${s.dataset.alvo}"]`);
+    alvo.onmouseenter = () => { if (feito) return; feito = true; alvo.classList.add("passou"); acerto(msg, "Chegou lá! 🎯"); };
+  }
+  if (j === "caca") {
+    depois(() => voz(s.dataset.fala), 500);
+    const area = s.querySelector(".caca"), alvo = area.querySelector(".alvoE"), pl = area.querySelector(".placarC");
+    const tam = +area.dataset.tam, tot = +area.dataset.tot; let n = 0, trava = false;
+    const W = 1360 - 16 - tam, H = 490 - 16 - tam;
+    const muda = () => { alvo.style.left = (20 + Math.random() * (W - 40)) + "px"; alvo.style.top = (60 + Math.random() * (H - 80)) + "px"; };
+    alvo.style.width = alvo.style.height = tam + "px"; alvo.style.fontSize = tam * .6 + "px"; pl.textContent = `0 de ${tot}`; alvo.classList.remove("pega"); muda();
+    alvo.onmouseenter = () => { if (trava || n >= tot) return; trava = true; n++; pl.textContent = `${n} de ${tot}`; alvo.classList.add("pega"); beep(true);
+      setTimeout(() => { alvo.classList.remove("pega"); trava = false; if (n >= tot) acerto(msg, "Você pegou todas as estrelas! 🌟"); else muda(); }, 450); };
+  }
+  if (j === "papel") {
+    depois(() => voz(s.dataset.fala), 500); let primeira = true; const dk = s.querySelector(".dk");
+    s.querySelector(".paleta").onclick = e => { const b = e.target.closest(".cor-bt"); if (!b) return;
+      dk.style.background = b.dataset.g; s.querySelectorAll(".cor-bt").forEach(x => x.classList.toggle("on", x === b));
+      if (primeira) { primeira = false; acerto(msg, "Que lindo! Escolha outra se quiser 🎨"); } else beep(true); };
+  }
+  if (j === "foto") {
+    depois(() => voz(s.dataset.fala), 500);
+    const dk = s.querySelector(".dk"), modo = s.dataset.modo, al = +s.dataset.alvo || 0, v = dk.querySelector(".visor"), pasta = dk.querySelector('.jan[data-id="pasta"]');
+    const info = t => { msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = t; };
+    let i = 0, n = 0, feito = false;
+    const mostra = k => { i = (k + FOTOS.length) % FOTOS.length; v.querySelector(".vfoto").innerHTML = `<span>${FOTOS[i][0]}</span><b>${FOTOS[i][1]}</b>`; };
+    dk.querySelectorAll(".jan").forEach(x => x.classList.remove("on")); pasta.classList.add("on"); v.classList.toggle("on", modo !== "abrir"); mostra(modo === "abrir" ? 0 : al);
+    dk.querySelectorAll(".th").forEach(t => t.classList.remove("selec")); info("");
+    const DICA = { abrir:`Procure a foto: ${FOTOS[al][1]} e clique 2 vezes`, prox:"Clique na setinha ▶ da direita", fecha:"Clique no X vermelho, em cima da foto" };
+    dk.onclick = e => { if (feito) return; const t = e.target;
+      if (t.closest(".vprox")) { mostra(i + 1); if (modo === "prox") { n++; beep(true); if (n >= 3) { feito = true; acerto(msg, "Você viu as fotos! 📸"); } else info(`Isso! Mais ${3 - n} 👉`); } else quase(msg, DICA[modo]); return; }
+      if (t.closest(".vant")) { mostra(i - 1); quase(msg, modo === "prox" ? "Essa setinha volta. Clique na ▶ da direita" : DICA[modo]); return; }
+      if (t.closest(".vx")) { if (modo === "fecha") { v.classList.remove("on"); feito = true; acerto(msg, "Fechou a foto! 👏"); } else quase(msg, DICA[modo]); return; }
+      const th = t.closest(".th");
+      if (th && modo === "abrir" && !v.classList.contains("on")) { dk.querySelectorAll(".th").forEach(x => x.classList.toggle("selec", x === th));
+        if (+th.dataset.f !== al) quase(msg, `Essa é a foto: ${FOTOS[th.dataset.f][1]}. Procure: ${FOTOS[al][1]}!`); else info("Achou! Agora clique 2 vezes rápido 👆👆"); return; }
+      quase(msg, DICA[modo]); };
+    dk.ondblclick = e => { const th = e.target.closest(".th"); if (!th || feito || modo !== "abrir" || +th.dataset.f !== al) return; mostra(al); v.classList.add("on"); feito = true; acerto(msg, `Abriu a foto: ${FOTOS[al][1]}! 📸`); };
+  }
+  if (j === "paint") {
+    depois(() => voz(s.dataset.fala), 500);
+    const m = s.querySelector(".mp"), cv = m.querySelector("canvas"), cx = cv.getContext("2d"), modo = s.dataset.modo, alvo = s.dataset.alvo;
+    const info = t => { msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = t; };
+    const NOME = Object.fromEntries(CORES); let cor = null, des = false, ult = null, dist = {}, feito = false;
+    cx.clearRect(0, 0, cv.width, cv.height); m.querySelectorAll(".sw").forEach(x => x.classList.remove("on")); info("");
+    const traco = (c, pts) => { cx.strokeStyle = c; cx.lineWidth = 16; cx.lineCap = "round"; cx.lineJoin = "round"; cx.beginPath(); cx.moveTo(...pts[0]); pts.slice(1).forEach(p => cx.lineTo(...p)); cx.stroke(); };
+    if (modo === "limpa") { traco("#E53935", [[200,150],[400,400],[600,180],[800,420]]); traco("#2F80ED", [[300,450],[700,300],[1000,460]]); traco("#FFC83D", [[900,120],[1050,250]]); }
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    const checa = () => { if (feito) return; const tot = Object.values(dist).reduce((a, b) => a + b, 0);
+      if (modo === "livre" && tot > 900) { feito = true; acerto(msg, "Que rabisco lindo! 🎨"); }
+      if (modo === "sol" && (dist["#FFC83D"] || 0) > 500) { feito = true; acerto(msg, "Que sol lindo! ☀️"); }
+      if (modo === "arvore" && (dist["#20B15A"] || 0) > 400 && (dist["#8D5524"] || 0) > 200) { feito = true; acerto(msg, "Que árvore linda! 🌳"); } };
+    m.onclick = e => { const sw = e.target.closest(".sw");
+      if (sw) { cor = sw.dataset.c; m.querySelectorAll(".sw").forEach(x => x.classList.toggle("on", x === sw));
+        if (modo === "cor" && !feito) { if (cor === alvo) { feito = true; acerto(msg, `Escolheu ${NOME[cor]}! 🎨`); } else quase(msg, `Essa é ${NOME[cor]}. Procure ${NOME[alvo]}!`); }
+        else if (modo === "sol" && cor !== "#FFC83D" && !feito) info("O sol é amarelo! Escolha o AMARELO ☀️");
+        else if (!feito) info(`Cor ${NOME[cor]} escolhida! Agora desenhe ✏️`); return; }
+      if (e.target.closest(".mpLimpa")) { cx.clearRect(0, 0, cv.width, cv.height); dist = {};
+        if (modo === "limpa" && !feito) { feito = true; acerto(msg, "Limpou a folha! 🧽"); } else if (modo !== "limpa" && !feito) info("Folha limpinha! 🧽"); } };
+    cv.onpointerdown = e => { e.stopPropagation(); if (modo === "cor" || modo === "limpa") return; if (!cor) { quase(msg, "Primeiro escolha uma cor lá em cima 🎨"); return; }
+      des = true; ult = pos(e); try { cv.setPointerCapture(e.pointerId); } catch (_) {} };
+    cv.onpointermove = e => { if (!des) return; const p = pos(e); traco(cor, [ult, p]); dist[cor] = (dist[cor] || 0) + Math.hypot(p[0] - ult[0], p[1] - ult[1]); ult = p; checa(); };
+    cv.onpointerup = cv.onpointercancel = e => { e.stopPropagation(); des = false; };
+  }
+  if (j === "jan") {
+    depois(() => voz(s.dataset.fala), 500);
+    const dk = s.querySelector(".dk"), al = s.dataset.alvo, modo = s.dataset.modo, w = dk.querySelector(`.jan[data-id="${al}"]`), barra = dk.querySelector(".dk-barra");
+    let tab = barra.querySelector(".dk-tab"); if (!tab) { tab = document.createElement("span"); tab.className = "dk-tab"; barra.insertBefore(tab, barra.querySelector(".dk-relogio")); }
+    tab.textContent = ICONES.find(i => i.id === al).e; tab.classList.toggle("pisca", modo === "volta");
+    dk.querySelectorAll(".jan").forEach(x => x.classList.remove("on","max","min","menuOn"));
+    w.classList.add("on"); if (modo === "volta") w.classList.add("min"); if (modo === "res") w.classList.add("max"); if (modo === "menufecha") w.classList.add("menuOn");
+    msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = ""; let feito = false;
+    const DICA = { min:"Procure o tracinho — no cantinho de cima", max:"Procure o quadradinho ☐ no cantinho de cima", res:"Clique no quadradinho ☐ de novo", volta:"Clique no ícone piscando na barra lá embaixo 👇", menu:"Clique na palavra Arquivo, em cima da janela", menufecha:"Clique no meio da janela, no desenho" };
+    const BOM = { min:"Escondeu! Ela está na barra lá embaixo 👇", max:"Ficou grandona! 🎉", res:"Voltou ao tamanho normal! 👏", volta:"Ela voltou! 🎉", menu:"Abriu a listinha do menu! 📋", menufecha:"Fechou a listinha! 👏" };
+    dk.onclick = e => { if (feito) return;
+      const t = e.target, acao = t.closest(".jmin") ? "min" : t.closest(".jmax") ? (w.classList.contains("max") ? "res" : "max") : t.closest(".jx") ? "x" : t.closest(".dk-tab") ? "volta" : t.closest('[data-m="arquivo"]') ? "menu" : (w.classList.contains("menuOn") && t.closest(".jan") && !t.closest(".jdrop,.jt")) ? "menufecha" : null;
+      if (acao !== modo) { quase(msg, DICA[modo]); return; }
+      if (acao === "min") w.classList.add("min"); if (acao === "max") w.classList.add("max"); if (acao === "res") w.classList.remove("max");
+      if (acao === "volta") { w.classList.remove("min"); tab.classList.remove("pisca"); } if (acao === "menu") w.classList.add("menuOn"); if (acao === "menufecha") w.classList.remove("menuOn");
+      feito = true; acerto(msg, BOM[modo]); };
+  }
+  if (j === "abre") {
+    depois(() => voz(s.dataset.fala), 500);
+    const dk = s.querySelector(".dk"), al = s.dataset.alvo, modo = s.dataset.modo, alvoN = s.querySelector(`.dk-ic[data-id="${al}"]`).dataset.nome;
+    let fase = modo === "fechar" ? 1 : 0;
+    dk.querySelectorAll(".jan").forEach(w => w.classList.toggle("on", modo === "fechar" && w.dataset.id === al));
+    dk.querySelectorAll(".dk-ic").forEach(i => i.classList.remove("selec"));
+    msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = "";
+    dk.onclick = e => {
+      const x = e.target.closest(".jx");
+      if (x) { const w = x.closest(".jan"); w.classList.remove("on");
+        if (fase === 1 && w.dataset.id === al) { fase = 2; acerto(msg, modo === "completo" ? "Abriu e fechou! 🎉" : "Fechou! 👏"); } return; }
+      if (e.target.closest(".jan")) { if (fase === 1) quase(msg, "Para fechar, clique no X vermelho ❌"); return; }
+      const ic = e.target.closest(".dk-ic"); if (!ic) return;
+      dk.querySelectorAll(".dk-ic").forEach(i => i.classList.toggle("selec", i === ic));
+      if (fase === 0 && ic.dataset.id !== al) quase(msg, `Esse ícone é ${ic.dataset.nome}. Procure ${alvoN}!`);
+      else if (fase === 0) { msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = "Escolheu! Agora clique 2 vezes rápido 👆👆"; }
+    };
+    dk.ondblclick = e => { const ic = e.target.closest(".dk-ic"); if (!ic || fase !== 0 || ic.dataset.id !== al) return;
+      dk.querySelector(`.jan[data-id="${al}"]`).classList.add("on");
+      if (modo === "abrir") { fase = 2; acerto(msg, "Abriu! 🎉"); }
+      else { fase = 1; beep(true); msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = "Abriu! Agora feche no X vermelho ❌"; voz(msg.textContent); } };
+  }
+  if (j === "balao") {
+    depois(() => voz(s.dataset.fala), 500);
+    const area = s.querySelector(".caca"), alvo = area.querySelector(".alvoE"), pl = area.querySelector(".placarC");
+    const tam = +area.dataset.tam, tot = +area.dataset.tot; let n = 0, trava = false;
+    const W = 1360 - 16 - tam, H = 490 - 16 - tam;
+    const muda = () => { alvo.style.left = (20 + Math.random() * (W - 40)) + "px"; alvo.style.top = (60 + Math.random() * (H - 80)) + "px"; };
+    alvo.style.width = alvo.style.height = tam + "px"; alvo.style.fontSize = tam * .6 + "px"; pl.textContent = `0 de ${tot}`; alvo.classList.remove("pega"); muda();
+    msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = "";
+    alvo.onclick = () => { if (n < tot && !trava) { msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = "Mais rápido: tum-tum! 👆👆"; } };
+    alvo.ondblclick = () => { if (trava || n >= tot) return; trava = true; n++; pl.textContent = `${n} de ${tot}`; alvo.classList.add("pega"); alvo.textContent = "💥"; beep(true); msg.textContent = "";
+      setTimeout(() => { alvo.classList.remove("pega"); alvo.textContent = "🎈"; trava = false; if (n >= tot) acerto(msg, "Você estourou todos os balões! 🎈"); else muda(); }, 450); };
+  }
+  if (j === "ordem") {
+    let prox = 1; depois(() => voz(s.dataset.fala), 500);
+    s.querySelectorAll(".cartao").forEach(c => { c.classList.remove("feito"); c.querySelector(".sel").textContent = ""; });
+    s.querySelector(".ordem").onclick = e => { const c = e.target.closest(".cartao"); if (!c || c.classList.contains("feito")) return;
+      if (+c.dataset.n === prox) { c.classList.add("feito"); c.querySelector(".sel").textContent = prox; beep(true); prox++;
+        if (prox === 5) acerto(msg, "Ordem certinha! 🏆"); else { msg.className = "msg ok"; msg.textContent = "Isso! E agora?"; } }
+      else { c.classList.remove("erro"); void c.offsetWidth; c.classList.add("erro"); quase(msg, "Esse vem depois. Qual é o passo " + prox + "?"); } };
+  }
+  if (j === "memoria") {
+    const mesa = s.querySelector(".mesa");
+    const fig = id => id === "espera" ? '<div class="carrega mini"><div class="roda"></div></div>' : id.startsWith("s:") ? sym(id.slice(2)) : id.startsWith("e:") ? `<span style="font-size:110px;line-height:1">${id.slice(2)}</span>` : id.startsWith("n:") ? `<svg viewBox="0 0 240 180"><use href="#i-${id.slice(2)}"/></svg>` : icon(id.slice(2));
+    mesa.innerHTML = sorte(MEM.flatMap(([id,w,c]) => [[w, fig(id)], [w, `<span style="color:${c};font-size:${w.length>7?38:46}px">${w}</span>`]]))
+      .map(([id,h]) => `<div class="carta" data-id="${id}"><div class="in"><div class="vs">?</div><div class="fr">${h}</div></div></div>`).join("");
+    let ab = [], pares = 0, trava = false;
+    mesa.onclick = e => { const c = e.target.closest(".carta"); if (!c || trava || c.classList.contains("vira")) return;
+      c.classList.add("vira"); ab.push(c); if (ab.length < 2) return; trava = true; const [a,b] = ab;
+      if (a.dataset.id === b.dataset.id) setTimeout(() => { a.classList.add("par"); b.classList.add("par"); pares++; ab=[]; trava=false; acerto(msg, pares===5 ? "Você achou todos os pares! 🏆" : undefined); }, 450);
+      else setTimeout(() => { a.classList.remove("vira"); b.classList.remove("vira"); ab=[]; trava=false; }, 1100); };
+  }
+  if (j === "pc") {
+    const pc = s.querySelector(".pc"), dica = pc.querySelector(".pc-dica"), modo = s.dataset.modo;
+    const estado = e => { pc.dataset.e = e; };
+    const diz = t => { dica.textContent = t; voz(t); };
+    const tp = pc.querySelector(".nb-tampa"); if (tp) tp.textContent = "💻 Clique aqui para abrir a tampa";
+    pc.querySelector(".pc-menu").classList.remove("abre"); pc.querySelector(".pc-opc").classList.remove("abre");
+    const nbk = modo.startsWith("nb");
+    if (modo === "desligar" || modo === "nbdesligar") { estado("desk"); diz("Clique no botão Iniciar, lá embaixo."); }
+    else if (nbk) { estado("fechado"); diz("Abra a tampa: clique nela."); }
+    else { estado("off"); diz("Aperte o botão de ligar do gabinete."); }
+    pc.onclick = e => {
+      const t = e.target;
+      if (t.closest(".nb-tampa") && pc.dataset.e === "fechado") { estado("off"); beep(true); diz("Muito bem! Agora aperte o botão de ligar, no canto do teclado."); return; }
+      if (t.closest(".nb-fechar") && pc.dataset.e === "fecha") { estado("fechado"); pc.querySelector(".nb-tampa").textContent = "💻 Notebook fechado. Tchau!"; dica.textContent = ""; acerto(msg, modo === "nbcompleto" ? "Desafio completo! Você é demais! 🏆" : "Você desligou e fechou o notebook! 🌙"); return; }
+      if (t.closest(".pc-btn") && pc.dataset.e === "fechado") { quase(msg, "Primeiro abra a tampa 💻"); return; }
+      if (t.closest(".pc-btn") && pc.dataset.e === "off") {
+        estado("load"); beep(true); diz("Muito bem! Agora espere…");
+        depois(() => { estado("desk"); if (modo === "ligar" || modo === "nbligar") acerto(msg, modo === "nbligar" ? "Você ligou o notebook! 🎉" : "Você ligou o computador! 🎉"); else { acerto(msg, "Ligou! Agora vamos desligar."); depois(() => diz("Clique no botão Iniciar, lá embaixo."), 1800); } }, 3000);
+      } else if (t.closest(".pc-iniciar") && pc.dataset.e === "desk") {
+        msg.textContent = ""; pc.querySelector(".pc-menu").classList.add("abre"); beep(true); diz("Agora clique em Energia.");
+      } else if (t.closest(".pc-energia")) {
+        pc.querySelector(".pc-opc").classList.add("abre"); beep(true); diz("Clique em Desligar.");
+      } else if (t.closest(".pc-desl")) {
+        estado("bye"); pc.querySelector(".pc-menu").classList.remove("abre"); pc.querySelector(".pc-opc").classList.remove("abre"); diz("Desligando… espere.");
+        if (nbk) { depois(() => { estado("fecha"); diz("Agora feche a tampa com cuidado."); }, 2500); return; }
+        depois(() => { estado("off"); acerto(msg, modo === "completo" ? "Desafio completo! Você é demais! 🏆" : "Você desligou do jeito certo! 🌙"); dica.textContent = ""; }, 2500);
+      } else if (t.closest(".pc-btn") && pc.dataset.e === "desk") {
+        quase(msg, "Para desligar, use o botão Iniciar 🪟");
+      }
+    };
+  }
+});
+</script>
+<script src="deck/deck.js?v=2"></script>
+</body>
+</html>
