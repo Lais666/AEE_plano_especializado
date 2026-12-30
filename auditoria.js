@@ -29,7 +29,7 @@
     const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
     let n; const vistos = new Set();
     while ((n = tw.nextNode())) {
-      const el = n.parentElement; if (!n.textContent.trim() || vistos.has(el) || !visivel(el) || el.closest("svg,.vs")) continue;
+      const el = n.parentElement; if (!/[\p{L}\p{N}]/u.test(n.textContent) || vistos.has(el) || !visivel(el) || el.closest("svg,.vs")) continue;
       vistos.add(el);
       const c = getComputedStyle(el), cor = rgb(c.color);
       if (c.webkitTextFillColor && c.webkitTextFillColor.includes("0, 0, 0, 0")) continue;
