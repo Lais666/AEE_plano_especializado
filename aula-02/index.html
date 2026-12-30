@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Aula 02 — Ligando e desligando o computador</title>
-<meta name="claude:search" content="Apresentação animada com o robô Bit que ensina a ligar e desligar o computador e o notebook: botão de ligar, tampa, touchpad, esperar a tela, desligar pelo Iniciar. Tem simulador clicável, jogos de ordem, certo ou errado, memória e escolha, com confete e voz.">
+<title>Aula 02 — A área de trabalho</title>
+<meta name="claude:search" content="Apresentação animada com o robô Bit sobre a área de trabalho do Windows no notebook: papel de parede, ícones, barra de tarefas, Iniciar, relógio e setinha. Tem área de trabalho clicável, caça às estrelas com o touchpad, troca de papel de parede, memória e certo ou errado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="deck/deck.css?v=2">
@@ -157,9 +157,42 @@
   .pc.note[data-e="fechado"] .pc-btn, .pc.note[data-e="fecha"] .pc-btn { animation:none; }
   .note .pc-dica { left:0; right:0; top:550px; }
   #revisao .rot div { height:230px; }
+  .dk { left:160px; top:180px; width:1100px; height:560px; border-radius:26px; border:12px solid #2B2340; overflow:hidden; background:linear-gradient(#7FC8FF 0 62%, #20B15A 62%); box-shadow:0 18px 0 rgba(0,0,0,.12); }
+  .dk .z { position:absolute; cursor:pointer; border-radius:14px; transition: background .2s, outline .2s; }
+  .dk .z:hover { outline:5px dashed #fff; }
+  .dk-papel { inset:0; }
+  .dk-icones { position:absolute; left:14px; top:12px; display:flex; flex-direction:column; gap:8px; }
+  .dk-ic { position:relative !important; width:120px; height:100px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .dk-ic span { font-size:56px; line-height:1; } .dk-ic i { font:700 19px var(--tit); font-style:normal; color:#fff; background:rgba(20,20,40,.8); padding:2px 8px; border-radius:8px; margin-top:4px; }
+  .dk-barra { left:0; right:0; bottom:0; height:64px; background:rgba(20,20,40,.92); border-radius:0 !important; display:flex; align-items:center; gap:14px; padding:0 10px; }
+  .dk-iniciar { position:relative !important; width:52px; height:52px; } .dk-iniciar svg { width:100%; height:100%; }
+  .dk-fix { font-size:36px; }
+  .dk-relogio { position:relative !important; margin-left:auto; color:#fff; text-align:right; padding:2px 10px; display:flex; flex-direction:column; }
+  .dk-relogio b { font:700 24px var(--tit); } .dk-relogio small { font:600 15px var(--tit); opacity:.85; }
+  .dk-seta { left:640px; top:250px; width:50px; height:50px; } .dk-seta svg { width:100%; height:100%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .dk .z.certo { background:rgba(32,177,90,.45) !important; outline:6px solid #12803F; }
+  .dk .z.erro { background:rgba(200,18,79,.35); animation: treme .4s; }
+  .dk .z.passou { background:rgba(255,200,61,.6); outline:6px solid #B85300; }
+  .relogioG { left:0; right:0; top:240px; margin:0 auto; width:520px; text-align:center; background:#2B2340; color:#fff; font:700 180px/1.3 var(--tit); border-radius:40px; }
+  .op.txtH { width:260px; } .op.txtH b { font:700 70px/1 var(--tit); color:#2B2340; }
+  .op.icq { flex-direction:column; gap:10px; width:320px; } .op.icq span { font-size:130px; line-height:1; } .op.icq b { font:700 40px/1 var(--tit); color:#2B2340; }
+  .sombraE { filter: brightness(0); opacity:.85; }
+  .caca { left:120px; top:200px; width:1360px; height:490px; background:#fff; border:8px dashed #E0CFA4; border-radius:40px; overflow:hidden; }
+  .alvoE { position:absolute; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#FFF1C2; border:6px solid #B85300; transition: left .35s var(--mola), top .35s var(--mola), transform .2s; }
+  .alvoE.pega { transform: scale(1.3); background:#C9F5D8; border-color:#12803F; }
+  .placarC { position:absolute; right:24px; top:18px; font:700 40px var(--tit); color:#2B2340; }
+  .paleta { left:0; right:0; top:805px; display:flex; justify-content:center; gap:26px; }
+  .cor-bt { width:110px; height:64px; border-radius:18px; border:6px solid #2B2340; cursor:pointer; transition: transform .2s; } .cor-bt:hover { transform: scale(1.15); } .cor-bt.on { outline:6px solid #B85300; outline-offset:4px; }
+  #papel-jogo .dk { top:150px; height:560px; } #papel-jogo .msg { top:722px !important; }
+  .dk + .alvoPulse { width:104px; height:104px; border-width:8px; }
+  .dk-ic.selec { background:rgba(47,128,237,.55) !important; outline:4px solid #1D5BC0; }
+  .demoSel { animation: demoSel 4s infinite; }
+  @keyframes demoSel { 0%,55% { background:rgba(47,128,237,.55); outline:4px solid #1D5BC0; } 60%,100% { background:transparent; outline:0 solid transparent; } }
+  .demoMao { position:absolute; font-size:80px; z-index:6; pointer-events:none; animation: demoMao 4s infinite; }
+  @keyframes demoMao { 0%,15% { left:90px; top:170px; } 45% { left:560px; top:300px; transform:scale(1); } 52% { left:560px; top:300px; transform:scale(.8); } 60%,85% { left:560px; top:300px; transform:scale(1); } 100% { left:90px; top:170px; } }
 </style>
 </head>
-<body data-titulo="Aula 02 · Ligando e desligando" data-tema="papel">
+<body data-titulo="Aula 02 · A área de trabalho" data-tema="papel">
 
 <svg width="0" height="0" style="position:absolute"><defs>
   <symbol id="i-monitor" viewBox="0 0 200 170"><rect x="10" y="10" width="180" height="115" rx="16" fill="#2F80ED" stroke="#2B2340" stroke-width="6"/><rect x="24" y="24" width="152" height="87" rx="8" fill="#BFE3FF"/><circle cx="70" cy="62" r="7" fill="#2B2340"/><circle cx="130" cy="62" r="7" fill="#2B2340"/><path d="M80 85q20 16 40 0" stroke="#2B2340" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M85 125v22M115 125v22" stroke="#2B2340" stroke-width="8"/><rect x="55" y="145" width="90" height="14" rx="7" fill="#2F80ED" stroke="#2B2340" stroke-width="5"/></symbol>
@@ -197,7 +230,6 @@
 <div id="stage"></div>
 
 <script>
-/* ======== AULA 2 — LIGANDO E DESLIGANDO O COMPUTADOR ======== */
 const PECAS = [
   { id:"monitor", nome:"MONITOR", cor:"#1D5BC0" }, { id:"teclado", nome:"TECLADO", cor:"#B85300" },
   { id:"mouse", nome:"MOUSE", cor:"#12803F" }, { id:"gabinete", nome:"GABINETE", cor:"#7432BD" }, { id:"fone", nome:"FONE", cor:"#C8124F" }];
@@ -216,149 +248,122 @@ const icon = (id, w=200, h=170) => `<svg viewBox="0 0 ${w} ${h}"><use href="#i-$
 const sym = id => `<svg viewBox="0 0 200 200"><use href="#s-${id}"/></svg>`;
 const letrasSlide = (id, palavra, c, desenho) => add(id, `Letras ${palavra}`, `${titulo("Vamos ler juntas?",60,80)}<div class="peca centro" style="top:200px;width:380px;height:340px">${desenho}</div><div class="letras" style="--c:${c}">${[...palavra].map((l,j)=>`<b class="pop" style="--d:${300+j*220};width:${palavra.length>7?110:130}px">${l}</b>`).join("")}</div>`);
 const passo = (id, n, total, txt, desenho, c, cena="") => add(id, `Passo ${n}`, `${badge(`Passo ${n} de ${total}`, c)}<div class="passoN pop" style="--c:${c}">${n}</div><div class="peca pop" style="left:150px;top:250px;width:520px;height:460px;--d:200">${desenho}</div><div class="t2 en" style="left:760px;right:80px;top:300px;text-align:left;font-size:64px;--d:400">${txt}</div>${cena}`);
-
-/* ---------- Abertura ---------- */
-add("capa","Capa", `${bit(1150,240,330)}<div class="t en" style="top:200px;left:60px;right:520px">AULA 2</div><div class="t pop" style="top:360px;left:60px;right:520px;font-size:120px">Ligando e<br>${cor("DESLIGANDO",VERDE)}</div><div class="t2 en" style="top:720px;left:100px;right:500px;--d:600">com o robô <b class="cor">BIT</b> 🤖</div>`, "data-sem-hud");
-add("oi","Oi de novo!", fala(`Oi! Sou eu de novo, o <b class="cor" style="--c:#0A7A80">BIT</b>! 👋`));
-add("lembra","Lembra?", fala(`Lembra das <b class="cor">5 partes</b> do computador? Vamos ver! 🧠`));
-sorte(PECAS).forEach((p,k) => add(`rev-${p.id}`, `Revisão ${k+1}`, `${badge(`Revisão ${k+1} de 5`, p.cor)}${titulo(`Cadê o ${cor(p.nome,p.cor)}?`)}<div class="ops" data-sem-clique style="gap:24px;left:60px;right:60px">${sorte(PECAS).map(o=>`<div class="op" style="width:270px;height:300px" ${o===p?'data-ok="1"':''} data-nome="o ${o.nome}">${ico(o.id)}</div>`).join("")}</div><div class="msg"></div>`, `data-jogo="escolhe" data-fala="Cadê o ${p.nome}?"`));
-add("hoje","Hoje", fala(`Muito bem! Hoje você vai aprender a <b class="cor" style="--c:${VERDE}">LIGAR</b> e <b class="cor" style="--c:${VERM}">DESLIGAR</b> o computador! ⚡`));
-add("rotina","Rotina", `${titulo("O que vamos fazer hoje",70,80)}<div class="rot">${[["🧠","Lembrar as partes","#FFC83D"],["⏻","Botão de ligar","#12803F"],["🖥️","Ligar passo a passo","#1D5BC0"],["⏳","Esperar a tela","#0A7A80"],["🪟","Desligar pelo Iniciar","#C8124F"],["✅","Certo ou errado","#7432BD"],["💻","O notebook","#B85300"],["⭐","Estrelas!","#FFC83D"]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*120}"><i>${e}</i>${t}</div>`).join("")}</div>`);
-
-/* ---------- O botão de ligar ---------- */
-add("acorda","Como acorda?", `<div class="t pop" style="top:230px;font-size:140px">Como o computador<br>${cor("ACORDA?",VERDE)} 😴</div>`);
-add("simbolo-sombra","Quem sou eu?", `${titulo("Quem sou eu? 🤔",60,96)}<div class="peca sombra centro pula" style="top:230px;width:420px;height:420px">${sym("power")}</div><div class="t2 en" style="top:700px;--d:400">Sou um círculo com um risquinho em cima.</div>`);
-add("simbolo","Botão de ligar", `<div class="peca centro zoom" style="top:110px;width:440px;height:440px"><div class="balanca" style="width:100%;height:100%">${sym("power")}</div></div><div class="t carimbo" style="top:600px;font-size:120px">${cor("BOTÃO DE LIGAR",VERDE)}</div>`);
-add("simbolo-fala","Botão fala", `<div class="peca pop" style="left:120px;top:240px;width:420px;height:420px">${sym("power")}</div><div class="balao pop" style="left:660px;top:260px;width:820px;--d:300">Eu sou o botão de <b class="cor" style="--c:${VERDE}">LIGAR</b>!<br><span style="font-size:44px">Procure este desenho no computador.</span></div>`);
-add("simbolo-onde","Onde fica", `${titulo("Ele fica no GABINETE…",60,80)}<div class="peca pop" style="left:200px;top:230px;width:480px;height:440px">${ico("gabinete")}</div><div class="alvoPulse" style="left:440px;top:347px"></div><div class="t2 en" style="left:760px;right:80px;top:340px;text-align:left;font-size:58px;--d:400">…e também no ${cor("MONITOR",AZUL)}! 🖥️</div>`);
-letrasSlide("ligar-letras","LIGAR",VERDE,sym("power"));
-add("ligar-letra1","Primeira letra", `${titulo("LIGAR começa com qual letra?",70,80)}${opcoes(sorte(["L","D","M"]).map(l=>({ok:l==="L",nome:"a letra "+l,cls:"peq",html:`<b class="letraG" style="color:${VERDE}">${l}</b>`})))}`, `data-jogo="escolhe" data-fala="Ligar começa com qual letra?"`);
-add("simbolo-clique","Clique no botão", `${titulo(`Clique no botão de ${cor("LIGAR",VERDE)} 👆`)}${opcoes(sorte([["power",1,"o botão de ligar"],["play",0,"o botão de tocar vídeo"],["volume",0,"o botão de som"]]).map(([id,ok,n])=>({ok,nome:n,html:sym(id)})))}`, `data-jogo="escolhe" data-fala="Clique no botão de ligar"`);
-add("simbolo-simnao","Sim ou não?", `${titulo("Este é o botão de ligar?",70)}<div class="peca centro" style="top:200px;width:380px;height:380px">${sym("volume")}</div>${opcoes([{ok:0,nome:"sim. Esse é o botão de som",cls:"sn sim",html:"SIM 👍"},{ok:1,nome:"",cls:"sn nao",html:"NÃO 👎"}],"top:610px")}`, `data-jogo="escolhe" data-fala="Este é o botão de ligar?"`);
-add("simbolo-conta","Quantos?", `${titulo("Quantos botões de LIGAR você vê?",60,76)}<div class="fila">${["power","volume","power","play","power"].map((id,j)=>`<div class="pop" style="--d:${200+j*150};width:240px;height:240px">${sym(id)}</div>`).join("")}</div>${opcoes([2,3,4].map(v=>({ok:v===3,nome:"o número "+v,cls:"mini",html:`<b class="letraG" style="color:${VERDE}">${v}</b>`})),"top:560px")}`, `data-jogo="escolhe" data-fala="Quantos botões de ligar você vê?"`);
-add("estrela-1","Estrela 1", estrela(1, `Você achou o ${cor("botão de ligar",VERDE)}!`), "data-festa");
-
-/* ---------- Ligando passo a passo ---------- */
-add("ligar-intro","Vamos ligar", fala(`Agora vamos <b class="cor" style="--c:${VERDE}">LIGAR</b> o computador, passo a passo! 🚀`));
-passo("ligar-1",1,4,`Aperte o botão do ${cor("GABINETE",ROXO)} ⏻`, ico("gabinete"), VERDE, `<div class="alvoPulse" style="left:410px;top:368px"></div>`);
-passo("ligar-2",2,4,`Aperte o botão do ${cor("MONITOR",AZUL)} ⏻`, `<svg viewBox="0 0 200 170"><use href="#i-telaoff"/></svg>`, VERDE, `<div class="alvoPulse" style="left:597px;top:563px"></div>`);
-passo("ligar-3",3,4,`${cor("ESPERE",LAR)} a tela carregar… ⏳`, `<div class="carrega"><div class="roda"></div></div>`, VERDE);
-passo("ligar-4",4,4,`A ${cor("ÁREA DE TRABALHO",AZUL)} aparece! 🎉`, `<svg viewBox="0 0 200 170"><use href="#i-telaon"/></svg>`, VERDE);
-add("espera","Esperar", `${titulo("Esperar é importante! ⏳",60,84)}<div class="contaG" data-conta="10">0</div><div class="t2 en" style="top:640px;--d:300">O computador demora um pouquinho para acordar.<br>Vamos contar juntas até 10!</div>`);
-[["telaoff",0],["telaon",1],["telaoff",0]].forEach(([id,lig],k) => add(`ligado-${k}`, `Ligado ou desligado ${k+1}`, `${badge(`${k+1} de 3`, LAR)}${titulo("Ligado ou desligado?",60,84)}<div class="peca centro" style="top:200px;width:460px;height:380px">${icon(id)}</div>${opcoes([{ok:lig,nome:"ligado",cls:"sn sim",html:"LIGADO 💡"},{ok:!lig,nome:"desligado",cls:"sn nao",html:"DESLIGADO 🌙"}].map(o=>({...o,ok:o.ok?1:0})),"top:610px")}`, `data-jogo="escolhe" data-fala="O computador está ligado ou desligado?"`));
-add("ordem-ligar","Ordem para ligar", `${titulo("Clique na ordem certa para LIGAR",50,72)}<div class="ordem" data-sem-clique>${sorte([[1,"gabinete","Botão do gabinete"],[2,"telaoff","Botão do monitor"],[3,"espera","Esperar"],[4,"telaon","Área de trabalho"]]).map(([n,id,t])=>`<div class="cartao" data-n="${n}"><span class="sel"></span>${id==="espera"?'<div class="carrega mini"><div class="roda"></div></div>':icon(id)}<b>${t}</b></div>`).join("")}</div><div class="msg"></div>`, `data-jogo="ordem" data-fala="Clique na ordem certa para ligar. Primeiro?"`);
-add("sim-ligar","Simulador: ligar", `${titulo("Simulador: ligue o computador! ⏻",40,72)}${pc()}<div class="msg" style="top:785px"></div>`, `data-jogo="pc" data-modo="ligar"`);
-add("estrela-2","Estrela 2", estrela(2, `Você sabe ${cor("LIGAR",VERDE)} o computador!`), "data-festa");
-
-/* ---------- Desligando ---------- */
-add("desligar-intro","Hora de ir embora", `<div class="t pop" style="top:230px;font-size:140px">Acabou a aula?<br>Hora de ${cor("DESLIGAR",VERM)} 🌙</div>`);
-add("desligar-fala","Bit explica", fala(`Desligar tem um jeito certo: pelo botão <b class="cor" style="--c:${AZUL}">INICIAR</b>! 🪟`));
-passo("desl-1",1,5,`Feche os programas no ${cor("X",VERM)}`, `<svg viewBox="0 0 200 170"><use href="#i-janela"/></svg>`, VERM);
-passo("desl-2",2,5,`Clique no ${cor("INICIAR",AZUL)}`, sym("iniciar"), VERM);
-passo("desl-3",3,5,`Clique em ${cor("ENERGIA",VERDE)} ⏻`, sym("power"), VERM);
-passo("desl-4",4,5,`Clique em ${cor("DESLIGAR",VERM)}`, `<div class="menuE"><div>🌙 Suspender</div><div class="on">⏻ Desligar</div><div>🔄 Reiniciar</div></div>`, VERM);
-passo("desl-5",5,5,`${cor("ESPERE",LAR)} a tela apagar. Depois desligue o monitor.`, icon("telaoff"), VERM);
-add("iniciar-sombra","Quem sou eu?", `${titulo("Quem sou eu? 🤔",60,96)}<div class="peca sombra centro pula" style="top:230px;width:400px;height:400px">${sym("iniciar")}</div><div class="t2 en" style="top:700px;--d:400">Tenho 4 quadradinhos e fico no canto da tela.</div>`);
-add("iniciar","Iniciar", `<div class="peca centro zoom" style="top:120px;width:420px;height:420px"><div class="balanca" style="width:100%;height:100%">${sym("iniciar")}</div></div><div class="t carimbo" style="top:600px;font-size:140px">${cor("INICIAR",AZUL)}</div>`);
-add("iniciar-onde","Onde fica Iniciar", `${titulo("Ele fica embaixo, na barra da tela",60,76)}<div class="peca centro" style="top:200px;width:820px;height:600px">${icon("telaon")}</div><div class="alvoPulse" style="left:562px;top:562px"></div>`);
-add("iniciar-clique","Clique no Iniciar", `${titulo(`Clique no ${cor("INICIAR",AZUL)} 👆`)}${opcoes(sorte([["iniciar",1,"o Iniciar"],["power",0,"o botão de energia"],["play",0,"o botão de vídeo"]]).map(([id,ok,n])=>({ok,nome:n,html:sym(id)})))}`, `data-jogo="escolhe" data-fala="Clique no Iniciar"`);
-add("desligar-clique","Clique em Desligar", `${titulo(`Clique em ${cor("DESLIGAR",VERM)} 👆`)}${opcoes(sorte([["🌙","Suspender",0],["⏻","Desligar",1],["🔄","Reiniciar",0]]).map(([e,t,ok])=>({ok,nome:t,cls:"peq txt",html:`<i>${e}</i><b>${t}</b>`})))}`, `data-jogo="escolhe" data-fala="Clique em desligar"`);
-letrasSlide("desligar-letras","DESLIGAR",VERM,icon("telaoff"));
-add("desligar-letra1","Primeira letra", `${titulo("DESLIGAR começa com qual letra?",70,80)}${opcoes(sorte(["D","L","T"]).map(l=>({ok:l==="D",nome:"a letra "+l,cls:"peq",html:`<b class="letraG" style="color:${VERM}">${l}</b>`})))}`, `data-jogo="escolhe" data-fala="Desligar começa com qual letra?"`);
-add("ordem-desligar","Ordem para desligar", `${titulo("Clique na ordem certa para DESLIGAR",50,72)}<div class="ordem" data-sem-clique>${sorte([[1,"i:janela","Fechar no X"],[2,"s:iniciar","Iniciar"],[3,"s:power","Energia"],[4,"i:telaoff","Desligar"]]).map(([n,id,t])=>`<div class="cartao" data-n="${n}"><span class="sel"></span>${id[0]==="s"?sym(id.slice(2)):icon(id.slice(2))}<b>${t}</b></div>`).join("")}</div><div class="msg"></div>`, `data-jogo="ordem" data-fala="Clique na ordem certa para desligar. Primeiro?"`);
-add("sim-desligar","Simulador: desligar", `${titulo("Simulador: desligue o computador! 🌙",40,72)}${pc()}<div class="msg" style="top:785px"></div>`, `data-jogo="pc" data-modo="desligar"`);
-add("estrela-3","Estrela 3", estrela(3, `Você sabe ${cor("DESLIGAR",VERM)} o computador!`), "data-festa");
-
-/* ---------- NOTEBOOK ---------- */
 const nb = (id="note", extra="") => `<div class="nbw">${`<svg viewBox="0 0 240 180"><use href="#i-${id}"/></svg>`}${extra}</div>`;
 const anel = (x, y) => `<div class="alvoPulse" style="left:${x*3}px;top:${y*3}px"></div>`; // em unidades do desenho (x3)
 const ZONAS = { tela:[53,16,134,84], teclado:[40,118,160,26], touchpad:[95,147,50,17], botao:[200,114,20,20] };
-add("nb-intro","E o notebook?", `<div class="t pop" style="top:220px;font-size:130px">No curso usamos<br>um ${cor("NOTEBOOK",AZUL)}! 💻</div>`);
-add("nb-sombra","Quem sou eu?", `${titulo("Quem sou eu? 🤔",60,96)}<div class="sombra pula" style="left:440px;top:210px;width:720px;height:540px">${nb()}</div><div class="t2 en" style="top:740px;--d:400">Eu abro e fecho, e posso ir na mochila!</div>`);
-add("nb-revela","Notebook", `<div class="zoom" style="left:440px;top:120px;width:720px;height:540px"><div class="balanca" style="width:100%;height:100%">${nb()}</div></div><div class="t carimbo" style="top:690px;font-size:130px">${cor("NOTEBOOK",AZUL)}</div>`);
-add("nb-fala","Notebook fala", `<div class="pop" style="left:60px;top:240px;width:600px;height:450px">${nb()}</div><div class="balao pop" style="left:720px;top:250px;width:800px;--d:300">Eu sou o <b class="cor" style="--c:${AZUL}">NOTEBOOK</b>!<br><span style="font-size:44px">Tenho tela, teclado e mouse <b>tudo junto</b>.</span></div>`);
-add("nb-compara","Desktop x notebook", `${titulo("Desktop ou notebook?",60,84)}<div class="pop" style="left:110px;top:240px;width:600px;height:420px">${icon("telaon")}</div><div class="pop" style="left:880px;top:240px;width:600px;height:450px;--d:300">${nb()}</div><div class="t2" style="left:110px;width:600px;right:auto;top:690px">Desktop: <b class="cor" style="--c:${ROXO}">várias peças</b></div><div class="t2" style="left:880px;width:600px;right:auto;top:690px">Notebook: <b class="cor" style="--c:${AZUL}">uma peça só</b></div>`);
-const PNB = [
-  ["tela","TELA",AZUL,"É o monitor do notebook.",[120,58]],
-  ["teclado","TECLADO",LAR,"Fica embaixo da tela.",[120,131]],
-  ["touchpad","TOUCHPAD",VERDE,"É o mouse do notebook! Deslize o dedo.",[120,155]],
-  ["botao","BOTÃO DE LIGAR",VERDE,"Fica no canto, em cima do teclado, à direita.",[210,124]],
-  ["led","LUZ DA BATERIA",LAR,"Acende quando está carregando.",[30,160]]];
-PNB.forEach(([id,nome,c,txt,[x,y]],k) => add(`nb-${id}`, nome, `${badge(`Parte ${k+1} de ${PNB.length}`, c)}${titulo(`Este é o ${cor(nome,c)}`,60,80)}<div class="nbw" style="left:110px;top:210px;width:720px;height:540px"><svg viewBox="0 0 240 180"><use href="#i-note"/></svg>${anel(x,y)}</div><div class="t2 en" style="left:880px;right:60px;top:330px;text-align:left;font-size:56px;--d:300">${txt}</div>`));
-add("nb-carregador","Carregador", `${titulo(`E este é o ${cor("CARREGADOR",ROXO)} 🔌`,60,80)}<div class="peca centro pop" style="top:220px;width:640px;height:420px"><svg viewBox="0 0 200 140"><use href="#i-carregador"/></svg></div><div class="t2 en" style="top:680px;--d:300">Ele dá energia para a bateria do notebook.</div>`);
-add("nb-touch-como","Como usar o touchpad", `${titulo("Touchpad: como usar? 👆",60,80)}<div class="tp"><div class="tp-dedo">☝️</div></div><div class="t2 en" style="left:900px;right:60px;top:300px;text-align:left;font-size:54px;--d:300">1. <b class="cor" style="--c:${VERDE}">Deslize</b> o dedo: a setinha anda.<br><br>2. <b class="cor" style="--c:${VERDE}">Toque</b> uma vez: é um clique.</div>`);
-["touchpad","botao","tela","teclado"].forEach((z,k) => { const nome = {touchpad:"TOUCHPAD",botao:"BOTÃO DE LIGAR",tela:"TELA",teclado:"TECLADO"}[z];
-  add(`nb-zona-${z}`, `Clique no ${nome}`, `${badge(`${k+1} de 4`, AZUL)}${titulo(`Clique no ${cor(nome,AZUL)} do notebook 👆`,60,76)}<div class="nbw zonas" data-sem-clique style="left:440px;top:220px;width:720px;height:540px"><svg viewBox="0 0 240 180"><use href="#i-note"/></svg>${Object.entries(ZONAS).map(([n,[x,y,w,h]])=>`<div class="z" ${n===z?'data-ok="1"':''} data-nome="${{touchpad:"o touchpad",botao:"o botão de ligar",tela:"a tela",teclado:"o teclado"}[n]}" style="left:${x*3}px;top:${y*3}px;width:${w*3}px;height:${h*3}px"></div>`).join("")}</div><div class="msg" style="top:785px"></div>`, `data-jogo="zona" data-fala="Clique no ${nome} do notebook"`); });
-add("nb-qual","Qual é o notebook?", `${titulo(`Qual é o ${cor("NOTEBOOK",AZUL)}?`)}${opcoes(sorte([["note",1,"o notebook"],["telaon",0,"o monitor do desktop"],["gabinete",0,"o gabinete"]]).map(([id,ok,n])=>({ok,nome:n,html:id==="note"?`<svg viewBox="0 0 240 180"><use href="#i-note"/></svg>`:icon(id)})))}`, `data-jogo="escolhe" data-fala="Qual é o notebook?"`);
-letrasSlide("nb-letras","NOTEBOOK",AZUL,`<svg viewBox="0 0 240 180"><use href="#i-note"/></svg>`);
-add("estrela-nb1","Estrela notebook", estrela(4, `Você conhece as partes do ${cor("NOTEBOOK",AZUL)}!`), "data-festa");
+function estrela(n, txt) { return `<div class="estrelaG centro" style="top:110px"><div class="gira2" style="width:100%;height:100%"><svg viewBox="0 0 24 24"><use href="#i-estrela"/></svg></div></div><div class="t pop" style="top:570px;font-size:96px">Você ganhou a estrela ${n}! ⭐</div><div class="t2 en" style="top:710px;--d:400">${txt}</div>`; }
+/* ======== AULA 3 — A ÁREA DE TRABALHO (NO NOTEBOOK) ======== */
+const CIANO = "#0A7A80";
+const ICONES = [
+  { id:"lixeira",  nome:"LIXEIRA",  e:"🗑️", cor:VERDE, serve:"Guarda o que você apagou.", dica:"Pareço um cestinho de lixo." },
+  { id:"pasta",    nome:"PASTA",    e:"📁", cor:LAR,   serve:"Guarda os seus trabalhos.", dica:"Sou amarela e guardo coisas dentro." },
+  { id:"paint",    nome:"PAINT",    e:"🎨", cor:ROXO,  serve:"Serve para desenhar e pintar.", dica:"Tenho tintas de muitas cores." },
+  { id:"internet", nome:"INTERNET", e:"🌐", cor:AZUL,  serve:"Abre sites, vídeos e jogos.", dica:"Pareço uma bola do mundo." }];
+const PARTES = [
+  { id:"papel",   nome:"PAPEL DE PAREDE",  cor:CIANO, txt:"É o fundo da tela. Uma foto bonita!", serve:"Deixa a tela bonita.", anel:[610,220] },
+  { id:"icones",  nome:"ÍCONES",           cor:LAR,   txt:"São desenhos pequenos na tela.", serve:"Cada ícone abre uma coisa.", anel:[230,248] },
+  { id:"barra",   nome:"BARRA DE TAREFAS", cor:AZUL,  txt:"É a faixa escura lá embaixo.", serve:"Mostra o Iniciar e a hora.", anel:[710,700] },
+  { id:"iniciar", nome:"INICIAR",          cor:AZUL,  txt:"Fica no canto da barra, embaixo.", serve:"Abre o menu e desliga o notebook.", anel:[208,700] },
+  { id:"relogio", nome:"RELÓGIO",          cor:VERM,  txt:"Fica no outro canto da barra.", serve:"Mostra a hora e o dia.", anel:[1180,700] },
+  { id:"setinha", nome:"SETINHA",          cor:VERDE, txt:"É a flechinha que anda na tela.", serve:"Mostra onde você vai clicar.", anel:[837,467] }];
 
-add("nb-ligar-intro","Ligar o notebook", fala(`Agora vamos <b class="cor" style="--c:${VERDE}">LIGAR o notebook</b>! 💻`));
-const nbPasso = (id,n,total,txt,desenho,c) => passo(id,n,total,txt,`<div class="nbw" style="width:100%;height:100%">${desenho}</div>`,c);
-nbPasso("nbl-1",1,4,`Abra a ${cor("TAMPA",AZUL)} com as duas mãos 🙌`, `<svg viewBox="0 0 240 180"><use href="#i-notefechado"/></svg>`, VERDE);
-passo("nbl-2",2,4,`Aperte o ${cor("BOTÃO DE LIGAR",VERDE)}, no canto do teclado ⏻`, `<svg viewBox="0 0 240 180"><use href="#i-noteoff"/></svg>`, VERDE, `<div class="alvoPulse" style="left:605px;top:554px"></div>`);
-nbPasso("nbl-3",3,4,`${cor("ESPERE",LAR)} a tela carregar… ⏳`, `<div class="carrega"><div class="roda"></div></div>`, VERDE);
-nbPasso("nbl-4",4,4,`A ${cor("ÁREA DE TRABALHO",AZUL)} aparece! 🎉`, `<svg viewBox="0 0 240 180"><use href="#i-note"/></svg>`, VERDE);
-add("ordem-nb-ligar","Ordem notebook", `${titulo("Clique na ordem certa para LIGAR o notebook",50,64)}<div class="ordem" data-sem-clique>${sorte([[1,"notefechado","Abrir a tampa"],[2,"noteoff","Apertar o botão"],[3,"espera","Esperar"],[4,"note","Área de trabalho"]]).map(([n,id,t])=>`<div class="cartao" data-n="${n}"><span class="sel"></span>${id==="espera"?'<div class="carrega mini"><div class="roda"></div></div>':`<svg viewBox="0 0 240 180"><use href="#i-${id}"/></svg>`}<b>${t}</b></div>`).join("")}</div><div class="msg"></div>`, `data-jogo="ordem" data-fala="Clique na ordem certa para ligar o notebook. Primeiro?"`);
-add("sim-nb-ligar","Simulador notebook: ligar", `${titulo("Simulador: ligue o notebook! 💻",30,70)}${pcNote()}<div class="msg" style="top:800px"></div>`, `data-jogo="pc" data-modo="nbligar"`);
+/* área de trabalho clicável: 1100 x 620, começa em (250,190) */
+const desk = (anelXY, extra="", fundo="") => `<div class="dk" data-sem-clique ${fundo?`style="background:${fundo}"`:""}>
+  <div class="z dk-papel" data-id="papel" data-nome="o papel de parede"></div>
+  <div class="dk-icones">${ICONES.map(i=>`<div class="z dk-ic" data-id="${i.id}" data-nome="a ${i.nome}"><span>${i.e}</span><i>${i.nome[0]+i.nome.slice(1).toLowerCase()}</i></div>`).join("")}</div>
+  <div class="z dk-barra" data-id="barra" data-nome="a barra de tarefas">
+    <div class="z dk-iniciar" data-id="iniciar" data-nome="o Iniciar">${sym("iniciar")}</div><span class="dk-fix">📁</span><span class="dk-fix">🌐</span>
+    <div class="z dk-relogio" data-id="relogio" data-nome="o relógio"><b>10:30</b><small>30/12/2026</small></div></div>
+  <div class="z dk-seta" data-id="setinha" data-nome="a setinha"><svg viewBox="0 0 24 24"><path d="M3 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#fff" stroke="#2B2340" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  ${extra}</div>${anelXY?`<div class="alvoPulse" style="left:${anelXY[0]}px;top:${anelXY[1]}px"></div>`:""}`;
 
-add("nb-desl-intro","Desligar o notebook", fala(`Para <b class="cor" style="--c:${VERM}">desligar o notebook</b> é igual: pelo <b class="cor" style="--c:${AZUL}">INICIAR</b>. E no fim, fecha a tampa! 🌙`));
-nbPasso("nbd-1",1,4,`Clique no ${cor("INICIAR",AZUL)}`, sym("iniciar"), VERM);
-nbPasso("nbd-2",2,4,`Clique em ${cor("ENERGIA",VERDE)} e depois em ${cor("DESLIGAR",VERM)}`, `<div class="menuE"><div>🌙 Suspender</div><div class="on">⏻ Desligar</div><div>🔄 Reiniciar</div></div>`, VERM);
-nbPasso("nbd-3",3,4,`${cor("ESPERE",LAR)} a tela apagar`, `<svg viewBox="0 0 240 180"><use href="#i-noteoff"/></svg>`, VERM);
-nbPasso("nbd-4",4,4,`Feche a ${cor("TAMPA",AZUL)} devagar, com cuidado 🙌`, `<svg viewBox="0 0 240 180"><use href="#i-notefechado"/></svg>`, VERM);
-add("sim-nb-desligar","Simulador notebook: desligar", `${titulo("Simulador: desligue o notebook! 🌙",30,70)}${pcNote()}<div class="msg" style="top:800px"></div>`, `data-jogo="pc" data-modo="nbdesligar"`);
-[["🎒💻","Guardar o notebook na mochila ainda ligado",0],["🙌","Segurar o notebook com as duas mãos",1],["✏️💻","Fechar a tampa com um lápis em cima do teclado",0],["🔌","Ligar o carregador quando a bateria está fraca",1]].forEach(([e,t,ok],k) =>
-  add(`nbce-${k}`, `Notebook: certo ou errado ${k+1}`, `${badge(`Notebook ${k+1} de 4`, AZUL)}<div class="emojiG pop">${e}</div><div class="t2 en" style="top:470px;font-size:58px;--d:200">${t}</div>${opcoes([{ok:ok,nome:"certo",cls:"sn sim",html:"CERTO ✅"},{ok:!ok?1:0,nome:"errado",cls:"sn nao",html:"ERRADO ❌"}],"top:620px")}`, `data-jogo="escolhe" data-fala="${t}. Certo ou errado?"`));
-add("estrela-nb2","Estrela notebook 2", estrela(5, `Você sabe ligar e desligar o ${cor("NOTEBOOK",AZUL)}!`), "data-festa");
+/* ---------- Abertura ---------- */
+add("capa","Capa", `${bit(1150,240,330)}<div class="t en" style="top:200px;left:60px;right:520px">AULA 2</div><div class="t pop" style="top:360px;left:60px;right:520px;font-size:120px">A área de<br>${cor("TRABALHO",AZUL)}</div><div class="t2 en" style="top:720px;left:100px;right:500px;--d:600">no notebook, com o robô <b class="cor">BIT</b> 🤖</div>`, "data-sem-hud");
+add("oi","Oi de novo!", fala(`Oi! Que bom te ver! Sou eu, o <b class="cor" style="--c:${CIANO}">BIT</b>! 👋`));
+add("lembra","Lembra?", fala(`Na aula passada você conheceu o <b class="cor" style="--c:${AZUL}">notebook</b> e aprendeu a <b class="cor" style="--c:${VERDE}">ligar</b>. Vamos lembrar? 🧠`));
+add("rev-ordem","Revisão: ordem", `${badge("Revisão 1 de 4", VERDE)}${titulo("Clique na ordem certa para LIGAR o notebook",50,64)}<div class="ordem" data-sem-clique>${sorte([[1,"notefechado","Abrir a tampa"],[2,"noteoff","Apertar o botão"],[3,"espera","Esperar"],[4,"note","Área de trabalho"]]).map(([n,id,t])=>`<div class="cartao" data-n="${n}"><span class="sel"></span>${id==="espera"?'<div class="carrega mini"><div class="roda"></div></div>':`<svg viewBox="0 0 240 180"><use href="#i-${id}"/></svg>`}<b>${t}</b></div>`).join("")}</div><div class="msg"></div>`, `data-jogo="ordem" data-fala="Clique na ordem certa para ligar o notebook. Primeiro?"`);
+add("rev-botao","Revisão: botão", `${badge("Revisão 2 de 4", VERDE)}${titulo(`Clique no ${cor("BOTÃO DE LIGAR",VERDE)} do notebook 👆`,60,72)}<div class="nbw zonas" data-sem-clique style="left:440px;top:220px;width:720px;height:540px"><svg viewBox="0 0 240 180"><use href="#i-noteoff"/></svg>${Object.entries(ZONAS).map(([n,[x,y,w,h]])=>`<div class="z" ${n==="botao"?'data-ok="1"':''} data-nome="${{touchpad:"o touchpad",botao:"o botão de ligar",tela:"a tela",teclado:"o teclado"}[n]}" style="left:${x*3}px;top:${y*3}px;width:${w*3}px;height:${h*3}px"></div>`).join("")}</div><div class="msg" style="top:785px"></div>`, `data-jogo="zona" data-fala="Clique no botão de ligar do notebook"`);
+add("rev-touch","Revisão: touchpad", `${badge("Revisão 3 de 4", VERDE)}${titulo(`Clique no ${cor("TOUCHPAD",VERDE)} 👆`,60,80)}<div class="nbw zonas" data-sem-clique style="left:440px;top:220px;width:720px;height:540px"><svg viewBox="0 0 240 180"><use href="#i-noteoff"/></svg>${Object.entries(ZONAS).map(([n,[x,y,w,h]])=>`<div class="z" ${n==="touchpad"?'data-ok="1"':''} data-nome="${{touchpad:"o touchpad",botao:"o botão de ligar",tela:"a tela",teclado:"o teclado"}[n]}" style="left:${x*3}px;top:${y*3}px;width:${w*3}px;height:${h*3}px"></div>`).join("")}</div><div class="msg" style="top:785px"></div>`, `data-jogo="zona" data-fala="Clique no touchpad"`);
+add("rev-certo","Revisão: certo ou errado", `${badge("Revisão 4 de 4", VERDE)}<div class="emojiG pop">🪟</div><div class="t2 en" style="top:470px;font-size:62px;--d:200">Desligar o notebook pelo Iniciar</div>${opcoes([{ok:1,nome:"certo",cls:"sn sim",html:"CERTO ✅"},{ok:0,nome:"errado",cls:"sn nao",html:"ERRADO ❌"}],"top:620px")}`, `data-jogo="escolhe" data-fala="Desligar o notebook pelo Iniciar. Certo ou errado?"`);
+add("hoje","Hoje", fala(`Muito bem! Hoje vamos conhecer a <b class="cor" style="--c:${AZUL}">ÁREA DE TRABALHO</b>! 🖥️`));
+add("rotina","Rotina", `${titulo("O que vamos fazer hoje",70,80)}<div class="rot">${[["🧠","Lembrar a aula 1",VERDE],["🖥️","A área de trabalho",AZUL],["🗑️","Os ícones",LAR],["⬛","A barra de tarefas",AZUL],["👆","Mexer a setinha",VERDE],["🔵","Selecionar",AZUL],["💻","Missão no notebook",VERM],["⭐","Estrelas!",LAR]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*120}"><i>${e}</i>${t}</div>`).join("")}</div>`);
 
-function pcNote() { return `<div class="pc note" data-sem-clique>
-  <div class="pc-tela"><div class="pc-off"></div><div class="pc-load"><div class="roda"></div><span>Carregando…</span></div>
-    <div class="pc-desk"><div class="pc-icons"><span>🗑️<i>Lixeira</i></span><span>📁<i>Meus trabalhos</i></span><span>🎨<i>Paint</i></span></div>
-      <div class="pc-menu"><b>Iniciar</b><div class="pc-energia">⏻ Energia</div><div class="pc-opc"><div>🌙 Suspender</div><div class="pc-desl">⏻ Desligar</div><div>🔄 Reiniciar</div></div></div>
-      <div class="pc-barra"><div class="pc-iniciar">${sym("iniciar")}</div><span class="pc-hora">10:30</span></div></div>
-    <div class="pc-bye"><span>Desligando…</span></div></div>
-  <div class="nb-base"><div class="nb-teclas">${Array.from({length:36},()=>"<i></i>").join("")}</div><div class="nb-touch"></div><div class="pc-btn">⏻</div><i class="pc-led"></i></div>
-  <div class="nb-tampa">💻 Clique aqui para abrir a tampa</div>
-  <div class="nb-fechar">Clique aqui para fechar a tampa ⬇️</div>
-  <div class="pc-dica"></div></div>`; }
+/* ---------- O que aparece quando liga ---------- */
+add("aparece","Quando liga", fala(`Quando o notebook liga, aparece uma tela assim… 👀`));
+add("aparece-nb","Notebook ligado", `${titulo("O notebook ligou!",60,84)}<div class="nbw zoom" style="left:440px;top:220px;width:720px;height:540px"><svg viewBox="0 0 240 180"><use href="#i-note"/></svg></div>`);
+add("aparece-nome","Área de trabalho", `<div class="t pop" style="top:240px;font-size:150px">Esta é a<br>${cor("ÁREA DE TRABALHO",AZUL)}</div>`);
+add("desk-inteira","A tela inteira", `${titulo("Vamos olhar de pertinho 🔎",40,72)}${desk().replace('class="dk"','class="dk zoom"')}`);
+add("desk-letras","Letras", `${titulo("Vamos ler juntas?",60,80)}<div class="letras" style="--c:${AZUL};top:300px">${[..."ÁREA"].map((l,j)=>`<b class="pop" style="--d:${200+j*200}">${l}</b>`).join("")}</div><div class="letras" style="--c:${AZUL};top:520px">${[..."TRABALHO"].map((l,j)=>`<b class="pop" style="--d:${1000+j*200};width:115px">${l}</b>`).join("")}</div>`);
 
-/* ---------- Certo ou errado ---------- */
-add("cuidados","Cuidados", fala(`Agora: <b class="cor" style="--c:${VERDE}">CERTO</b> ou <b class="cor" style="--c:${VERM}">ERRADO</b>? 🤔`));
-[["🔌✂️","Puxar o fio da tomada para desligar",0],["🪟","Desligar pelo botão Iniciar",1],["👆👆👆","Apertar o botão de ligar muitas vezes",0],["⏳","Esperar a tela carregar",1],["🥤","Colocar copo de água perto do teclado",0],["🙌","Usar o computador com as mãos secas",1]].forEach(([e,t,ok],k) =>
-  add(`ce-${k}`, `Certo ou errado ${k+1}`, `${badge(`${k+1} de 6`, ROXO)}<div class="emojiG pop">${e}</div><div class="t2 en" style="top:470px;font-size:62px;--d:200">${t}</div>${opcoes([{ok:ok,nome:"certo",cls:"sn sim",html:"CERTO ✅"},{ok:!ok?1:0,nome:"errado",cls:"sn nao",html:"ERRADO ❌"}],"top:620px")}`, `data-jogo="escolhe" data-fala="${t}. Certo ou errado?"`));
-add("estrela-4","Estrela 6", estrela(6, `Você sabe ${cor("cuidar",ROXO)} do computador!`), "data-festa");
+/* ---------- As 6 partes ---------- */
+PARTES.forEach((p,k) => {
+  const n = badge(`Parte ${k+1} de 6`, p.cor);
+  add(`parte-${p.id}`, p.nome, `${n}${titulo(`${{icones:"Estes são os",barra:"Esta é a",setinha:"Esta é a"}[p.id]||"Este é o"} ${cor(p.nome,p.cor)}`,30,70)}${desk(p.anel)}`);
+  add(`parte-${p.id}-txt`, `${p.nome}: o que é`, `${n}<div class="balao pop" style="left:200px;top:260px;width:1200px;text-align:center">${cor(p.nome,p.cor)}<br><span style="font-size:52px">${p.txt}</span><br><span style="font-size:46px;color:#555">${p.serve}</span></div>`);
+  add(`parte-${p.id}-clique`, `Clique: ${p.nome}`, `${n}${titulo(`Clique ${p.id==="icones"?"em um ÍCONE":p.id==="barra"||p.id==="setinha"?`na ${cor(p.nome,p.cor)}`:`no ${cor(p.nome,p.cor)}`} 👆`,30,70)}${desk()}<div class="msg" style="top:820px"></div>`, `data-jogo="zona" data-alvo="${p.id}" data-fala="Clique ${p.id==="icones"?"em um ícone":(p.id==="barra"||p.id==="setinha"?"na ":"no ")+p.nome.toLowerCase()}"`);
+  if (k === 2) add("estrela-1","Estrela 1", estrela(1, `Você conhece o fundo, os ícones e a barra!`), "data-festa");
+  if (k === 5) add("estrela-2","Estrela 2", estrela(2, `Você conhece o Iniciar, o relógio e a setinha!`), "data-festa");
+});
+add("hora","Que horas são?", `${titulo("Olhe o relógio: que horas são? ⏰",50,72)}<div class="relogioG pop">10:30</div>${opcoes([["10:30",1],["12:00",0],["8:15",0]].map(([h,ok])=>({ok,nome:h,cls:"mini txtH",html:`<b>${h}</b>`})),"top:560px")}`, `data-jogo="escolhe" data-fala="Olhe o relógio. Que horas são?"`);
+
+/* ---------- Os ícones ---------- */
+add("icones-intro","Os ícones", fala(`Agora vamos conhecer os <b class="cor" style="--c:${LAR}">ÍCONES</b>, um por um! 🗂️`));
+ICONES.forEach((i,k) => {
+  const n = badge(`Ícone ${k+1} de 4`, i.cor);
+  add(`ic-${i.id}-sombra`, `Quem sou eu?`, `${n}${titulo("Quem sou eu? 🤔",60,96)}<div class="emojiG sombraE pula" style="top:260px;font-size:300px">${i.e}</div><div class="t2 en" style="top:680px;--d:400">${i.dica}</div>`);
+  add(`ic-${i.id}`, i.nome, `${n}<div class="emojiG zoom" style="top:150px;font-size:320px">${i.e}</div><div class="t carimbo" style="top:600px;font-size:150px">${cor(i.nome,i.cor)}</div>`);
+  add(`ic-${i.id}-serve`, `Para que serve`, `${n}<div class="emojiG pop" style="left:80px;right:auto;width:560px;top:260px;font-size:300px">${i.e}</div><div class="balao pop" style="left:700px;top:280px;width:780px;--d:300">${cor(i.nome,i.cor)}<br><span style="font-size:48px">${i.serve}</span></div>`);
+  add(`ic-${i.id}-letras`, `Letras`, `${n}${titulo("Vamos ler juntas?",60,80)}<div class="emojiG" style="top:190px;font-size:250px">${i.e}</div><div class="letras" style="--c:${i.cor}">${[...i.nome].map((l,j)=>`<b class="pop" style="--d:${300+j*220};width:${i.nome.length>7?115:130}px">${l}</b>`).join("")}</div>`);
+  add(`ic-${i.id}-clique`, `Clique na ${i.nome}`, `${n}${titulo(`Clique ${i.id==="lixeira"||i.id==="pasta"||i.id==="internet"?"na":"no"} ${cor(i.nome,i.cor)} 👆`,30,70)}${desk()}<div class="msg" style="top:820px"></div>`, `data-jogo="zona" data-alvo="${i.id}" data-fala="Clique ${i.id==="paint"?"no":"na"} ${i.nome.toLowerCase()}"`);
+});
+add("ic-serve-quiz","Qual ícone?", `${titulo(`Para ${cor("DESENHAR",ROXO)}, eu clico em…`,60,80)}${opcoes(sorte(ICONES.filter(i=>i.id!=="pasta")).map(i=>({ok:i.id==="paint",nome:"a "+i.nome.toLowerCase(),cls:"peq icq",html:`<span>${i.e}</span><b>${i.nome}</b>`})))}`, `data-jogo="escolhe" data-fala="Para desenhar, eu clico em"`);
+add("ic-serve-quiz2","Qual ícone? 2", `${titulo(`Para ${cor("GUARDAR TRABALHOS",LAR)}, eu uso…`,60,76)}${opcoes(sorte(ICONES.filter(i=>i.id!=="internet")).map(i=>({ok:i.id==="pasta",nome:"a "+i.nome.toLowerCase(),cls:"peq icq",html:`<span>${i.e}</span><b>${i.nome}</b>`})))}`, `data-jogo="escolhe" data-fala="Para guardar trabalhos, eu uso"`);
+add("ic-serve-quiz3","Qual ícone? 3", `${titulo(`Para ${cor("VER VÍDEOS E SITES",AZUL)}, eu uso…`,60,76)}${opcoes(sorte(ICONES.filter(i=>i.id!=="pasta")).map(i=>({ok:i.id==="internet",nome:"a "+i.nome.toLowerCase(),cls:"peq icq",html:`<span>${i.e}</span><b>${i.nome}</b>`})))}`, `data-jogo="escolhe" data-fala="Para ver vídeos e sites, eu uso"`);
+add("estrela-3","Estrela 3", estrela(3, `Você conhece os ${cor("ÍCONES",LAR)}!`), "data-festa");
+
+/* ---------- A setinha e o touchpad ---------- */
+add("seta-intro","A setinha", fala(`A <b class="cor" style="--c:${VERDE}">setinha</b> anda quando você desliza o dedo no <b class="cor" style="--c:${VERDE}">touchpad</b>! 👆`));
+add("seta-como","Como mexer", `${titulo("Deslize o dedo devagar 👆",60,80)}<div class="tp"><div class="tp-dedo">☝️</div></div><div class="t2 en" style="left:900px;right:60px;top:300px;text-align:left;font-size:54px;--d:300">O dedo anda no touchpad…<br><br>…e a <b class="cor" style="--c:${VERDE}">setinha</b> anda na tela!</div>`);
+[["Fácil",200,6],["Médio",140,6],["Desafio",95,6]].forEach(([nv,tam,tot],k) => add(`caca-${k}`, `Caça às estrelas ${k+1}`, `${badge(`Nível ${k+1}: ${nv}`, [VERDE,LAR,VERM][k])}${titulo("Leve a setinha até a estrela ⭐",30,68)}<div class="caca" data-sem-clique data-tam="${tam}" data-tot="${tot}"><div class="alvoE">⭐</div><div class="placarC">0 de ${tot}</div></div><div class="msg" style="top:712px"></div>`, `data-jogo="caca" data-fala="Leve a setinha até a estrela"`));
+add("seta-lixeira","Leve até a Lixeira", `${titulo(`Leve a setinha até a ${cor("LIXEIRA",VERDE)} (sem clicar) 👆`,30,64)}${desk()}<div class="msg" style="top:820px"></div>`, `data-jogo="passa" data-alvo="lixeira" data-fala="Leve a setinha até a lixeira, sem clicar"`);
+add("seta-relogio","Leve até o relógio", `${titulo(`Agora leve até o ${cor("RELÓGIO",VERM)} 👆`,30,68)}${desk()}<div class="msg" style="top:820px"></div>`, `data-jogo="passa" data-alvo="relogio" data-fala="Agora leve a setinha até o relógio"`);
+add("seta-iniciar","Leve até o Iniciar", `${titulo(`E agora até o ${cor("INICIAR",AZUL)} 👆`,30,68)}${desk()}<div class="msg" style="top:820px"></div>`, `data-jogo="passa" data-alvo="iniciar" data-fala="E agora até o Iniciar"`);
+add("estrela-4","Estrela 4", estrela(4, `Você mexe a ${cor("SETINHA",VERDE)} com o touchpad!`), "data-festa");
+
+/* ---------- Trocar o papel de parede ---------- */
+add("papel-intro","Seu fundo", fala(`Agora você escolhe o <b class="cor" style="--c:${CIANO}">papel de parede</b>! Qual é a sua cor favorita? 🎨`));
+add("papel-jogo","Escolha o fundo", `${titulo("Clique numa cor para trocar o fundo 🎨",20,64)}${desk(null,"","linear-gradient(#7FC8FF 0 62%, #20B15A 62%)")}<div class="paleta" data-sem-clique>${[["linear-gradient(#7FC8FF 0 62%, #20B15A 62%)","Campo"],["linear-gradient(#FF9A8B,#FF6A88 50%,#FFC83D)","Pôr do sol"],["linear-gradient(#0B1E4A,#3B2A7A)","Noite"],["radial-gradient(circle at 30% 30%,#FFE14D,#FF8A00)","Sol"],["linear-gradient(135deg,#B8F2E6,#5EC8D8)","Mar"],["linear-gradient(135deg,#F7C6FF,#B98CFF)","Lilás"]].map(([g,n])=>`<button class="cor-bt" data-g="${g}" style="background:${g}" title="${n}"></button>`).join("")}</div><div class="msg" style="top:830px"></div>`, `data-jogo="papel" data-fala="Clique numa cor para trocar o fundo"`);
 
 /* ---------- Jogos finais ---------- */
-add("memoria","Jogo da memória", `${titulo("Jogo da memória 🃏",60,76)}<div class="mesa" data-sem-clique></div><div class="msg" style="top:790px"></div>`, `data-jogo="memoria"`);
-add("rapido-intro","Desafio relâmpago", `<div class="t pop" style="top:280px;font-size:150px;color:#C8124F">⚡ DESAFIO<br>RELÂMPAGO ⚡</div>`);
-const RAP = [["power","o botão de LIGAR",VERDE],["iniciar","o INICIAR",AZUL],["volume","o botão de SOM",LAR],["play","o botão de VÍDEO",ROXO],["power","a ENERGIA",VERDE]];
-RAP.forEach(([id,t,c],k) => add(`rapido-${k}`, `Relâmpago ${k+1}`, `${badge(`⚡ ${k+1} de 5`, VERM)}${titulo(`Rápido! Cadê ${t.replace(/(\S+)$/, m=>cor(m,c))}?`,80,78)}${opcoes(sorte(["power","iniciar","volume","play"]).map(o=>({ok:o===id,nome:"esse",cls:"rap",html:sym(o)})),"gap:30px")}`, `data-jogo="escolhe" data-fala="Cadê ${t}?"`));
-add("sim-completo","Simulador completo", `${titulo("Desafio final: ligue e desligue o notebook! 🏆",30,66)}${pcNote()}<div class="msg" style="top:800px"></div>`, `data-jogo="pc" data-modo="nbcompleto"`);
+/* ---------- Selecionar ---------- */
+add("sel-intro","Selecionar", fala(`Agora uma palavra nova: <b class="cor" style="--c:${AZUL}">SELECIONAR</b>! É escolher um ícone. 🔵`));
+add("sel-como","Como selecionar", `${badge("Selecionar", AZUL)}<div class="emojiG pop" style="top:170px;font-size:240px">👆</div><div class="t carimbo" style="top:470px;font-size:92px">Toque ${cor("1 vez",AZUL)} no ícone</div><div class="t2 en" style="top:640px;--d:500">Ele fica azulzinho: está selecionado!</div>`);
+add("sel-mostra","Ícone selecionado", `${badge("Selecionar", AZUL)}${titulo(`A ${cor("LIXEIRA",VERDE)} está selecionada 🔵`,30,66)}${desk([258,245]).replace('class="z dk-ic" data-id="lixeira"','class="z dk-ic selec" data-id="lixeira"')}`);
+add("sel-letras","Letras SELECIONAR", `${titulo("Vamos ler juntas?",60,80)}<div class="emojiG" style="top:190px;font-size:250px">🔵</div><div class="letras" style="--c:${AZUL}">${[..."SELECIONAR"].map((l,j)=>`<b class="pop" style="--d:${300+j*200};width:105px">${l}</b>`).join("")}</div>`);
+ICONES.forEach((i,k) => add(`sel-${i.id}`, `Selecione ${i.nome}`, `${badge(`Selecionar ${k+1} de 4`, AZUL)}${titulo(`Selecione ${i.id==="paint"?"o":"a"} ${cor(i.nome,i.cor)}: toque 1 vez 👆`,30,64)}${desk()}<div class="msg" style="top:820px"></div>`, `data-jogo="seleciona" data-alvo="${i.id}" data-fala="Selecione ${i.id==="paint"?"o":"a"} ${i.nome.toLowerCase()}. Toque uma vez"`));
+add("sel-tirar","Tirar a seleção", `${badge("Selecionar", AZUL)}${titulo(`Toque no ${cor("FUNDO",CIANO)}: o azulzinho some! 👀`,30,64)}${desk(null, '<div class="demoMao">👆</div>').replace('class="z dk-ic" data-id="pasta"','class="z dk-ic demoSel" data-id="pasta"')}`);
+add("sel-tirar-jogo","Tire a seleção", `${badge("Selecionar", AZUL)}${titulo(`Tire a seleção: toque no ${cor("PAPEL DE PAREDE",CIANO)}`,30,62)}${desk().replace('class="z dk-ic" data-id="pasta"','class="z dk-ic selec" data-id="pasta"')}<div class="msg" style="top:820px"></div>`, `data-jogo="seleciona" data-alvo="papel" data-fala="Tire a seleção. Toque no papel de parede"`);
+add("estrela-sel","Estrela selecionar", estrela(5, `Você sabe ${cor("SELECIONAR",AZUL)}!`), "data-festa");
 
-/* ---------- Missão real ---------- */
-add("missao","Missão", fala(`Agora é <b class="cor">de verdade</b>! No SEU notebook. 💻`));
-[["n:notefechado","Abra a","TAMPA",AZUL],["n:noteoff","Aperte o","BOTÃO DE LIGAR",VERDE],["espera","Espere a","TELA",LAR],["s:iniciar","Clique no","INICIAR",AZUL],["s:power","Desligue pelo","ENERGIA ⏻",VERDE],["n:notefechado","Feche a","TAMPA",AZUL]].forEach(([id,a,b,c],k) =>
-  add(`missao-${k}`, `Missão ${k+1}`, `${badge(`Missão ${k+1} de 6`, c)}<div class="peca pop" style="left:110px;top:230px;width:480px;height:420px">${id==="espera"?'<div class="carrega"><div class="roda"></div></div>':id.startsWith("s:")?sym(id.slice(2)):id.startsWith("n:")?`<svg viewBox="0 0 240 180"><use href="#i-${id.slice(2)}"/></svg>`:icon(id)}</div><div class="t2 en" style="left:660px;right:60px;top:280px;text-align:left;font-size:68px">${a}<br><b class="cor" style="--c:${c};font-size:96px">${b}</b></div><div class="t2" data-s="1" style="left:660px;right:60px;top:640px;text-align:left;color:var(--verde)">✅ Conseguiu? Muito bem!</div>`));
+add("memoria","Jogo da memória", `${titulo("Jogo da memória 🃏",60,76)}<div class="mesa" data-sem-clique></div><div class="msg" style="top:790px"></div>`, `data-jogo="memoria"`);
+add("rapido-intro","Desafio relâmpago", `<div class="t pop" style="top:280px;font-size:150px;color:${VERM}">⚡ DESAFIO<br>RELÂMPAGO ⚡</div>`);
+sorte([["relogio","o RELÓGIO"],["lixeira","a LIXEIRA"],["iniciar","o INICIAR"],["paint","o PAINT"],["pasta","a PASTA"],["barra","a BARRA DE TAREFAS"]]).forEach(([id,t],k) => add(`rapido-${k}`, `Relâmpago ${k+1}`, `${badge(`⚡ ${k+1} de 6`, VERM)}${titulo(`Rápido! Clique ${t.startsWith("a ")?"na":"no"} ${t.slice(2)}`,30,70)}${desk()}<div class="msg" style="top:820px"></div>`, `data-jogo="zona" data-alvo="${id}" data-fala="Rápido! Clique ${t.startsWith("a ")?"na":"no"} ${t.slice(2).toLowerCase()}"`));
+add("ce-intro","Certo ou errado", fala(`Agora: <b class="cor" style="--c:${VERDE}">CERTO</b> ou <b class="cor" style="--c:${VERM}">ERRADO</b>? 🤔`));
+[["🗑️","A Lixeira guarda o que eu apaguei",1],["⏰","O relógio fica no papel de parede",0],["🪟","O Iniciar fica na barra de tarefas",1],["🔵","Tocar 1 vez no ícone deixa ele selecionado",1],["📁","A pasta guarda meus trabalhos",1],["👆","A setinha anda quando eu deslizo o dedo no touchpad",1]].forEach(([e,t,ok],k) =>
+  add(`ce-${k}`, `Certo ou errado ${k+1}`, `${badge(`${k+1} de 6`, ROXO)}<div class="emojiG pop">${e}</div><div class="t2 en" style="top:470px;font-size:58px;--d:200">${t}</div>${opcoes([{ok:ok,nome:"certo",cls:"sn sim",html:"CERTO ✅"},{ok:!ok?1:0,nome:"errado",cls:"sn nao",html:"ERRADO ❌"}],"top:620px")}`, `data-jogo="escolhe" data-fala="${t}. Certo ou errado?"`));
+add("estrela-5","Estrela 6", estrela(6, `Você é craque na ${cor("ÁREA DE TRABALHO",AZUL)}!`), "data-festa");
+
+/* ---------- Missão no notebook ---------- */
+add("missao","Missão", fala(`Agora é <b class="cor" style="--c:${VERM}">de verdade</b>! No SEU notebook. 💻`));
+[["💻","Ligue o","NOTEBOOK",VERDE],["🗑️","Ache a","LIXEIRA",VERDE],["⬛","Mostre a","BARRA DE TAREFAS",AZUL],["⏰","Leia a hora no","RELÓGIO",VERM],["🔵","Toque 1 vez e selecione a","LIXEIRA",AZUL],["🌙","Desligue pelo Iniciar e feche a","TAMPA",ROXO]].forEach(([e,a,b,c],k) =>
+  add(`missao-${k}`, `Missão ${k+1}`, `${badge(`Missão ${k+1} de 6`, c)}<div class="emojiG pop" style="left:80px;right:auto;width:560px;top:250px;font-size:280px">${e}</div><div class="t2 en" style="left:660px;right:60px;top:280px;text-align:left;font-size:64px">${a}<br><b class="cor" style="--c:${c};font-size:88px">${b}</b></div><div class="t2" data-s="1" style="left:660px;right:60px;top:660px;text-align:left;color:${VERDE}">✅ Conseguiu? Muito bem!</div>`));
 
 /* ---------- Encerramento ---------- */
-add("revisao","Revisão", `${titulo("Hoje você aprendeu:",60,84)}<div class="rot" style="top:270px;grid-template-columns:repeat(4,1fr)">${[["⏻","Botão de ligar",VERDE],["⏳","Esperar a tela",LAR],["🪟","Iniciar",AZUL],["🌙","Desligar certo",VERM],["💻","Notebook",ROXO],["👆","Touchpad",VERDE],["🔌","Carregador",LAR],["🙌","Cuidados",ROXO]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*200}"><i>${e}</i>${t}</div>`).join("")}</div>`);
-add("fim","Parabéns", `${bit(120,300,320)}<div class="t pop" style="top:190px;left:400px;right:60px;font-size:140px">PARABÉNS! 🎉</div><div style="left:560px;top:430px;display:flex;gap:16px">${[0,1,2,3,4,5].map(k=>`<div class="carimbo" style="--d:${400+k*200};width:120px;height:120px;color:#FFC83D"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#i-estrela"/></svg></div>`).join("")}</div><div class="t2 en" style="top:670px;left:400px;right:60px;--d:1500">Você ganhou 6 estrelas hoje!</div>`, `data-sem-hud data-festa`);
-add("proxima","Próxima aula", fala(`Na próxima aula: a <b class="cor" style="--c:${AZUL}">área de trabalho</b> do Windows! Tchau! 👋`));
+add("revisao","Revisão", `${titulo("Hoje você aprendeu:",60,84)}<div class="rot" style="top:270px">${[["🖼️","Papel de parede",CIANO],["🗂️","Ícones",LAR],["⬛","Barra de tarefas",AZUL],["🪟","Iniciar",AZUL],["⏰","Relógio",VERM],["👆","Setinha",VERDE],["🗑️","Lixeira",VERDE],["🔵","Selecionar",AZUL]].map(([e,t,c],k)=>`<div class="pop" style="--c:${c};--d:${k*150}"><i>${e}</i>${t}</div>`).join("")}</div>`);
+add("fim","Parabéns", `${bit(120,300,320)}<div class="t pop" style="top:190px;left:400px;right:60px;font-size:140px">PARABÉNS! 🎉</div><div style="left:540px;top:430px;display:flex;gap:16px">${[0,1,2,3,4,5].map(k=>`<div class="carimbo" style="--d:${400+k*200};width:130px;height:130px;color:#FFC83D"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#i-estrela"/></svg></div>`).join("")}</div><div class="t2 en" style="top:670px;left:400px;right:60px;--d:1500">Você ganhou 6 estrelas hoje!</div>`, `data-sem-hud data-festa`);
+add("proxima","Próxima aula", fala(`Na próxima aula: <b class="cor" style="--c:${ROXO}">abrir programas e mexer nas janelas</b>! Tchau! 👋`));
 
-function estrela(n, txt) { return `<div class="estrelaG centro" style="top:110px"><div class="gira2" style="width:100%;height:100%"><svg viewBox="0 0 24 24"><use href="#i-estrela"/></svg></div></div><div class="t pop" style="top:570px;font-size:96px">Você ganhou a estrela ${n}! ⭐</div><div class="t2 en" style="top:710px;--d:400">${txt}</div>`; }
-function pc() { return `<div class="pc" data-sem-clique>
-  <div class="pc-tela"><div class="pc-off"></div><div class="pc-load"><div class="roda"></div><span>Carregando…</span></div>
-    <div class="pc-desk"><div class="pc-icons"><span>🗑️<i>Lixeira</i></span><span>📁<i>Meus trabalhos</i></span><span>🎨<i>Paint</i></span></div>
-      <div class="pc-menu"><b>Iniciar</b><div class="pc-energia">⏻ Energia</div><div class="pc-opc"><div>🌙 Suspender</div><div class="pc-desl">⏻ Desligar</div><div>🔄 Reiniciar</div></div></div>
-      <div class="pc-barra"><div class="pc-iniciar">${sym("iniciar")}</div><span class="pc-hora">10:30</span></div></div>
-    <div class="pc-bye"><span>Desligando…</span></div></div>
-  <div class="pc-pe"></div>
-  <div class="pc-gab"><div class="pc-btn">⏻</div><i class="pc-led"></i></div>
-  <div class="pc-dica"></div></div>`; }
-
-/* memória: figura + palavra */
-const MEM = [["s:power","LIGAR",VERDE],["s:iniciar","INICIAR",AZUL],["i:telaoff","DESLIGAR",VERM],["espera","ESPERAR",LAR],["n:note","NOTEBOOK",ROXO]];
+const MEM = ICONES.map(i => [`e:${i.e}`, i.nome, i.cor]).concat([["s:iniciar","INICIAR",AZUL]]);
 
 document.getElementById("stage").innerHTML = S.join("");
 
@@ -386,10 +391,44 @@ addEventListener("deck:entra", ({ detail:{ slide:s } }) => {
       else { o.classList.remove("erro"); void o.offsetWidth; o.classList.add("erro"); quase(msg, o.dataset.nome ? "Não é " + o.dataset.nome + ". Tente de novo! 💪" : undefined); } };
   }
   if (j === "zona") {
-    depois(() => voz(s.dataset.fala), 500); s.querySelectorAll(".z").forEach(z => z.classList.remove("certo"));
-    s.querySelector(".zonas").onclick = e => { const z = e.target.closest(".z"); if (!z) return;
-      if (z.dataset.ok) { z.classList.add("certo"); acerto(msg); }
+    depois(() => voz(s.dataset.fala), 500); s.querySelectorAll(".z").forEach(z => z.classList.remove("certo","erro"));
+    const al = s.dataset.alvo;
+    const bom = z => al ? (z.dataset.id === al || (al === "icones" && z.classList.contains("dk-ic")) || (al === "barra" && z.closest('[data-id="barra"]'))) : z.dataset.ok;
+    (s.querySelector(".zonas") || s.querySelector(".dk")).onclick = e => { const z = e.target.closest(".z"); if (!z) return;
+      if (bom(z)) { z.classList.add("certo"); acerto(msg); }
       else { z.classList.remove("erro"); void z.offsetWidth; z.classList.add("erro"); quase(msg, "Aí é " + z.dataset.nome + ". Tente de novo! 💪"); } };
+  }
+  if (j === "passa") {
+    depois(() => voz(s.dataset.fala), 500); let feito = false;
+    s.querySelectorAll(".z").forEach(z => z.classList.remove("passou"));
+    const alvo = s.querySelector(`.dk [data-id="${s.dataset.alvo}"]`);
+    alvo.onmouseenter = () => { if (feito) return; feito = true; alvo.classList.add("passou"); acerto(msg, "Chegou lá! 🎯"); };
+  }
+  if (j === "caca") {
+    depois(() => voz(s.dataset.fala), 500);
+    const area = s.querySelector(".caca"), alvo = area.querySelector(".alvoE"), pl = area.querySelector(".placarC");
+    const tam = +area.dataset.tam, tot = +area.dataset.tot; let n = 0, trava = false;
+    const W = 1360 - 16 - tam, H = 490 - 16 - tam;
+    const muda = () => { alvo.style.left = (20 + Math.random() * (W - 40)) + "px"; alvo.style.top = (60 + Math.random() * (H - 80)) + "px"; };
+    alvo.style.width = alvo.style.height = tam + "px"; alvo.style.fontSize = tam * .6 + "px"; pl.textContent = `0 de ${tot}`; alvo.classList.remove("pega"); muda();
+    alvo.onmouseenter = () => { if (trava || n >= tot) return; trava = true; n++; pl.textContent = `${n} de ${tot}`; alvo.classList.add("pega"); beep(true);
+      setTimeout(() => { alvo.classList.remove("pega"); trava = false; if (n >= tot) acerto(msg, "Você pegou todas as estrelas! 🌟"); else muda(); }, 450); };
+  }
+  if (j === "papel") {
+    depois(() => voz(s.dataset.fala), 500); let primeira = true; const dk = s.querySelector(".dk");
+    s.querySelector(".paleta").onclick = e => { const b = e.target.closest(".cor-bt"); if (!b) return;
+      dk.style.background = b.dataset.g; s.querySelectorAll(".cor-bt").forEach(x => x.classList.toggle("on", x === b));
+      if (primeira) { primeira = false; acerto(msg, "Que lindo! Escolha outra se quiser 🎨"); } else beep(true); };
+  }
+  if (j === "seleciona") {
+    depois(() => voz(s.dataset.fala), 500); const dk = s.querySelector(".dk"), al = s.dataset.alvo; let feito = false;
+    const ini = s.id === "sel-tirar-jogo"; dk.querySelectorAll(".dk-ic").forEach(i => i.classList.toggle("selec", ini && i.dataset.id === "pasta"));
+    msg.className = msg.className.replace(/ ?(ok|nao)/g, ""); msg.textContent = "";
+    dk.onclick = e => { if (feito) return; const z = e.target.closest(".z"); if (!z) return;
+      const ic = z.closest(".dk-ic");
+      dk.querySelectorAll(".dk-ic").forEach(i => i.classList.toggle("selec", i === ic));
+      if (z.dataset.id === al) { feito = true; acerto(msg, al === "papel" ? "Tirou a seleção! 👏" : "Selecionou! 🔵"); }
+      else quase(msg, al === "papel" ? "Toque no fundo azul, sem ícone 🖼️" : `Aí é ${z.dataset.nome}. Tente de novo! 💪`); };
   }
   if (j === "ordem") {
     let prox = 1; depois(() => voz(s.dataset.fala), 500);
@@ -401,7 +440,7 @@ addEventListener("deck:entra", ({ detail:{ slide:s } }) => {
   }
   if (j === "memoria") {
     const mesa = s.querySelector(".mesa");
-    const fig = id => id === "espera" ? '<div class="carrega mini"><div class="roda"></div></div>' : id.startsWith("s:") ? sym(id.slice(2)) : id.startsWith("n:") ? `<svg viewBox="0 0 240 180"><use href="#i-${id.slice(2)}"/></svg>` : icon(id.slice(2));
+    const fig = id => id === "espera" ? '<div class="carrega mini"><div class="roda"></div></div>' : id.startsWith("s:") ? sym(id.slice(2)) : id.startsWith("e:") ? `<span style="font-size:110px;line-height:1">${id.slice(2)}</span>` : id.startsWith("n:") ? `<svg viewBox="0 0 240 180"><use href="#i-${id.slice(2)}"/></svg>` : icon(id.slice(2));
     mesa.innerHTML = sorte(MEM.flatMap(([id,w,c]) => [[w, fig(id)], [w, `<span style="color:${c};font-size:${w.length>7?38:46}px">${w}</span>`]]))
       .map(([id,h]) => `<div class="carta" data-id="${id}"><div class="in"><div class="vs">?</div><div class="fr">${h}</div></div></div>`).join("");
     let ab = [], pares = 0, trava = false;
@@ -443,7 +482,6 @@ addEventListener("deck:entra", ({ detail:{ slide:s } }) => {
   }
 });
 </script>
-
 <script src="deck/deck.js?v=2"></script>
 </body>
 </html>

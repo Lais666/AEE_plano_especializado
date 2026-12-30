@@ -14,17 +14,22 @@
     const antes = s.hidden; s.hidden = false;
     const R = s.getBoundingClientRect(), k = R.width / 1600;
     // blocos = filhos diretos do slide (menos decorativos e o selo de número)
+    // mede o conteúdo real: texto pelo range; figuras somando os desenhos (svg/img) que vazam da caixa
+    const corta = (d, e) => { for (let p = d.parentElement; p && p !== e; p = p.parentElement) if (getComputedStyle(p).overflow !== "visible") return true; return getComputedStyle(e).overflow !== "visible"; };
+    const caixa = e => { if (e.matches(".t,.t2")) { const rg = document.createRange(); rg.selectNodeContents(e); return rg.getBoundingClientRect(); }
+      let r = e.getBoundingClientRect(), L = r.left, T = r.top, Rr = r.right, B = r.bottom;
+      e.querySelectorAll("svg,img").forEach(d => { if (d.closest("svg") !== d && d.tagName !== "IMG") return; if (corta(d, e)) return; const q = d.getBoundingClientRect(); if (q.width < 2) return; L = Math.min(L, q.left); T = Math.min(T, q.top); Rr = Math.max(Rr, q.right); B = Math.max(B, q.bottom); });
+      return { left: L, top: T, right: Rr, bottom: B }; };
     const blocos = [...s.children].filter(e => visivel(e) && !e.matches(".bolha,.alvoPulse,.msg,.cert"));
     for (let i = 0; i < blocos.length; i++) for (let j = i + 1; j < blocos.length; j++) {
       const a = blocos[i], b = blocos[j];
       // mede o conteúdo real (texto/figura), não a caixa inteira
-      const caixa = e => { if (e.matches(".t,.t2")) { const rg = document.createRange(); rg.selectNodeContents(e); return rg.getBoundingClientRect(); } return e.getBoundingClientRect(); };
       const x = caixa(a), y = caixa(b);
       const w = Math.min(x.right, y.right) - Math.max(x.left, y.left), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top);
       if (w > 12 * k && h > 12 * k) out.push(`SOBREPOE ${s.id}: [${a.className}] x [${b.className}] ${Math.round(w / k)}x${Math.round(h / k)}`);
     }
     // saindo do palco
-    blocos.forEach(e => { const r = e.getBoundingClientRect(); if (r.right > R.right + 4 || r.bottom > R.bottom + 4 || r.left < R.left - 4) out.push(`FORA ${s.id}: [${e.className}]`); });
+    blocos.forEach(e => { const r = caixa(e); if (r.right > R.right + 4 || r.bottom > R.bottom + 4 || r.left < R.left - 4) out.push(`FORA ${s.id}: [${e.className}]`); });
     // contraste de cada texto
     const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
     let n; const vistos = new Set();
