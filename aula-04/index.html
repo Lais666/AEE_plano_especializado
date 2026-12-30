@@ -453,6 +453,10 @@ ANTES("estrela-1", LG("estrela-1-lg0","Voc\u00ea tirou fotos da festa e quer ach
 ANTES("estrela-2", LG("estrela-2-lg0","Voc\u00ea est\u00e1 na foto 3 de 6. Clica na setinha \u25b6 duas vezes. Em qual foto chega?",[["Foto 5", 1], ["Foto 2", 0], ["Foto 6", 0]]),LG("estrela-2-lg1","Voc\u00ea est\u00e1 na foto 5. Clica \u25c0 uma vez e \u25b6 duas vezes. Em qual foto chega?",[["Foto 6", 1], ["Foto 4", 0], ["Foto 7", 0]]));
 ANTES("jogo-real", LG("jogo-real-lg0","Descubra a regra: 2, 5, 8, 11, ?",[["14", 1], ["12", 0], ["15", 0]]),LG("jogo-real-lg1","Descubra a regra: 1, 2, 4, 8, ?",[["16", 1], ["10", 0], ["12", 0]]),LG("jogo-real-lg2","Descubra a regra: A, B, D, G, ?",[["K", 1], ["H", 0], ["J", 0]]));
 ANTES("estrela-4", LG("estrela-4-lg0","Para pintar o c\u00e9u de azul, qual \u00e9 a ordem certa?",[["Escolher azul › Desenhar", 1], ["Desenhar › Escolher azul", 0], ["Limpar › Desenhar", 0]]),LG("estrela-4-lg1","Voc\u00ea desenhou errado e quer come\u00e7ar de novo. O que faz?",[["Clica em Limpar", 1], ["Fecha o notebook", 0], ["Escolhe outra cor", 0]]));
+add("colorir-fala", "Ateliê de colorir", `${fala("Agora um jogo grande: o ATELIÊ DE COLORIR! 🎨 Cada número é uma cor. Ache o padrão que se repete e pinte. São 10 desenhos para pintar com calma.")}`);
+ANTES("estrela-4", S.pop());
+add("colorir", "Jogo: colorir", `<iframe src="colorir.html" title="Ateliê de colorir" style="position:absolute;left:30px;top:30px;width:1540px;height:840px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.12)"></iframe>`, `data-sem-hud data-sem-clique`);
+ANTES("estrela-4", S.pop());
 /* fim revisão */
 document.getElementById("stage").innerHTML = S.join("");
 

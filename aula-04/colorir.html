@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Ateliê de Colorir</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} html,body{margin:0;height:100%;font-family:'Nunito',sans-serif;background:#F4EFE4;color:#221E33;overflow:hidden;user-select:none}
+#app{display:grid;grid-template-columns:230px 1fr 250px;grid-template-rows:minmax(0,1fr);height:100vh;gap:12px;padding:12px}
+.col{background:#fff;border-radius:16px;padding:12px;overflow:auto;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{font:700 20px 'Fredoka',sans-serif;margin:2px 0 10px}
+#lista button{display:flex;align-items:center;gap:8px;width:100%;border:2px solid #E3DEEE;background:#fff;border-radius:12px;padding:6px;margin-bottom:8px;cursor:pointer;font:800 14px 'Nunito';text-align:left;color:#221E33}
+#lista button.on{border-color:#1D5BC0;background:#EEF3FC} #lista svg{width:54px;height:54px;flex:none} #lista svg *{stroke:#2B2340;stroke-width:2} #lista small{display:block;font-weight:600;color:#5D5775}
+#centro{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:16px;position:relative}
+#tela{width:100%;flex:1;min-height:0;padding:8px} #tela svg{width:100%;height:100%}
+#tela path,#tela circle,#tela polygon{stroke:#2B2340;stroke-width:1.4;cursor:pointer} #tela text{pointer-events:none;font:800 9px 'Nunito';fill:#5D5775;text-anchor:middle;dominant-baseline:middle}
+#barra{display:flex;gap:10px;align-items:center;height:50px}
+#barra{flex-wrap:wrap;justify-content:center;height:auto;padding:6px} #barra button,.modo button{font:800 15px 'Nunito';border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:#EDE8F6;color:#221E33}
+.modo{display:flex;gap:6px;margin-bottom:10px} .modo button.on{background:#221E33;color:#fff}
+#pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pal div{aspect-ratio:1;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px #D7D2E4;position:relative;display:flex;align-items:center;justify-content:center;font:800 15px 'Nunito';color:#fff;text-shadow:0 0 3px #000}
+#pal div.on{box-shadow:0 0 0 4px #221E33}
+#prog{height:14px;background:#EDE8F6;border-radius:8px;overflow:hidden;margin:6px 0} #prog i{display:block;height:100%;background:#12803F;width:0}
+#msg{font-weight:800;min-height:44px;margin-top:8px} .dica{font-size:13.5px;color:#5D5775;font-weight:600}
+</style></head><body>
+<div id="app">
+ <div class="col"><h2>🖼️ Desenhos</h2><div id="lista"></div></div>
+ <div id="centro"><div id="tela"></div><div id="barra"><button id="zm">🔍 −</button><button id="zp">🔍 +</button><button data-p="-1,0">◀</button><button data-p="0,-1">▲</button><button data-p="0,1">▼</button><button data-p="1,0">▶</button><button id="desf">↶ Desfazer</button><button id="limpa">🧽 Limpar desenho</button><button id="baixa">💾 Salvar imagem</button></div></div>
+ <div class="col">
+  <h2>🎨 Cores</h2>
+  <div class="modo"><button data-m="num" class="on">🔢 Por número</button><button data-m="livre">✨ Livre</button></div>
+  <div class="dica" id="dica"></div>
+  <div id="pal"></div>
+  <div style="margin-top:12px;font-weight:800">Progresso: <span id="pct">0%</span></div><div id="prog"><i></i></div>
+  <div id="msg"></div>
+ </div>
+</div>
+<script>
+const PAL=[["#E53935","1"],["#FB8C00","2"],["#FDD835","3"],["#43A047","4"],["#1E88E5","5"],["#8E24AA","6"],["#EC407A","7"],["#6D4C41","8"],["#26C6DA","9"],["#9CCC65","10"],["#FFFFFF","11"],["#37474F","12"]];
+const NOMES=["Mandala do Sol","Flor de Lótus","Estrela Mágica","Roda de Pétalas","Mandala do Mar","Jardim Redondo","Coroa de Folhas","Vitral Antigo","Favo de Mel","Grande Mandala"];
+function rng(s){return()=>{s=(s*9301+49297)%233280;return s/233280}}
+const P=(r,a)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
+function mandala(seed){
+ const R=rng(seed+7), sim=[8,10,12,16,6,12,14,9,0,20][seed], el=[]; let r=14;
+ el.push({d:`<circle cx="200" cy="200" r="${r}"/>`,c:[200,200]});
+ let ring=0;
+ while(r<190){
+  const w=12+Math.floor(R()*12), r2=Math.min(r+w,192), k=sim*(1+(ring%3===2?1:0)), tipo=Math.floor(R()*4), ofs=(ring%2)*Math.PI/k;
+  for(let i=0;i<k;i++){
+   const a1=ofs+i*2*Math.PI/k,a2=ofs+(i+1)*2*Math.PI/k,am=(a1+a2)/2,[x1,y1]=P(r,a1),[x2,y2]=P(r2,a1),[x3,y3]=P(r2,a2),[x4,y4]=P(r,a2);
+   const grp=(ring*7+(i%2)*3+tipo)%PAL.length;
+   if(tipo===0){el.push({d:`<path d="M${x1} ${y1}L${x2} ${y2}A${r2} ${r2} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r} ${r} 0 0 0 ${x1} ${y1}Z"/>`,c:P((r+r2)/2,am),g:grp});}
+   else if(tipo===1){const [px,py]=P(r2,am),[c1x,c1y]=P((r+r2)/2,a1),[c2x,c2y]=P((r+r2)/2,a2);
+     el.push({d:`<path d="M${x1} ${y1}L${x2} ${y2}A${r2} ${r2} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r} ${r} 0 0 0 ${x1} ${y1}Z"/>`,c:P(r+(r2-r)*.72,a1+(a2-a1)*.17),g:(grp+5)%12,peq:1});
+     const [b1x,b1y]=P(r,am);el.push({d:`<path d="M${b1x} ${b1y}Q${c1x} ${c1y} ${px} ${py}Q${c2x} ${c2y} ${b1x} ${b1y}Z"/>`,c:P((r+r2)/2,am),g:grp});}
+   else if(tipo===2){const [mx,my]=P(r,am),[tx,ty]=P(r2,am);
+     el.push({d:`<path d="M${x1} ${y1}L${tx} ${ty}L${x4} ${y4}A${r} ${r} 0 0 0 ${x1} ${y1}Z"/>`,c:P(r+(r2-r)*.4,am),g:grp});
+     el.push({d:`<path d="M${x1} ${y1}L${x2} ${y2}A${r2} ${r2} 0 0 1 ${tx} ${ty}Z"/>`,c:P(r2-(r2-r)*.25,a1+(a2-a1)*.3),g:(grp+4)%12,peq:1});
+     el.push({d:`<path d="M${tx} ${ty}A${r2} ${r2} 0 0 1 ${x3} ${y3}L${x4} ${y4}Z"/>`,c:P(r2-(r2-r)*.25,a1+(a2-a1)*.7),g:(grp+4)%12,peq:1});}
+   else{const [cx,cy]=P((r+r2)/2,am),rr=Math.min((r2-r)/2-1,(r+r2)/2*Math.PI/k-1);
+     el.push({d:`<path d="M${x1} ${y1}L${x2} ${y2}A${r2} ${r2} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r} ${r} 0 0 0 ${x1} ${y1}Z"/>`,c:P(r+2.5,am+(a2-a1)*.33),g:(grp+6)%12,peq:1});
+     if(rr>3)el.push({d:`<circle cx="${cx}" cy="${cy}" r="${rr}"/>`,c:[cx,cy],g:grp});}
+  }
+  r=r2;ring++;
+ }
+ return el;
+}
+function favo(){const el=[],s=17;for(let row=-1;row<15;row++)for(let col=-1;col<14;col++){const cx=col*s*1.5+12,cy=row*s*Math.sqrt(3)+(col%2?s*Math.sqrt(3)/2:0)+5;if(Math.hypot(cx-200,cy-200)>200)continue;
+ const pts=[...Array(6)].map((_,i)=>[cx+s*Math.cos(i*Math.PI/3),cy+s*Math.sin(i*Math.PI/3)]);const g=(Math.floor(Math.hypot(cx-200,cy-200)/34)*2+(col+row)%2)%12;
+ el.push({d:`<polygon points="${pts.map(p=>p.join(',')).join(' ')}"/>`,c:[cx,cy-s*.68],g});
+ el.push({d:`<circle cx="${cx}" cy="${cy}" r="${s*.42}"/>`,c:[cx,cy],g:(g+3)%12});}return el;}
+const DES=NOMES.map((n,i)=>({nome:n,el:i===8?favo():mandala(i)}));
+DES.forEach(d=>d.el.forEach(e=>{if(e.g===undefined)e.g=0}));
+let atual=0,cor=0,modo='num',hist=[];
+const LS=k=>'colorir-'+k, salvo=i=>JSON.parse(localStorage.getItem(LS(i))||'{}');
+const $=s=>document.querySelector(s);
+function svgDe(i,mini){const d=DES[i],f=salvo(i);return `<svg viewBox="0 0 400 400">${d.el.map((e,j)=>e.d.replace(/\/>$/,` data-j="${j}" fill="${f[j]||'#fff'}"/>`)).join('')}${!mini&&modo==='num'?d.el.map((e,j)=>e.peq?'':`<text x="${e.c[0]}" y="${e.c[1]}" font-size="${Math.max(3.2,Math.min(e.peq?6:8.5,Math.hypot(e.c[0]-200,e.c[1]-200)/(DES[i].el.length>300?16:13)))}" data-t="${j}">${f[j]?'':PAL[e.g][1]}</text>`).join(''):''}</svg>`}
+function lista(){$('#lista').innerHTML=DES.map((d,i)=>{const f=salvo(i),p=Math.round(Object.keys(f).length/d.el.length*100);return `<button class="${i===atual?'on':''}" data-i="${i}">${svgDe(i,1)}<span>${d.nome}<small>${d.el.length} partes · ${p}%</small></span></button>`}).join('');
+ $('#lista').querySelectorAll('button').forEach(b=>b.onclick=()=>{atual=+b.dataset.i;hist=[];abre()})}
+function pal(){$('#pal').innerHTML=PAL.map(([c,n],i)=>`<div style="background:${c};${c==='#FFFFFF'?'color:#221E33;text-shadow:none':''}" class="${i===cor?'on':''}" data-i="${i}">${modo==='num'?n:''}</div>`).join('');
+ $('#pal').querySelectorAll('div').forEach(b=>b.onclick=()=>{cor=+b.dataset.i;pal()});
+ $('#dica').textContent=modo==='num'?'Cada número é uma cor. Escolha a cor e pinte as partes com o mesmo número. As partes pequenas sem número são de cor livre: escolha cores que combinem. Pense: onde está o padrão que se repete?':'Pinte do seu jeito! Tente fazer o desenho simétrico: o que você pinta de um lado, pinte igual do outro.'}
+function prog(){const d=DES[atual],f=salvo(atual);let ok=0;d.el.forEach((e,j)=>{if(f[j]&&(modo==='livre'||e.peq||f[j]===PAL[e.g][0]))ok++});const p=Math.round(ok/d.el.length*100);$('#pct').textContent=p+'%';$('#prog i').style.width=p+'%';
+ if(p===100)$('#msg').textContent='🎉 Desenho completo! Escolha outro na lista.';}
+function separa(){const ts=[...document.querySelectorAll('#tela text')].filter(t=>t.textContent);for(let v=0;v<3;v++){const b=ts.map(t=>t.getBBox());let mud=0;
+ for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++){const A=b[i],B=b[j],m=1.2;if(A.x-m<B.x+B.width&&B.x-m<A.x+A.width&&A.y-m<B.y+B.height&&B.y-m<A.y+A.height){[ts[i],ts[j]].forEach(t=>t.setAttribute('font-size',(+t.getAttribute('font-size')*.82).toFixed(2)));mud=1}}if(!mud)break}
+ const b=ts.map(t=>t.getBBox());for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++){const A=b[i],B=b[j];if(ts[j].textContent&&ts[i].textContent&&A.x<B.x+B.width&&B.x<A.x+A.width&&A.y<B.y+B.height&&B.y<A.y+A.height){ts[j].textContent='';DES[atual].el[ts[j].dataset.t].peq=1}}}
+function abre(){$('#tela').innerHTML=svgDe(atual);separa();$('#msg').textContent='';lista();prog();
+ $('#tela svg').addEventListener('click',ev=>{const j=ev.target.dataset.j;if(j===undefined)return;const f=salvo(atual),e=DES[atual].el[j],c=PAL[cor][0];
+  hist.push([j,f[j]]);f[j]=c;localStorage.setItem(LS(atual),JSON.stringify(f));ev.target.setAttribute('fill',c);const t=$(`#tela text[data-t="${j}"]`);if(t)t.textContent='';
+  if(modo==='num'&&!e.peq&&c!==PAL[e.g][0])$('#msg').textContent=`Hum… essa parte é o número ${PAL[e.g][1]}. Confira a cor! 🤔`;else $('#msg').textContent='';prog();lista()})}
+$('#desf').onclick=()=>{const h=hist.pop();if(!h)return;const f=salvo(atual);if(h[1])f[h[0]]=h[1];else delete f[h[0]];localStorage.setItem(LS(atual),JSON.stringify(f));abre()};
+$('#limpa').onclick=()=>{if(confirm('Apagar as cores deste desenho?')){localStorage.removeItem(LS(atual));hist=[];abre()}};
+$('#baixa').onclick=()=>{const s=new XMLSerializer().serializeToString($('#tela svg')),img=new Image(),cv=document.createElement('canvas');cv.width=cv.height=1600;img.onload=()=>{const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1600,1600);x.drawImage(img,0,0,1600,1600);const a=document.createElement('a');a.download=DES[atual].nome+'.png';a.href=cv.toDataURL();a.click()};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'))};
+document.querySelectorAll('.modo button').forEach(b=>b.onclick=()=>{modo=b.dataset.m;document.querySelectorAll('.modo button').forEach(x=>x.classList.toggle('on',x===b));pal();abre()});
+let Z=1,CX=200,CY=200;function vb(){const w=400/Z;CX=Math.min(400-w/2,Math.max(w/2,CX));CY=Math.min(400-w/2,Math.max(w/2,CY));$('#tela svg').setAttribute('viewBox',`${CX-w/2} ${CY-w/2} ${w} ${w}`)}
+$('#zp').onclick=()=>{Z=Math.min(4,Z*1.5);vb()};$('#zm').onclick=()=>{Z=Math.max(1,Z/1.5);vb()};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [dx,dy]=b.dataset.p.split(',').map(Number);CX+=dx*60/Z;CY+=dy*60/Z;vb()});
+const abre0=abre;abre=function(){abre0();vb()};
+pal();abre();
+</script></body></html>
